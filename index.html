@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts: Ashes & Legacy — El Profeta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #efe1c1;
+      --parchment-dark: #dec99e;
+      --parchment-card: #f6ebd2;
+      --ink: #241b14;
+      --ink-sepia: #3c2b1e;
+      --ink-soft: #66513e;
+      --wax-red: #8c1919;
+      --wax-red-dark: #540b0b;
+      --border-ink: #34261b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #14100d;
+      background-image: radial-gradient(circle at top, #291f17 0%, #0f0c09 100%);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= 1. SOLO INICIO DE SESIÓN ================= */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .login-first-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--parchment-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
+      padding: 26px 26px 28px;
+      color: var(--ink);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px double var(--border-ink);
+    }
+
+    .login-brand h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.75rem;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    .login-brand p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      color: var(--ink-soft);
+    }
+
+    .login-first-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .login-first-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--ink-sepia);
+    }
+
+    .title-selector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .title-selector select {
+      padding: 4px 8px;
+      background: var(--parchment);
+      border: 1px solid var(--ink-sepia);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.96rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--ink-sepia);
+      color: var(--ink-sepia);
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--ink-sepia);
+      color: var(--parchment);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1px solid var(--ink-sepia);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .form-group input[type="file"] {
+      padding: 6px;
+      background: var(--parchment);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .gallery-preview {
+      margin-top: 8px;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 1px solid var(--ink-sepia);
+      display: none;
+    }
+
+    .gallery-preview.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--ink-sepia);
+      color: var(--parchment);
+      border: 1px solid var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+    }
+
+    /* ================= 2. CARTA DESENROLLÁNDOSE LENTAMENTE ================= */
+    #letter-reveal-screen {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 28px) clamp(10px, 3vw, 16px);
+    }
+
+    #scroll-wrapper {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scroll-roller {
+      width: 104%;
+      height: 22px;
+      background: linear-gradient(180deg, #b89864 0%, #f1dfb9 35%, #c5a46d 75%, #7d6035 100%);
+      border: 1px solid #4a3728;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
+      position: relative;
+      z-index: 4;
+    }
+
+    .scroll-roller::before, .scroll-roller::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 10px;
+      height: 14px;
+      background: #4a3728;
+      border-radius: 3px;
+    }
+    .scroll-roller::before { left: -6px; }
+    .scroll-roller::after { right: -6px; }
+
+    .scroll-body {
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0.25;
+      transform-origin: top center;
+      transition: max-height 4.2s cubic-bezier(0.25, 0.85, 0.35, 1), opacity 1.8s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      background-color: #ebd6ad;
+      background-image: url("./carta-hogwarts.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      border-left: 1px solid rgba(74, 55, 40, 0.35);
+      border-right: 1px solid rgba(74, 55, 40, 0.35);
+    }
+
+    #scroll-wrapper.unrolled .scroll-body {
+      max-height: 980px;
+      opacity: 1;
+    }
+
+    .letter-populated-info {
+      position: relative;
+      min-height: clamp(440px, 70vh, 740px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 7vw, 56px) clamp(16px, 5vw, 40px) clamp(24px, 6vw, 46px);
+      color: var(--ink);
+    }
+
+    .letter-custom-body {
+      background: rgba(247, 235, 207, 0.76);
+      backdrop-filter: blur(1px);
+      padding: clamp(14px, 3vw, 20px) clamp(14px, 3.5vw, 22px);
+      border: 1px solid rgba(60, 43, 30, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-top: 8px;
+    }
+
+    .letter-date-print {
+      text-align: right;
+      font-style: italic;
+      font-size: clamp(0.88rem, 2.5vw, 0.98rem);
+      color: var(--ink-sepia);
+      margin-bottom: 8px;
+      background: rgba(243, 228, 195, 0.84);
+      display: inline-block;
+      align-self: flex-end;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .letter-greeting-print {
+      font-size: clamp(1rem, 3vw, 1.12rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink-sepia);
+    }
+
+    .letter-story-copy {
+      font-size: clamp(0.92rem, 2.7vw, 1.02rem);
+      line-height: 1.48;
+      color: var(--ink-sepia);
+      margin-bottom: 10px;
+    }
+
+    .letter-meta-lines {
+      border-top: 1px dashed rgba(60, 43, 30, 0.35);
+      padding-top: 8px;
+      font-size: clamp(0.9rem, 2.6vw, 0.98rem);
+      color: var(--ink);
+    }
+
+    .letter-actions-bar {
+      margin-top: 16px;
+      padding-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transition: opacity 1s ease 2.2s;
+    }
+
+    #scroll-wrapper.unrolled .letter-actions-bar {
+      opacity: 1;
+    }
+
+    @media (max-width: 520px) {
+      .letter-actions-bar {
+        flex-direction: column;
+      }
+      .letter-actions-bar .btn-small {
+        justify-content: center;
+      }
+    }
+
+    /* ================= 3. PERIÓDICO EL PROFETA ================= */
+    #newspaper-app {
+      display: none;
+      max-width: 1220px;
+      margin: 20px auto;
+      background: var(--parchment);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      padding: 20px 28px 40px;
+    }
+
+    .top-user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-ink);
+      font-size: 0.95rem;
+    }
+
+    .active-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-user-pill img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+
+    .btn-small {
+      padding: 5px 12px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-small:hover {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 18px 0 14px;
+      border-bottom: 4px double var(--border-ink);
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--border-ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .masthead-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      margin-top: 6px;
+      color: var(--ink-soft);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--border-ink);
+      margin-bottom: 22px;
+    }
+
+    .nav-btn {
+      padding: 7px 16px;
+      background: transparent;
+      border: 1px solid transparent;
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 14px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+    }
+
+    .highlight-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-item {
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .paper-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .paper-layout { grid-template-columns: 1fr; }
+    }
+
+    .article-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .article-card.pinned {
+      border: 2px solid var(--wax-red);
+      box-shadow: inset 0 0 18px rgba(140, 25, 25, 0.08);
+    }
+
+    .article-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .article-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--wax-red);
+      letter-spacing: 0.5px;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .article-body-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 540px) {
+      .article-body-grid { grid-template-columns: 1fr; }
+    }
+
+    .article-portrait {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      filter: sepia(0.28) contrast(1.06);
+      background: var(--parchment-dark);
+    }
+
+    .dossier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--ink-soft);
+    }
+
+    .sheet-paste-hint {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--parchment-dark);
+      border-left: 3px solid var(--ink-sepia);
+      font-size: 0.92rem;
+      color: var(--ink-sepia);
+    }
+
+    .reactions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .react-btn {
+      padding: 4px 10px;
+      background: var(--parchment);
+      border: 1px solid var(--ink-soft);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .react-btn.reacted {
+      background: var(--ink);
+      color: var(--parchment);
+      border-color: var(--ink);
+    }
+
+    .comments-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ink-soft);
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.15);
+    }
+
+    .comment-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .comment-meta {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .discord-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #23272a;
+      color: #ffffff;
+      margin-left: 4px;
+      margin-top: 2px;
+      vertical-align: middle;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .role-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .comment-compose {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--parchment);
+      padding: 10px;
+      border: 1px solid var(--ink-soft);
+    }
+
+    .comment-compose-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .comment-compose-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .comment-compose-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.98rem;
+    }
+
+    .sidebar-box {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-role-box {
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .whatsapp-role-box p {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .paste-box {
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .paste-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .extract-status {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--ink-sepia);
+      font-weight: 600;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .two-col-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .user-directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .discord-profile-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .discord-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .discord-profile-top img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .profile-comments-preview {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .profile-comment-line {
+      padding: 4px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-paper {
+      background: var(--parchment);
+      border: 3px double var(--ink);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Apartado de música al inicio (sube tu archivo como 'musica-hogwarts.mp3' junto al HTML) -->
+  <audio id="hogwarts-music" src="./musica-hogwarts.mp3" preload="auto"></audio>
+
+  <section id="login-screen">
+    <div class="login-first-card">
+      <div class="login-brand">
+        <h1>EL PROFETA</h1>
+        <p>HOGWARTS · ASHES &amp; LEGACY</p>
+      </div>
+
+      <div class="login-first-header">
+        <h2>Acceso de usuario</h2>
+        <div class="title-selector">
+          <label for="letter-title-select">Tratamiento:</label>
+          <select id="letter-title-select">
+            <option value="Sr.">Sr.</option>
+            <option value="Sra.">Sra.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tab-register-btn" onclick="switchAuthTab('register')">Crear usuario</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Usuario / Apodo</label>
+          <input type="text" id="login-username" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <button type="submit" class="btn-primary">Iniciar sesión</button>
+      </form>
+
+      <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Usuario / Apodo</label>
+          <input type="text" id="reg-username" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="reg-password" required />
+        </div>
+        <div class="two-col-form">
+          <div class="form-group">
+            <label>Edad (opcional -> xx)</label>
+            <input type="text" id="reg-age" placeholder="xx" />
+          </div>
+          <div class="form-group">
+            <label>Fecha de nacimiento (opcional -> xx/xx/xxxx)</label>
+            <input type="text" id="reg-birthdate" placeholder="xx/xx/xxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Foto de perfil desde galería (opcional)</label>
+          <input type="file" id="reg-avatar-file" accept="image/*" onchange="previewImageFile(this, 'reg-avatar-preview')" />
+          <img id="reg-avatar-preview" class="gallery-preview" alt="Vista previa de perfil" />
+        </div>
+        <div class="form-group">
+          <label>Presentación breve</label>
+          <input type="text" id="reg-bio" />
+        </div>
+        <button type="submit" class="btn-primary">Crear usuario</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="letter-reveal-screen">
+    <div id="scroll-wrapper">
+      <div class="scroll-roller"></div>
+
+      <div class="scroll-body">
+        <div class="letter-populated-info">
+          <div>
+            <div style="display:flex; justify-content:flex-end;">
+              <div class="letter-date-print" id="letter-entry-date"></div>
+            </div>
+
+            <div class="letter-custom-body">
+              <div class="letter-greeting-print" id="letter-greeting-line"></div>
+              <p class="letter-story-copy" id="letter-body-copy">
+                Le notificamos que su registro ha sido asentado en los archivos de <strong>Hogwarts: Ashes &amp; Legacy</strong> el <strong id="letter-body-date"></strong>. Sus crónicas, expedientes y movimientos quedarán bajo observación en las ediciones de <em>El Profeta</em>.
+              </p>
+
+              <div class="letter-meta-lines">
+                <p><strong>Edad:</strong> <span id="letter-age-display">xx</span></p>
+                <p><strong>Fecha de nacimiento:</strong> <span id="letter-birthdate-display">xx/xx/xxxx</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-actions-bar">
+            <button type="button" class="btn-primary" style="flex:1;" onclick="enterNewspaper()">Continuar a El Profeta</button>
+            <button type="button" class="btn-small" onclick="replayScrollAnimation()">Volver a enrollar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roller"></div>
+    </div>
+  </section>
+
+  <main id="newspaper-app">
+    <div class="top-user-bar">
+      <div class="active-user-pill" id="header-user-info"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-small" onclick="openEditProfileModal()">Editar perfil</button>
+        <button type="button" class="btn-small" onclick="showUnrollingLetter()">Ver mi carta</button>
+        <button type="button" class="btn-small" onclick="logoutUser()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>Edición de Londres y Hogsmeade</span>
+        <span id="masthead-entry-date">Crónica del mundo mágico</span>
+        <span>Precio: 5 Knuts</span>
+      </div>
+      <h1>EL PROFETA</h1>
+      <div class="masthead-sub">HOGWARTS · ASHES &amp; LEGACY</div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" onclick="showTab('portada', this)">Portada y crónicas</button>
+      <button class="nav-btn" onclick="showTab('publicar-noticia', this)">Publicar noticia</button>
+      <button class="nav-btn" onclick="showTab('registrar-ficha', this)">Publicar expediente</button>
+      <button class="nav-btn" onclick="showTab('archivo', this)">Archivo ministerial</button>
+      <button class="nav-btn" onclick="showTab('usuarios', this)">Directorio de usuarios</button>
+    </nav>
+
+    <section id="tab-portada" class="tab-section active">
+      <div class="highlights-strip">
+        <div class="highlight-box">
+          <h3>📌 Ediciones ancladas</h3>
+          <div id="pinned-summary-list"></div>
+        </div>
+        <div class="highlight-box">
+          <h3>🔥 Lo más reaccionado</h3>
+          <div id="top-reacted-list"></div>
+        </div>
+      </div>
+
+      <div class="paper-layout">
+        <div id="news-feed"></div>
+
+        <aside>
+          <div class="sidebar-box">
+            <h3>Crónica del mundo abierto</h3>
+            <p style="font-size:0.95rem; margin-bottom:12px;">
+              Tras los sucesos de las primeras cuatro películas, la historia avanza con personajes más maduros, disputas en las sombras y consecuencias reales en cada decisión.
+            </p>
+            <div class="whatsapp-role-box">
+              <p>¿No estás en el rol? Entra aquí</p>
+              <a href="https://chat.whatsapp.com/GIFHWktADMIJjEhE8VPAkK?s=cl&p=a&iam=2" target="_blank" class="btn-primary" style="display:block; text-align:center; text-decoration:none;">Entrar al grupo de WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="sidebar-box">
+            <h3>Ranking de reacciones</h3>
+            <div id="sidebar-ranking"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-publicar-noticia" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Redacción de El Profeta · Publicar noticia</h2>
+        <p style="margin-bottom:16px; color:var(--ink-soft);">
+          Indica si actúas como <strong>Periodista</strong> para habilitar los datos de cobertura y recibir el rango correspondiente en tu perfil y comentarios.
+        </p>
+
+        <form id="news-form" onsubmit="handlePublishNews(event)">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label>¿Eres periodista?</label>
+              <select id="n-is-journalist" onchange="toggleJournalistFields()">
+                <option value="si">Sí, soy periodista</option>
+                <option value="no">No, colaborador general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nombre del personaje / firma</label>
+              <input type="text" id="n-author-name" placeholder="Ej. Rita Skeeter / Corresponsal" required />
+            </div>
+            <div class="form-group">
+              <label>Color de etiqueta</label>
+              <select id="n-role-color">
+                <option value="#5865f2">Índigo (Prensa / Periodista)</option>
+                <option value="#3ba55d">Esmeralda</option>
+                <option value="#d97706">Ámbar</option>
+                <option value="#db2777">Carmesí / Rosa</option>
+                <option value="#0891b2">Cian</option>
+                <option value="#9333ea">Púrpura</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="journalist-extra-fields" class="paste-box">
+            <h3>Datos exclusivos de periodista</h3>
+            <div class="two-col-form">
+              <div class="form-group">
+                <label>Sección / despacho</label>
+                <input type="text" id="n-section" placeholder="Ej. Asuntos del Ministerio / Hogsmeade" />
+              </div>
+              <div class="form-group">
+                <label>Lugar del suceso</label>
+                <input type="text" id="n-location" placeholder="Ej. Hogsmeade / Callejón Diagon" />
+              </div>
+              <div class="form-group">
+                <label>Fuente / testimonio</label>
+                <input type="text" id="n-source" placeholder="Ej. Testigos presenciales / Despacho oficial" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Titular de la noticia</label>
+            <input type="text" id="n-title" required />
+          </div>
+
+          <div class="form-group">
+            <label>Cuerpo de la noticia</label>
+            <textarea id="n-body" rows="4" required></textarea>
+          </div>
+
+          <div class="two-col-form">
+            <div class="form-group">
+              <label>Foto de Hogsmeade personalizada (opcional)</label>
+              <input type="file" id="n-hogsmeade-file" accept="image/*" onchange="previewImageFile(this, 'n-hogsmeade-preview')" />
+              <img id="n-hogsmeade-preview" class="gallery-preview" alt="Vista previa de Hogsmeade" />
+            </div>
+            <div class="form-group">
+              <label>Otra fotografía de la noticia (opcional)</label>
+              <input type="file" id="n-image-file" accept="image/*" onchange="previewImageFile(this, 'n-image-preview')" />
+              <img id="n-image-preview" class="gallery-preview" alt="Vista previa de noticia" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Publicar noticia en portada</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-registrar-ficha" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Registrar nuevo expediente</h2>
+        <p style="margin-bottom:16px; color:var(--ink-soft);">
+          Registra los datos esenciales del personaje (nombre, edad, posición/ocupación y bando) y sube su retrato. Para ver o consultar más información, copia tu ficha y pégala.
+        </p>
+
+        <div class="paste-box">
+          <h3>Pegar ficha completa (opcional)</h3>
+          <p style="font-size:0.92rem; color:var(--ink-soft); margin-bottom:8px;">
+            Pega aquí tu ficha completa si deseas extraer datos de referencia.
+          </p>
+          <div class="form-group">
+            <textarea id="f-paste-raw" rows="4"></textarea>
+          </div>
+          <button type="button" class="btn-small" onclick="extractPastedSheet()">Tomar datos de la ficha pegada</button>
+          <div id="extract-status" class="extract-status"></div>
+        </div>
+
+        <div class="auth-tabs" style="max-width:420px;">
+          <button type="button" class="auth-tab active" id="form-type-oc" onclick="switchDossierForm('oc')">Expediente de nuevo ingreso</button>
+          <button type="button" class="auth-tab" id="form-type-canon" onclick="switchDossierForm('canon')">Expediente de figura conocida</button>
+        </div>
+
+        <form id="dossier-form" onsubmit="handlePublishDossier(event)">
+          <input type="hidden" id="dossier-kind" value="oc" />
+
+          <div class="two-col-form">
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" id="f-nombre" required />
+            </div>
+            <div class="form-group">
+              <label>Edad (mínimo 16 años)</label>
+              <input type="number" id="f-edad" min="16" max="150" value="18" required />
+            </div>
+            <div class="form-group">
+              <label>Posición / ocupación</label>
+              <input type="text" id="f-ocupacion" required />
+            </div>
+            <div class="form-group">
+              <label>Bando / lealtad</label>
+              <input type="text" id="f-bando-publico" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Subir retrato desde galería</label>
+            <input type="file" id="f-imagen-file" accept="image/*" onchange="previewImageFile(this, 'f-imagen-preview')" />
+            <img id="f-imagen-preview" class="gallery-preview" alt="Vista previa del retrato" />
+          </div>
+
+          <button type="submit" class="btn-primary">Publicar en El Profeta</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-archivo" class="tab-section">
+      <div style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="search-dossier" oninput="renderArchive()" placeholder="Buscar por nombre, posición o bando..." style="flex:1; min-width:220px; padding:8px 12px; border:1px solid var(--ink);" />
+      </div>
+      <div id="archive-list" class="user-directory-grid"></div>
+    </section>
+
+    <section id="tab-usuarios" class="tab-section">
+      <div id="users-directory-list" class="user-directory-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="dossier-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-paper">
+      <button type="button" class="btn-small" style="float:right;" onclick="closeModal()">Cerrar</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#3c2b1e"/><circle cx="80" cy="60" r="28" fill="#dec99e"/><path d="M30 142c6-26 26-40 50-40s44 14 50 40" fill="#dec99e"/></svg>`);
+    const DEFAULT_PORTRAIT = "./hogsmeade-noticia.jpg";
+
+    const STARTER_SAMPLE_POST = {
+      id: "post-hogsmeade-01",
+      createdAt: 1733570400000,
+      pinned: false,
+      authorUsername: "RedaccionProfeta",
+      kicker: "Crónica · Hogsmeade",
+      title: "Rumores de movimiento en Hogsmeade tras la caída del atardecer",
+      summary: "Observadores reportan reuniones discretas cerca de las afueras de Hogsmeade y mayor vigilancia en los caminos hacia Hogwarts.",
+      portrait: DEFAULT_PORTRAIT,
+      pills: ["Crónica", "Hogsmeade"],
+      reactions: { like: [], love: [], laugh: [], angry: [] },
+      comments: [],
+      newsMeta: {
+        isJournalist: true,
+        authorName: "Corresponsal de El Profeta",
+        section: "Crónica general",
+        location: "Hogsmeade",
+        source: "Despacho de campo"
+      }
+    };
+
+    const MONTHS_ES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    const ROLE_COLOR_PALETTE = [
+      "#3ba55d",
+      "#5865f2",
+      "#d97706",
+      "#db2777",
+      "#0891b2",
+      "#9333ea"
+    ];
+
+    function getColorForLabel(label) {
+      const str = String(label || "usuario").toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return ROLE_COLOR_PALETTE[Math.abs(hash) % ROLE_COLOR_PALETTE.length];
+    }
+
+    function parseCharacterList(rawValue, defaultType) {
+      if (!rawValue) return [];
+      const items = Array.isArray(rawValue)
+        ? rawValue
+        : String(rawValue).split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+
+      return items.map(entry => {
+        if (typeof entry === "object" && entry !== null) {
+          return {
+            name: String(entry.name || "").trim(),
+            ocupacion: String(entry.ocupacion || "").trim(),
+            color: entry.color || "",
+            type: entry.type || defaultType
+          };
+        }
+        const parts = String(entry).split("·").map(p => p.trim()).filter(Boolean);
+        return {
+          name: parts[0] || "",
+          ocupacion: parts[1] || "",
+          color: parts[2] || "",
+          type: defaultType
+        };
+      }).filter(item => item.name);
+    }
+
+    function formatEntryDate(dateObj = new Date()) {
+      const day = dateObj.getDate();
+      const month = MONTHS_ES[dateObj.getMonth()];
+      return `${day} de ${month}`;
+    }
+
+    function readFileAsDataUrl(fileInput, callback) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) {
+        callback(null);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.onerror = () => callback(null);
+      reader.readAsDataURL(file);
+    }
+
+    function previewImageFile(fileInput, previewId) {
+      const img = document.getElementById(previewId);
+      if (!img) return;
+      readFileAsDataUrl(fileInput, (dataUrl) => {
+        if (dataUrl) {
+          img.src = dataUrl;
+          img.classList.add("visible");
+        } else {
+          img.src = "";
+          img.classList.remove("visible");
+        }
+      });
+    }
+
+    let state = {
+      currentUser: JSON.parse(localStorage.getItem("hp_current_user_rtdb_v1")) || null,
+      users: [],
+      posts: [STARTER_SAMPLE_POST],
+      rtdbLoadedPosts: false
+    };
+
+    function saveLocalSession() {
+      localStorage.setItem("hp_current_user_rtdb_v1", JSON.stringify(state.currentUser));
+    }
+
+    function mergeUserRecords(existing, incoming) {
+      return {
+        ...(existing || {}),
+        ...(incoming || {}),
+        username: (incoming && incoming.username) || (existing && existing.username) || "",
+        titlePrefix: (incoming && incoming.titlePrefix) || (existing && existing.titlePrefix) || "Sr.",
+        age: (incoming && incoming.age) || (existing && existing.age) || "xx",
+        birthdate: (incoming && incoming.birthdate) || (existing && existing.birthdate) || "xx/xx/xxxx",
+        entryDate: (incoming && incoming.entryDate) || (existing && existing.entryDate) || formatEntryDate(),
+        avatar: (incoming && incoming.avatar) || (existing && existing.avatar) || DEFAULT_AVATAR,
+        bio: (incoming && incoming.bio) || (existing && existing.bio) || "Usuario activo en El Profeta.",
+        ocList: Array.isArray(incoming && incoming.ocList)
+          ? incoming.ocList
+          : (Array.isArray(existing && existing.ocList) ? existing.ocList : []),
+        canonList: Array.isArray(incoming && incoming.canonList)
+          ? incoming.canonList
+          : (Array.isArray(existing && existing.canonList) ? existing.canonList : [])
+      };
+    }
+
+    function syncUserIntoState(userObj) {
+      if (!userObj || !userObj.username) return;
+      const idx = state.users.findIndex(
+        u => u && u.username && u.username.toLowerCase() === userObj.username.toLowerCase()
+      );
+      if (idx >= 0) {
+        state.users[idx] = mergeUserRecords(state.users[idx], userObj);
+      } else {
+        state.users.push(mergeUserRecords(null, userObj));
+      }
+    }
+
+    function saveUserNonBlocking(userObj) {
+      syncUserIntoState(userObj);
+      if (window.rtdbSaveUser) {
+        Promise.resolve(window.rtdbSaveUser(userObj)).catch(() => {});
+      }
+    }
+
+    function normalizeReactions(r) {
+      const base = r || {};
+      return {
+        like: Array.isArray(base.like) ? base.like : [],
+        love: Array.isArray(base.love) ? base.love : [],
+        laugh: Array.isArray(base.laugh) ? base.laugh : [],
+        angry: Array.isArray(base.angry) ? base.angry : []
+      };
+    }
+
+    function getActiveUsers() {
+      return state.users.filter(u => u && u.active !== false);
+    }
+
+    function getUserComments(username) {
+      const result = [];
+      state.posts.forEach(post => {
+        (post.comments || []).forEach(c => {
+          if (c.user && c.user.toLowerCase() === username.toLowerCase()) {
+            result.push({
+              postTitle: post.title,
+              text: c.text
+            });
+          }
+        });
+      });
+      return result;
+    }
+
+    function getUserRoles(username) {
+      const userObj = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === String(username || "").toLowerCase()
+      ) || (state.currentUser && state.currentUser.username && state.currentUser.username.toLowerCase() === String(username || "").toLowerCase()
+        ? state.currentUser
+        : null);
+
+      const combined = [];
+      const seen = new Set();
+
+      const addRole = (name, ocupacion, color) => {
+        const cleanName = String(name || "").trim();
+        const cleanOcup = String(ocupacion || "").trim();
+        if (!cleanName) return;
+        const key = `${cleanName.toLowerCase()}|${cleanOcup.toLowerCase()}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        combined.push({
+          name: cleanName,
+          ocupacion: cleanOcup,
+          color: color || getColorForLabel(cleanOcup || cleanName)
+        });
+      };
+
+      if (userObj) {
+        if (userObj.isJournalist) {
+          addRole(userObj.journalistName || userObj.username, "Periodista", userObj.journalistColor || "#5865f2");
+        }
+        parseCharacterList(userObj.ocList, "OC").forEach(item => addRole(item.name, item.ocupacion, item.color));
+        parseCharacterList(userObj.canonList, "Canon").forEach(item => addRole(item.name, item.ocupacion, item.color));
+      }
+
+      state.posts
+        .filter(p => p.dossier && p.authorUsername && p.authorUsername.toLowerCase() === String(username || "").toLowerCase())
+        .forEach(p => addRole(p.dossier.nombre, p.dossier.ocupacion, p.dossier.color));
+
+      return combined;
+    }
+
+    function switchAuthTab(mode) {
+      document.getElementById("tab-login-btn").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register-btn").classList.toggle("active", mode === "register");
+      document.getElementById("login-form").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("register-form").style.display = mode === "register" ? "block" : "none";
+    }
+
+    function playLetterMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      audio.currentTime = 0;
+      audio.volume = 0.65;
+      audio.play().catch(() => {});
+    }
+
+    function stopLetterMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const usernameInput = document.getElementById("login-username").value.trim();
+      const passwordInput = document.getElementById("login-password").value;
+      const titlePrefix = document.getElementById("letter-title-select").value;
+
+      let found = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === usernameInput.toLowerCase()
+      );
+
+      if (!found && window.rtdbFetchUser) {
+        try {
+          const remoteUser = await window.rtdbFetchUser(usernameInput);
+          if (remoteUser && remoteUser.username) {
+            found = remoteUser;
+            syncUserIntoState(remoteUser);
+          }
+        } catch (_) {}
+      }
+
+      if (found && found.password && found.password !== passwordInput) {
+        alert("Contraseña incorrecta.");
+        return;
+      }
+
+      const activeAccount = found
+        ? mergeUserRecords(found, {
+            ...found,
+            active: true,
+            titlePrefix: titlePrefix || found.titlePrefix || "Sr."
+          })
+        : {
+            username: usernameInput,
+            password: passwordInput,
+            titlePrefix,
+            age: "xx",
+            birthdate: "xx/xx/xxxx",
+            entryDate: formatEntryDate(),
+            avatar: DEFAULT_AVATAR,
+            bio: "Usuario activo en El Profeta.",
+            ocList: [],
+            canonList: [],
+            isJournalist: false,
+            active: true
+          };
+
+      state.currentUser = activeAccount;
+      saveLocalSession();
+      saveUserNonBlocking(activeAccount);
+      showUnrollingLetter();
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim();
+      const password = document.getElementById("reg-password").value;
+      const titlePrefix = document.getElementById("letter-title-select").value;
+      const age = document.getElementById("reg-age").value.trim() || "xx";
+      const birthdate = document.getElementById("reg-birthdate").value.trim() || "xx/xx/xxxx";
+      const entryDate = formatEntryDate();
+      const bio = document.getElementById("reg-bio").value.trim() || "Usuario activo en El Profeta.";
+      const fileInput = document.getElementById("reg-avatar-file");
+
+      let existing = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === username.toLowerCase()
+      );
+      if (!existing && window.rtdbFetchUser) {
+        try {
+          existing = await window.rtdbFetchUser(username);
+        } catch (_) {}
+      }
+
+      if (existing && existing.username) {
+        alert("Ese nombre de usuario ya existe. Usa Iniciar sesión.");
+        return;
+      }
+
+      const finishRegistration = (avatarDataUrl) => {
+        const newUser = {
+          username,
+          password,
+          titlePrefix,
+          age,
+          birthdate,
+          entryDate,
+          avatar: avatarDataUrl || DEFAULT_AVATAR,
+          bio,
+          ocList: [],
+          canonList: [],
+          isJournalist: false,
+          active: true
+        };
+        state.currentUser = newUser;
+        saveLocalSession();
+        saveUserNonBlocking(newUser);
+        showUnrollingLetter();
+      };
+
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (file) {
+        readFileAsDataUrl(fileInput, finishRegistration);
+      } else {
+        finishRegistration(DEFAULT_AVATAR);
+      }
+    }
+
+    function showUnrollingLetter() {
+      const u = state.currentUser;
+      if (!u) return;
+
+      const entryDate = u.entryDate || formatEntryDate();
+      const prefix = u.titlePrefix || "Sr.";
+
+      document.getElementById("letter-entry-date").textContent = entryDate;
+      document.getElementById("letter-body-date").textContent = entryDate;
+      document.getElementById("letter-greeting-line").textContent = `Dear ${prefix} ${u.username},`;
+      document.getElementById("letter-age-display").textContent = u.age || "xx";
+      document.getElementById("letter-birthdate-display").textContent = u.birthdate || "xx/xx/xxxx";
+
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "flex";
+
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+
+      playLetterMusic();
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          wrapper.classList.add("unrolled");
+        }, 120);
+      });
+    }
+
+    function replayScrollAnimation() {
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+      playLetterMusic();
+      setTimeout(() => {
+        wrapper.classList.add("unrolled");
+      }, 450);
+    }
+
+    function logoutUser() {
+      stopLetterMusic();
+      if (state.currentUser) {
+        const updated = { ...state.currentUser, active: false };
+        saveUserNonBlocking(updated);
+      }
+      state.currentUser = null;
+      saveLocalSession();
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    }
+
+    function enterNewspaper() {
+      if (!state.currentUser) return;
+      stopLetterMusic();
+      const activeUser = mergeUserRecords(state.currentUser, { ...state.currentUser, active: true });
+      state.currentUser = activeUser;
+      saveLocalSession();
+      saveUserNonBlocking(activeUser);
+
+      const entryDate = activeUser.entryDate || formatEntryDate();
+      document.getElementById("masthead-entry-date").textContent = `Ingreso: ${entryDate} · Crónica del mundo mágico`;
+
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "block";
+      renderHeaderUser();
+      renderAll();
+    }
+
+    function renderRoleBadgesHTML(username) {
+      const roles = getUserRoles(username);
+      if (!roles.length) {
+        const fallbackColor = getColorForLabel(username);
+        return `<span class="discord-role-badge"><span class="role-dot" style="background:${fallbackColor};"></span>${username}</span>`;
+      }
+      return roles
+        .map(r => {
+          const text = r.ocupacion ? `${r.name} · ${r.ocupacion}` : r.name;
+          const badgeColor = r.color || getColorForLabel(r.ocupacion || r.name);
+          return `<span class="discord-role-badge"><span class="role-dot" style="background:${badgeColor};"></span>${text}</span>`;
+        })
+        .join("");
+    }
+
+    function renderHeaderUser() {
+      const u = state.currentUser;
+      if (!u) return;
+      const prefix = u.titlePrefix ? `${u.titlePrefix} ` : "";
+      document.getElementById("header-user-info").innerHTML = `
+        <img src="${u.avatar || DEFAULT_AVATAR}" alt="${u.username}" />
+        <div>
+          <strong>${prefix}${u.username}</strong>
+          <div>${renderRoleBadgesHTML(u.username)}</div>
+        </div>
+      `;
+    }
+
+    function openEditProfileModal() {
+      const u = state.currentUser;
+      if (!u) return;
+
+      const ocText = parseCharacterList(u.ocList, "OC")
+        .map(item => item.ocupacion ? `${item.name} · ${item.ocupacion}` : item.name)
+        .join("\n");
+
+      const canonText = parseCharacterList(u.canonList, "Canon")
+        .map(item => item.ocupacion ? `${item.name} · ${item.ocupacion}` : item.name)
+        .join("\n");
+
+      document.getElementById("modal-content").innerHTML = `
+        <h2 class="article-title">Editar perfil</h2>
+        <form id="edit-profile-form" onsubmit="handleSaveProfileEdit(event)">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label>Tratamiento</label>
+              <select id="edit-title-prefix">
+                <option value="Sr." ${(u.titlePrefix || "Sr.") === "Sr." ? "selected" : ""}>Sr.</option>
+                <option value="Sra." ${u.titlePrefix === "Sra." ? "selected" : ""}>Sra.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Edad</label>
+              <input type="text" id="edit-age" value="${u.age || "xx"}" />
+            </div>
+            <div class="form-group">
+              <label>Fecha de nacimiento</label>
+              <input type="text" id="edit-birthdate" value="${u.birthdate || "xx/xx/xxxx"}" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Presentación breve</label>
+            <input type="text" id="edit-bio" value="${u.bio || ""}" />
+          </div>
+
+          <div class="form-group">
+            <label>Cambiar foto de perfil desde galería (opcional)</label>
+            <input type="file" id="edit-avatar-file" accept="image/*" onchange="previewImageFile(this, 'edit-avatar-preview')" />
+            <img id="edit-avatar-preview" class="gallery-preview visible" src="${u.avatar || DEFAULT_AVATAR}" alt="Vista previa" />
+          </div>
+
+          <div class="form-group">
+            <label>Personajes OC (uno por línea o separados por coma; formato opcional: Nombre · Ocupación)</label>
+            <textarea id="edit-oc-list" rows="3" placeholder="Ej. Liam Vance · Auror">${ocText}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Personajes Canon (uno por línea o separados por coma; formato opcional: Nombre · Ocupación)</label>
+            <textarea id="edit-canon-list" rows="3" placeholder="Ej. Remus Lupin · Profesor">${canonText}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar cambios del perfil</button>
+        </form>
+      `;
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function handleSaveProfileEdit(e) {
+      e.preventDefault();
+      const u = state.currentUser;
+      if (!u) return;
+
+      const titlePrefix = document.getElementById("edit-title-prefix").value;
+      const age = document.getElementById("edit-age").value.trim() || "xx";
+      const birthdate = document.getElementById("edit-birthdate").value.trim() || "xx/xx/
