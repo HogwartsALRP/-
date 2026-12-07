@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts: Ashes & Legacy — El Profeta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #efe1c1;
+      --parchment-dark: #dec99e;
+      --parchment-card: #f6ebd2;
+      --ink: #241b14;
+      --ink-sepia: #3c2b1e;
+      --ink-soft: #66513e;
+      --wax-red: #8c1919;
+      --border-ink: #34261b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, #291f17 0%, #0f0c09 100%);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 1. ACCESO */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--parchment-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
+      padding: 26px;
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px double var(--border-ink);
+    }
+
+    .login-brand h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.75rem;
+    }
+
+    .login-brand p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      color: var(--ink-soft);
+    }
+
+    .login-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .login-top-row h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--ink-sepia);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--ink-sepia);
+      color: var(--ink-sepia);
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--ink-sepia);
+      color: var(--parchment);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255, 253, 247, 0.94);
+      border: 1px solid var(--ink-sepia);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--ink-sepia);
+      color: var(--parchment);
+      border: 1px solid var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--ink); }
+
+    .btn-small {
+      padding: 5px 12px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    /* 2. CARTA */
+    #letter-reveal-screen {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    #scroll-wrapper {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scroll-roller {
+      width: 104%;
+      height: 20px;
+      background: linear-gradient(180deg, #b89864, #f1dfb9 35%, #c5a46d 75%, #7d6035);
+      border: 1px solid #4a3728;
+      border-radius: 12px;
+      z-index: 2;
+    }
+
+    .scroll-body {
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0.25;
+      transition: max-height 3.2s ease, opacity 1.5s ease;
+      background: var(--parchment-card);
+      border-left: 1px solid var(--border-ink);
+      border-right: 1px solid var(--border-ink);
+    }
+
+    #scroll-wrapper.unrolled .scroll-body {
+      max-height: 700px;
+      opacity: 1;
+    }
+
+    .letter-content { padding: 26px 24px; }
+    .letter-date { text-align: right; font-style: italic; color: var(--ink-sepia); margin-bottom: 10px; }
+    .letter-greeting { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .letter-actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* 3. PERIÓDICO */
+    #newspaper-app {
+      display: none;
+      max-width: 1160px;
+      margin: 20px auto;
+      background: var(--parchment);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      padding: 20px 26px 36px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-ink);
+      margin-bottom: 14px;
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 14px 0;
+      border-bottom: 4px double var(--border-ink);
+      margin-bottom: 14px;
+    }
+
+    .masthead h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-ink);
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      padding: 7px 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .article-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .article-kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--wax-red);
+      margin-bottom: 4px;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 560px) {
+      .article-grid { grid-template-columns: 1fr; }
+    }
+
+    .article-portrait {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .users-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="hogwarts-music" src="./musica-hogwarts.mp3" preload="auto"></audio>
+
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <h1>EL PROFETA</h1>
+        <p>HOGWARTS · ASHES &amp; LEGACY</p>
+      </div>
+
+      <div class="login-top-row">
+        <h2>Acceso de usuario</h2>
+        <div>
+          <label for="letter-title-select">Tratamiento:</label>
+          <select id="letter-title-select">
+            <option value="Sr.">Sr.</option>
+            <option value="Sra.">Sra.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login-btn">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tab-register-btn">Crear usuario</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Usuario / Apodo</label>
+          <input type="text" id="login-username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <button type="submit" class="btn-primary">Iniciar sesión</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-username">Usuario / Apodo</label>
+          <input type="text" id="reg-username" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" required />
+        </div>
+        <div class="two-col">
+          <div class="form-group">
+            <label for="reg-age">Edad (opcional)</label>
+            <input type="text" id="reg-age" placeholder="xx" />
+          </div>
+          <div class="form-group">
+            <label for="reg-birthdate">Nacimiento (opcional)</label>
+            <input type="text" id="reg-birthdate" placeholder="xx/xx/xxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-bio">Presentación breve</label>
+          <input type="text" id="reg-bio" />
+        </div>
+        <button type="submit" class="btn-primary">Crear usuario</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="letter-reveal-screen">
+    <div id="scroll-wrapper">
+      <div class="scroll-roller"></div>
+      <div class="scroll-body">
+        <div class="letter-content">
+          <div class="letter-date" id="letter-entry-date"></div>
+          <div class="letter-greeting" id="letter-greeting-line"></div>
+          <p>
+            Le notificamos que su registro ha sido asentado en los archivos de
+            <strong>Hogwarts: Ashes &amp; Legacy</strong> el <strong id="letter-body-date"></strong>.
+          </p>
+          <p style="margin-top:10px;">
+            <strong>Edad:</strong> <span id="letter-age-display">xx</span> ·
+            <strong>Nacimiento:</strong> <span id="letter-birthdate-display">xx/xx/xxxx</span>
+          </p>
+          <div class="letter-actions">
+            <button type="button" class="btn-primary" id="enter-newspaper-btn" style="flex:1;">Continuar a El Profeta</button>
+            <button type="button" class="btn-small" id="replay-scroll-btn">Volver a enrollar</button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-roller"></div>
+    </div>
+  </section>
+
+  <main id="newspaper-app">
+    <div class="top-bar">
+      <div id="header-user-info"></div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-small" id="view-letter-btn">Ver mi carta</button>
+        <button type="button" class="btn-small" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <h1>EL PROFETA</h1>
+      <div id="masthead-entry-date" style="color:var(--ink-soft);">Crónica del mundo mágico</div>
+    </header>
+
+    <nav class="main-nav">
+      <button type="button" class="nav-btn active" data-tab="portada">Portada</button>
+      <button type="button" class="nav-btn" data-tab="publicar-noticia">Publicar noticia</button>
+      <button type="button" class="nav-btn" data-tab="usuarios">Usuarios</button>
+    </nav>
+
+    <section id="tab-portada" class="tab-section active">
+      <div id="news-feed"></div>
+    </section>
+
+    <section id="tab-publicar-noticia" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Publicar noticia en El Profeta</h2>
+        <form id="news-form">
+          <div class="two-col">
+            <div class="form-group">
+              <label for="n-author-name">Firma / personaje</label>
+              <input type="text" id="n-author-name" required />
+            </div>
+            <div class="form-group">
+              <label for="n-section">Sección</label>
+              <input type="text" id="n-section" placeholder="Londres / Ministerio" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="n-title">Titular</label>
+            <input type="text" id="n-title" required />
+          </div>
+          <div class="form-group">
+            <label for="n-body">Cuerpo de la noticia</label>
+            <textarea id="n-body" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Publicar noticia</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-usuarios" class="tab-section">
+      <div id="users-directory-list" class="users-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" fill="#3c2b1e"/><circle cx="60" cy="45" r="20" fill="#dec99e"/><path d="M24 106c5-20 20-30 36-30s31 10 36 30" fill="#dec99e"/></svg>`);
+    const DEFAULT_PORTRAIT = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250"><rect width="200" height="250" fill="#dec99e"/><rect x="12" y="12" width="176" height="226" fill="none" stroke="#3c2b1e" stroke-width="2"/><text x="100" y="120" font-family="Georgia, serif" font-size="16" fill="#3c2b1e" text-anchor="middle">EL PROFETA</text><text x="100" y="144" font-family="Georgia, serif" font-size="12" fill="#66513e" text-anchor="middle">ARCHIVO</text></svg>`);
+    const MONTHS_ES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+    function formatEntryDate(d = new Date()) {
+      return `${d.getDate()} de ${MONTHS_ES[d.getMonth()]}`;
+    }
+
+    function normalizePost(raw, fallbackId = "post-item") {
+      const src = (raw && typeof raw === "object") ? raw : {};
+      const portrait = String(src.portrait || src.image || DEFAULT_PORTRAIT).trim();
+      return {
+        id: String(src.id || fallbackId).trim() || fallbackId,
+        createdAt: Number(src.createdAt) || Date.now(),
+        authorUsername: String(src.authorUsername || src.author || "RedaccionProfeta").trim() || "RedaccionProfeta",
+        kicker: String(src.kicker || src.section || "Crónica · El Profeta").trim() || "Crónica · El Profeta",
+        title: String(src.title || src.headline || "Edición de El Profeta").trim() || "Edición de El Profeta",
+        summary: String(src.summary || src.body || src.content || "Publicación en los archivos de El Profeta.").trim(),
+        portrait: (!portrait || portrait === "undefined" || portrait === "null") ? DEFAULT_PORTRAIT : portrait
+      };
+    }
+
+    let state = {
+      currentUser: JSON.parse(localStorage.getItem("hp_current_user_v2") || "null"),
+      users: [],
+      posts: []
+    };
+
+    function saveLocalSession() {
+      try {
+        localStorage.setItem("hp_current_user_v2", JSON.stringify(state.currentUser));
+      } catch (_) {}
+    }
+
+    function mergeUser(existing, incoming) {
+      return {
+        ...(existing || {}),
+        ...(incoming || {}),
+        username: (incoming && incoming.username) || (existing && existing.username) || "",
+        titlePrefix: (incoming && incoming.titlePrefix) || (existing && existing.titlePrefix) || "Sr.",
+        age: (incoming && incoming.age) || (existing && existing.age) || "xx",
+        birthdate: (incoming && incoming.birthdate) || (existing && existing.birthdate) || "xx/xx/xxxx",
+        entryDate: (incoming && incoming.entryDate) || (existing && existing.entryDate) || formatEntryDate(),
+        avatar: (incoming && incoming.avatar) || (existing && existing.avatar) || DEFAULT_AVATAR,
+        bio: (incoming && incoming.bio) || (existing && existing.bio) || "Usuario activo en El Profeta."
+      };
+    }
+
+    function syncUser(userObj) {
+      if (!userObj || !userObj.username) return;
+      const idx = state.users.findIndex(u => u && u.username && u.username.toLowerCase() === userObj.username.toLowerCase());
+      const merged = mergeUser(idx >= 0 ? state.users[idx] : null, userObj);
+      if (idx >= 0) state.users[idx] = merged;
+      else state.users.push(merged);
+    }
+
+    function saveUserBg(userObj) {
+      syncUser(userObj);
+      if (typeof window.rtdbSaveUser === "function") {
+        Promise.resolve(window.rtdbSaveUser(userObj)).catch(() => {});
+      }
+    }
+
+    function switchAuthTab(mode) {
+      const isReg = mode === "register";
+      document.getElementById("tab-login-btn").classList.toggle("active", !isReg);
+      document.getElementById("tab-register-btn").classList.toggle("active", isReg);
+      document.getElementById("login-form").style.display = isReg ? "none" : "block";
+      document.getElementById("register-form").style.display = isReg ? "block" : "none";
+    }
+
+    function playMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      try {
+        audio.currentTime = 0;
+        audio.volume = 0.6;
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch (_) {}
+    }
+
+    function stopMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch (_) {}
+    }
+
+    function handleLogin(e) {
+      if (e) e.preventDefault();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const titlePrefix = document.getElementById("letter-title-select").value || "Sr.";
+      if (!username) return;
+
+      const found = state.users.find(u => u && u.username && u.username.toLowerCase() === username.toLowerCase());
+      if (found && found.password && found.password !== password) {
+        alert("Contraseña incorrecta.");
+        return;
+      }
+
+      const account = found
+        ? mergeUser(found, { ...found, password: found.password || password, titlePrefix, active: true })
+        : {
+            username,
+            password,
+            titlePrefix,
+            age: "xx",
+            birthdate: "xx/xx/xxxx",
+            entryDate: formatEntryDate(),
+            avatar: DEFAULT_AVATAR,
+            bio: "Usuario activo en El Profeta.",
+            active: true
+          };
+
+      state.currentUser = account;
+      saveLocalSession();
+      saveUserBg(account);
+      showUnrollingLetter();
+    }
+
+    function handleRegister(e) {
+      if (e) e.preventDefault();
+      const username = document.getElementById("reg-username").value.trim();
+      const password = document.getElementById("reg-password").value;
+      const titlePrefix = document.getElementById("letter-title-select").value || "Sr.";
+      const age = document.getElementById("reg-age").value.trim() || "xx";
+      const birthdate = document.getElementById("reg-birthdate").value.trim() || "xx/xx/xxxx";
+      const bio = document.getElementById("reg-bio").value.trim() || "Usuario activo en El Profeta.";
+      if (!username) return;
+
+      const exists = state.users.some(u => u && u.username && u.username.toLowerCase() === username.toLowerCase());
+      if (exists) {
+        alert("Ese usuario ya existe. Usa Iniciar sesión.");
+        return;
+      }
+
+      const newUser = {
+        username,
+        password,
+        titlePrefix,
+        age,
+        birthdate,
+        entryDate: formatEntryDate(),
+        avatar: DEFAULT_AVATAR,
+        bio,
+        active: true
+      };
+
+      state.currentUser = newUser;
+      saveLocalSession();
+      saveUserBg(newUser);
+      showUnrollingLetter();
+    }
+
+    function showUnrollingLetter() {
+      const u = state.currentUser;
+      if (!u) return;
+      const entryDate = u.entryDate || formatEntryDate();
+      const prefix = u.titlePrefix || "Sr.";
+
+      document.getElementById("letter-entry-date").textContent = entryDate;
+      document.getElementById("letter-body-date").textContent = entryDate;
+      document.getElementById("letter-greeting-line").textContent = `Estimado/a ${prefix} ${u.username},`;
+      document.getElementById("letter-age-display").textContent = u.age || "xx";
+      document.getElementById("letter-birthdate-display").textContent = u.birthdate || "xx/xx/xxxx";
+
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "flex";
+
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+      playMusic();
+      setTimeout(() => wrapper.classList.add("unrolled"), 100);
+    }
+
+    function replayScrollAnimation() {
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+      playMusic();
+      setTimeout(() => wrapper.classList.add("unrolled"), 350);
+    }
+
+    function enterNewspaper() {
+      if (!state.currentUser) return;
+      stopMusic();
+      const activeUser = mergeUser(state.currentUser, { ...state.currentUser, active: true });
+      state.currentUser = activeUser;
+      saveLocalSession();
+      saveUserBg(activeUser);
+
+      document.getElementById("masthead-entry-date").textContent = `Ingreso: ${activeUser.entryDate || formatEntryDate()} · Crónica del mundo mágico`;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "block";
+      renderHeader();
+      renderAll();
+    }
+
+    function logoutUser() {
+      stopMusic();
+      if (state.currentUser) {
+        saveUserBg({ ...state.currentUser, active: false });
+      }
+      state.currentUser = null;
+      saveLocalSession();
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    }
+
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      const target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.add("active");
+      renderAll();
+    }
+
+    function handlePublishNews(e) {
+      if (e) e.preventDefault();
+      if (!state.currentUser) return;
+      const authorName = document.getElementById("n-author-name").value.trim() || state.currentUser.username;
+      const section = document.getElementById("n-section").value.trim() || "Crónica";
+      const title = document.getElementById("n-title").value.trim();
+      const body = document.getElementById("n-body").value.trim();
+      if (!title || !body) return;
+
+      const postId = "noticia-" + Date.now();
+      const newPost = normalizePost({
+        id: postId,
+        createdAt: Date.now(),
+        authorUsername: state.currentUser.username,
+        kicker: `${section} · Firma: ${authorName}`,
+        title,
+        summary: body,
+        portrait: DEFAULT_PORTRAIT
+      }, postId);
+
+      state.posts.unshift(newPost);
+      if (typeof window.rtdbSavePost === "function") {
+        Promise.resolve(window.rtdbSavePost(newPost)).catch(() => {});
+      }
+
+      document.getElementById("news-form").reset();
+      showTab("portada");
+    }
+
+    function renderHeader() {
+      const u = state.currentUser;
+      if (!u) return;
+      document.getElementById("header-user-info").innerHTML = `
+        <img src="${u.avatar || DEFAULT_AVATAR}" alt="${u.username}" style="width:36px;height:36px;border-radius:50%;vertical-align:middle;margin-right:8px;" />
+        <strong>${u.titlePrefix ? u.titlePrefix + " " : ""}${u.username}</strong>
+      `;
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("news-feed");
+      const items = state.posts.map((p, i) => normalizePost(p, "post-" + i));
+      if (!items.length) {
+        feed.innerHTML = `<article class="article-card"><h2 class="article-title">Aún no hay publicaciones</h2><p style="color:var(--ink-soft);">Ve a <strong>Publicar noticia</strong> para agregar la primera crónica.</p></article>`;
+        return;
+      }
+      feed.innerHTML = items.map(post => `
+        <article class="article-card">
+          <div class="article-kicker">${post.kicker}</div>
+          <h2 class="article-title">${post.title}</h2>
+          <div class="article-grid">
+            <img class="article-portrait" src="${post.portrait}" alt="${post.title}" />
+            <p>${post.summary}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderUsers() {
+      const list = state.users.filter(u => u && u.active !== false);
+      document.getElementById("users-directory-list").innerHTML = list.length
+        ? list.map(u => `
+            <div class="article-card" style="margin-bottom:0;">
+              <strong>${u.titlePrefix ? u.titlePrefix + " " : ""}${u.username}</strong>
+              <p style="font-size:0.9rem;color:var(--ink-soft);">${u.bio || "Usuario activo en El Profeta."}</p>
+            </div>
+          `).join("")
+        : `<p>No hay usuarios registrados todavía.</p>`;
+    }
+
+    function renderAll() {
+      if (!state.currentUser) return;
+      renderFeed();
+      renderUsers();
+    }
+
+    window.switchAuthTab = switchAuthTab;
+    window.handleLogin = handleLogin;
+    window.handleRegister = handleRegister;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-login-btn").addEventListener("click", () => switchAuthTab("login"));
+      document.getElementById("tab-register-btn").addEventListener("click", () => switchAuthTab("register"));
+      document.getElementById("login-form").addEventListener("submit", handleLogin);
+      document.getElementById("register-form").addEventListener("submit", handleRegister);
+      document.getElementById("enter-newspaper-btn").addEventListener("click", enterNewspaper);
+      document.getElementById("replay-scroll-btn").addEventListener("click", replayScrollAnimation);
+      document.getElementById("view-letter-btn").addEventListener("click", showUnrollingLetter);
+      document.getElementById("logout-btn").addEventListener("click", logoutUser);
+      document.getElementById("news-form").addEventListener("submit", handlePublishNews);
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => showTab(btn.dataset.tab));
+      });
+
+      if (state.currentUser) {
+        syncUser(state.currentUser);
+        enterNewspaper();
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAp8D87FACSLjahXhXo8Xc1c6xyvyXImyg",
+      authDomain: "harry-potter-27a07.firebaseapp.com",
+      databaseURL: "https://harry-potter-27a07-default-rtdb.firebaseio.com",
+      projectId: "harry-potter-27a07",
+      storageBucket: "harry-potter-27a07.firebasestorage.app",
+      messagingSenderId: "189518207800",
+      appId: "1:189518207800:web:dab5c7fcd0e2be0abc7fcd"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const safeKey = (s) => String(s || "").trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
+
+    window.rtdbSaveUser = async (userObj) => {
+      await set(ref(db, `users/${safeKey(userObj.username)}`), userObj);
+    };
+
+    window.rtdbSavePost = async (postObj) => {
+      await set(ref(db, `posts/${safeKey(postObj.id)}`), postObj);
+    };
+
+    onValue(ref(db, "users"), (snap) => {
+      const val = snap.val() || {};
+      state.users = Object.values(val).filter(Boolean).map(u => mergeUser(null, u));
+      if (state.currentUser) {
+        syncUser(state.currentUser);
+        renderUsers();
+      }
+    }, () => {});
+
+    onValue(ref(db, "posts"), (snap) => {
+      const val = snap.val() || {};
+      state.posts = Object.entries(val)
+        .filter(([, item]) => item && typeof item === "object")
+        .map(([k, item]) => normalizePost({ id: item.id || k, ...item }, k))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) {
+        renderFeed();
+      }
+    }, () => {});
+  </script>
+</body>
+</html>
