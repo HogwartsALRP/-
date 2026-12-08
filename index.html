@@ -1,0 +1,4307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts: Ashes & Legacy — El profeta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #efe1c1;
+      --parchment-dark: #dec99e;
+      --parchment-card: #f6ebd2;
+      --ink: #241b14;
+      --ink-sepia: #3c2b1e;
+      --ink-soft: #66513e;
+      --wax-red: #8c1919;
+      --wax-red-dark: #540b0b;
+      --border-ink: #34261b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #14100d;
+      background-image: radial-gradient(circle at top, #291f17 0%, #0f0c09 100%);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= 1. SOLO INICIO DE SESIÓN ================= */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .login-first-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--parchment-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
+      padding: 26px 26px 28px;
+      color: var(--ink);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px double var(--border-ink);
+    }
+
+    .login-brand h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.75rem;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+
+    .login-brand p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      color: var(--ink-soft);
+    }
+
+    .login-first-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .login-first-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      color: var(--ink-sepia);
+    }
+
+    .title-selector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+
+    .title-selector select {
+      padding: 4px 8px;
+      background: var(--parchment);
+      border: 1px solid var(--ink-sepia);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.96rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--ink-sepia);
+      color: var(--ink-sepia);
+      font-family: 'Cinzel', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--ink-sepia);
+      color: var(--parchment);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1px solid var(--ink-sepia);
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .form-group input[type="file"] {
+      padding: 6px;
+      background: var(--parchment);
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .gallery-preview {
+      margin-top: 8px;
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border: 1px solid var(--ink-sepia);
+      display: none;
+    }
+
+    .gallery-preview.visible {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--ink-sepia);
+      color: var(--parchment);
+      border: 1px solid var(--ink);
+      font-family: 'Cinzel', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+    }
+
+    /* ================= 2. CARTA DESENROLLÁNDOSE LENTAMENTE ================= */
+    #letter-reveal-screen {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 4vw, 28px) clamp(10px, 3vw, 16px);
+    }
+
+    #scroll-wrapper {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scroll-roller {
+      width: 104%;
+      height: 22px;
+      background: linear-gradient(180deg, #b89864 0%, #f1dfb9 35%, #c5a46d 75%, #7d6035 100%);
+      border: 1px solid #4a3728;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
+      position: relative;
+      z-index: 4;
+    }
+
+    .scroll-roller::before, .scroll-roller::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 10px;
+      height: 14px;
+      background: #4a3728;
+      border-radius: 3px;
+    }
+    .scroll-roller::before { left: -6px; }
+    .scroll-roller::after { right: -6px; }
+
+    .scroll-body {
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0.25;
+      transform-origin: top center;
+      transition: max-height 4.2s cubic-bezier(0.25, 0.85, 0.35, 1), opacity 1.8s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      background-color: #ebd6ad;
+      background-image:
+        radial-gradient(circle at center, rgba(247, 235, 207, 0.3) 0%, rgba(168, 134, 84, 0.22) 100%),
+        url("./carta-hogwarts.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      border-left: 1px solid rgba(74, 55, 40, 0.35);
+      border-right: 1px solid rgba(74, 55, 40, 0.35);
+    }
+
+    #scroll-wrapper.unrolled .scroll-body {
+      max-height: 980px;
+      opacity: 1;
+    }
+
+    .letter-populated-info {
+      position: relative;
+      min-height: clamp(460px, 72vh, 760px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(90px, 22vw, 175px) clamp(20px, 6vw, 48px) clamp(24px, 6vw, 44px);
+      color: var(--ink);
+    }
+
+    .letter-custom-body {
+      background: rgba(247, 235, 207, 0.82);
+      backdrop-filter: blur(1px);
+      padding: clamp(12px, 2.8vw, 18px) clamp(14px, 3.5vw, 20px);
+      border: 1px solid rgba(60, 43, 30, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-top: 6px;
+    }
+
+    .letter-date-print {
+      text-align: right;
+      font-style: italic;
+      font-size: clamp(0.84rem, 2.3vw, 0.94rem);
+      color: var(--ink-sepia);
+      margin-bottom: 6px;
+      background: rgba(243, 228, 195, 0.88);
+      display: inline-block;
+      align-self: flex-end;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .letter-greeting-print {
+      font-size: clamp(0.98rem, 2.8vw, 1.1rem);
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-sepia);
+    }
+
+    .letter-story-copy {
+      font-size: clamp(0.88rem, 2.5vw, 0.98rem);
+      line-height: 1.44;
+      color: var(--ink-sepia);
+      margin-bottom: 8px;
+    }
+
+    .letter-meta-lines {
+      border-top: 1px dashed rgba(60, 43, 30, 0.35);
+      padding-top: 7px;
+      font-size: clamp(0.86rem, 2.4vw, 0.95rem);
+      color: var(--ink);
+    }
+
+    .letter-actions-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transition: opacity 1s ease 2.2s;
+    }
+
+    #scroll-wrapper.unrolled .letter-actions-bar {
+      opacity: 1;
+    }
+
+    @media (max-width: 520px) {
+      .letter-actions-bar { flex-direction: column; }
+      .letter-actions-bar .btn-small { justify-content: center; }
+    }
+
+    /* ================= 3. PERIÓDICO EL PROFETA ================= */
+    #newspaper-app {
+      display: none;
+      max-width: 1220px;
+      margin: 20px auto;
+      background: var(--parchment);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      padding: 20px 28px 40px;
+    }
+
+    @media (max-width: 640px) {
+      #newspaper-app {
+        margin: 10px auto;
+        padding: 14px 14px 28px;
+      }
+    }
+
+    .top-user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-ink);
+      font-size: 0.95rem;
+    }
+
+    .active-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-user-pill img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+
+    .btn-small {
+      padding: 5px 12px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-small:hover, .btn-small.active-filter {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .masthead {
+      text-align: center;
+      padding: 18px 0 14px;
+      border-bottom: 4px double var(--border-ink);
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--border-ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .masthead-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 1.02rem;
+      letter-spacing: 2px;
+      margin-top: 6px;
+      color: var(--ink-soft);
+    }
+
+    /* BANNER DE ÚLTIMA HORA */
+    .breaking-banner {
+      display: none;
+      margin-top: 14px;
+      background: var(--wax-red);
+      color: #fff8eb;
+      border: 2px solid var(--ink);
+      padding: 10px 14px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(84, 11, 11, 0.35);
+      text-align: left;
+    }
+
+    .breaking-banner.visible {
+      display: flex;
+    }
+
+    .breaking-badge {
+      background: #241b14;
+      color: #f6ebd2;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border: 1px solid #f6ebd2;
+      flex-shrink: 0;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--border-ink);
+      margin-bottom: 22px;
+    }
+
+    .nav-btn {
+      padding: 7px 13px;
+      background: transparent;
+      border: 1px solid transparent;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--ink);
+      color: var(--parchment);
+    }
+
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 14px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+    }
+
+    .highlight-box, .highlight-box * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .highlight-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-item {
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .paper-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .paper-layout > * { min-width: 0; }
+
+    @media (max-width: 860px) {
+      .paper-layout { grid-template-columns: 1fr; }
+    }
+
+    .article-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 20px;
+      margin-bottom: 22px;
+      min-width: 0;
+    }
+
+    .article-card.pinned {
+      border: 2px solid var(--wax-red);
+      box-shadow: inset 0 0 18px rgba(140, 25, 25, 0.08);
+    }
+
+    .article-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .article-kicker {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wax-red);
+      letter-spacing: 0.3px;
+      overflow-wrap: anywhere;
+    }
+
+    .article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.62rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .article-body-grid {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 580px) {
+      .article-body-grid { grid-template-columns: 1fr; }
+    }
+
+    /* RETRATO COMPLETO SIN RECORTES */
+    .article-portrait {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: top center;
+      border: 2px solid var(--ink);
+      filter: sepia(0.18) contrast(1.04);
+      background: var(--parchment-dark);
+      display: block;
+    }
+
+    .dossier-portrait-full {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      object-position: top center;
+      border: 2px solid var(--ink);
+      background: var(--parchment-dark);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dossier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      background: var(--parchment-dark);
+      border: 1px solid var(--ink-soft);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-role {
+      color: #ffffff;
+      border-color: rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .reactions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .react-btn {
+      padding: 4px 10px;
+      background: var(--parchment);
+      border: 1px solid var(--ink-soft);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .react-btn.reacted {
+      background: var(--ink);
+      color: var(--parchment);
+      border-color: var(--ink);
+    }
+
+    .comments-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--ink-soft);
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.15);
+    }
+
+    .comment-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .comment-meta {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-sepia);
+    }
+
+    .comment-compose {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--parchment);
+      padding: 10px;
+      border: 1px solid var(--ink-soft);
+    }
+
+    .comment-compose-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .comment-compose-header select {
+      padding: 3px 8px;
+      background: var(--parchment-card);
+      border: 1px solid var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .comment-compose-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .comment-compose-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--ink);
+      font-family: 'EB Garamond', serif;
+      font-size: 0.98rem;
+    }
+
+    .sidebar-box {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 16px;
+      margin-bottom: 20px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sidebar-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.08rem;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .whatsapp-role-box {
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .whatsapp-role-box p {
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .paste-box {
+      background: var(--parchment-dark);
+      border: 1px solid var(--border-ink);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .paste-box h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .extract-status {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--ink-sepia);
+      font-weight: 600;
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .two-col-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .user-directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .discord-profile-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .discord-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .discord-profile-top img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .char-group-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dotted rgba(0, 0, 0, 0.2);
+      font-size: 0.88rem;
+    }
+
+    .char-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    /* ================= INSTAGRAM MÁGICO ================= */
+    .gram-grid {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .gram-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .gram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      background: var(--parchment-dark);
+    }
+
+    .gram-author-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gram-author-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--ink);
+    }
+
+    .gram-photo {
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      background: #1d1610;
+      display: block;
+    }
+
+    .gram-body {
+      padding: 14px 16px 16px;
+    }
+
+    /* ================= CHISMÓGRAFO ================= */
+    .gossip-card {
+      background: var(--parchment-card);
+      border-left: 5px solid var(--wax-red);
+      border-top: 1px solid var(--border-ink);
+      border-right: 1px solid var(--border-ink);
+      border-bottom: 1px solid var(--border-ink);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    /* ================= QUIDDITCH · ESTILO GOOGLE DEPORTES ================= */
+    .houses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .house-card {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .house-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .house-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--ink);
+      background: var(--parchment-dark);
+      flex-shrink: 0;
+    }
+
+    .roster-line {
+      font-size: 0.9rem;
+      padding: 4px 0;
+      border-bottom: 1px dotted rgba(0, 0, 0, 0.16);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .gscore-match-card {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 2px solid var(--border-ink);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+
+    .gscore-top-title {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .gscore-pill-board {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      max-width: 520px;
+      margin: 0 auto 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      flex-wrap: wrap;
+    }
+
+    .gscore-team {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    .gscore-team img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .gscore-digits {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #0f172a;
+      padding: 0 6px;
+    }
+
+    .gscore-status-line {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .gscore-event-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .gscore-event-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .gscore-event-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #0f172a;
+    }
+
+    .gscore-event-dot {
+      width: 11px;
+      height: 14px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .gscore-minute-pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .gscore-player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .gscore-player-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gscore-player-left img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+    }
+
+    .gscore-player-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .gscore-player-sub {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .gscore-event-desc {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .decision-console {
+      background: var(--parchment-card);
+      color: var(--ink);
+      border: 1px solid var(--border-ink);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    .spectator-notice {
+      background: #e2e8f0;
+      color: #334155;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-paper {
+      background: var(--parchment);
+      border: 3px double var(--ink);
+      max-width: 760px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+    }
+
+    .full-sheet-box {
+      background: var(--parchment-card);
+      border: 1px solid var(--border-ink);
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="hogwarts-music" src="./musica-hogwarts.mp3" preload="auto"></audio>
+
+  <section id="login-screen">
+    <div class="login-first-card">
+      <div class="login-brand">
+        <h1>El profeta</h1>
+        <p>Hogwarts · Ashes &amp; Legacy</p>
+      </div>
+
+      <div class="login-first-header">
+        <h2>Acceso de usuario</h2>
+        <div class="title-selector">
+          <label for="letter-title-select">Tratamiento:</label>
+          <select id="letter-title-select">
+            <option value="Sr.">Sr.</option>
+            <option value="Sra.">Sra.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login-btn">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tab-register-btn">Crear usuario</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Usuario / Apodo</label>
+          <input type="text" id="login-username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <button type="submit" class="btn-primary">Iniciar sesión</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-username">Usuario / Apodo</label>
+          <input type="text" id="reg-username" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" required />
+        </div>
+        <div class="two-col-form">
+          <div class="form-group">
+            <label for="reg-age">Edad (opcional -> xx)</label>
+            <input type="text" id="reg-age" placeholder="xx" />
+          </div>
+          <div class="form-group">
+            <label for="reg-birthdate">Fecha de nacimiento (opcional -> xx/xx/xxxx)</label>
+            <input type="text" id="reg-birthdate" placeholder="xx/xx/xxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-avatar-file">Foto de perfil desde galería (opcional)</label>
+          <input type="file" id="reg-avatar-file" accept="image/*" />
+          <img id="reg-avatar-preview" class="gallery-preview" alt="Vista previa de perfil" />
+        </div>
+        <div class="form-group">
+          <label for="reg-bio">Presentación breve</label>
+          <input type="text" id="reg-bio" />
+        </div>
+        <button type="submit" class="btn-primary">Crear usuario</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="letter-reveal-screen">
+    <div id="scroll-wrapper">
+      <div class="scroll-roller"></div>
+
+      <div class="scroll-body">
+        <div class="letter-populated-info">
+          <div style="display:flex; justify-content:flex-end;">
+            <div class="letter-date-print" id="letter-entry-date"></div>
+          </div>
+
+          <div class="letter-custom-body">
+            <div class="letter-greeting-print" id="letter-greeting-line"></div>
+            <p class="letter-story-copy" id="letter-body-copy">
+              Le notificamos que su registro ha sido asentado en los archivos de <strong>Hogwarts: Ashes &amp; Legacy</strong> el <strong id="letter-body-date"></strong>. Sus crónicas, expedientes y movimientos quedarán bajo observación en las ediciones de <em>El profeta</em>.
+            </p>
+
+            <div class="letter-meta-lines">
+              <p><strong>Edad:</strong> <span id="letter-age-display">xx</span></p>
+              <p><strong>Fecha de nacimiento:</strong> <span id="letter-birthdate-display">xx/xx/xxxx</span></p>
+            </div>
+          </div>
+
+          <div class="letter-actions-bar">
+            <button type="button" class="btn-primary" id="enter-newspaper-btn" style="flex:1;">Continuar a El profeta</button>
+            <button type="button" class="btn-small" id="replay-scroll-btn">Volver a enrollar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-roller"></div>
+    </div>
+  </section>
+
+  <main id="newspaper-app">
+    <div class="top-user-bar">
+      <div class="active-user-pill" id="header-user-info"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-small" id="edit-profile-btn">Editar perfil</button>
+        <button type="button" class="btn-small" id="view-letter-btn">Ver mi carta</button>
+        <button type="button" class="btn-small" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>Edición de Londres</span>
+        <span id="masthead-entry-date">Crónica del mundo mágico</span>
+        <span>Precio: 5 Knuts</span>
+      </div>
+      <h1>El profeta</h1>
+      <div class="masthead-sub">Hogwarts · Ashes &amp; Legacy</div>
+
+      <div id="breaking-news-banner" class="breaking-banner"></div>
+    </header>
+
+    <nav class="main-nav">
+      <button type="button" class="nav-btn active" data-tab="portada">Portada y crónicas</button>
+      <button type="button" class="nav-btn" data-tab="publicar-noticia">Publicar noticia</button>
+      <button type="button" class="nav-btn" data-tab="registrar-ficha">Publicar expediente</button>
+      <button type="button" class="nav-btn" data-tab="archivo">Archivo ministerial</button>
+      <button type="button" class="nav-btn" data-tab="instagram-magico">Red mágica</button>
+      <button type="button" class="nav-btn" data-tab="chismografo">Chismógrafo</button>
+      <button type="button" class="nav-btn" data-tab="quidditch">Quidditch</button>
+      <button type="button" class="nav-btn" data-tab="usuarios">Directorio</button>
+    </nav>
+
+    <!-- 1. PORTADA (SOLO NOTICIAS / CRÓNICAS, SIN FICHAS SUELTAS) -->
+    <section id="tab-portada" class="tab-section active">
+      <div class="highlights-strip">
+        <div class="highlight-box">
+          <h3>📌 Ediciones ancladas</h3>
+          <div id="pinned-summary-list"></div>
+        </div>
+        <div class="highlight-box">
+          <h3>🔥 Noticias más reaccionadas</h3>
+          <div id="top-reacted-list"></div>
+        </div>
+      </div>
+
+      <div class="paper-layout">
+        <div id="news-feed"></div>
+
+        <aside>
+          <div class="sidebar-box">
+            <h3>Crónica del mundo abierto</h3>
+            <p style="font-size:0.95rem; margin-bottom:12px;">
+              Tras los sucesos de las primeras cuatro películas, la historia avanza con personajes más maduros, disputas en las sombras y consecuencias reales en cada decisión.
+            </p>
+            <div class="whatsapp-role-box">
+              <p>¿No estás en el rol? Entra aquí</p>
+              <a href="https://chat.whatsapp.com/GIFHWktADMIJjEhE8VPAkK?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:block; text-align:center; text-decoration:none;">Entrar al grupo de WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="sidebar-box">
+            <h3>Ranking de crónicas</h3>
+            <div id="sidebar-ranking"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PUBLICAR NOTICIA + ÚLTIMA HORA -->
+    <section id="tab-publicar-noticia" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Redacción de El profeta · Publicar noticia</h2>
+        <p style="margin-bottom:16px; color:var(--ink-soft);">
+          Indica si actúas como <strong>Periodista</strong> o si la noticia es de <strong>Última hora</strong> para destacarla en la portada.
+        </p>
+
+        <form id="news-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="n-is-journalist">¿Eres periodista?</label>
+              <select id="n-is-journalist">
+                <option value="si">Sí, soy periodista</option>
+                <option value="no">No, colaborador general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="n-is-breaking">¿Es noticia de última hora?</label>
+              <select id="n-is-breaking">
+                <option value="no">No, edición normal</option>
+                <option value="si">Sí, marcar como última hora</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="n-author-name">Nombre del personaje / firma</label>
+              <input type="text" id="n-author-name" placeholder="Ej. Rita Skeeter / Corresponsal" required />
+            </div>
+            <div class="form-group">
+              <label for="n-role-color">Color de etiqueta</label>
+              <select id="n-role-color">
+                <option value="#2563eb">Azul real (Prensa / Periodista)</option>
+                <option value="#15803d">Esmeralda</option>
+                <option value="#d97706">Ámbar</option>
+                <option value="#be123c">Carmesí</option>
+                <option value="#0e7490">Cian</option>
+                <option value="#7e22ce">Púrpura</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="journalist-extra-fields" class="paste-box">
+            <h3>Datos exclusivos de periodista</h3>
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="n-section">Sección / despacho</label>
+                <input type="text" id="n-section" placeholder="Ej. Asuntos del Ministerio / Londres" />
+              </div>
+              <div class="form-group">
+                <label for="n-location">Lugar del suceso</label>
+                <input type="text" id="n-location" placeholder="Ej. Londres / Callejón Diagon" />
+              </div>
+              <div class="form-group">
+                <label for="n-source">Fuente / testimonio</label>
+                <input type="text" id="n-source" placeholder="Ej. Testigos presenciales / Despacho oficial" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="n-title">Titular de la noticia</label>
+            <input type="text" id="n-title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="n-body">Cuerpo de la noticia</label>
+            <textarea id="n-body" rows="4" required></textarea>
+          </div>
+
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="n-main-file">Fotografía principal (opcional)</label>
+              <input type="file" id="n-main-file" accept="image/*" />
+              <img id="n-main-preview" class="gallery-preview" alt="Vista previa principal" />
+            </div>
+            <div class="form-group">
+              <label for="n-image-file">Otra fotografía de la noticia (opcional)</label>
+              <input type="file" id="n-image-file" accept="image/*" />
+              <img id="n-image-preview" class="gallery-preview" alt="Vista previa de noticia" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Publicar noticia en portada</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. REGISTRAR EXPEDIENTE (SELECTOR EXPLÍCITO OC / CANON) -->
+    <section id="tab-registrar-ficha" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Registrar nuevo expediente</h2>
+        <p style="margin-bottom:16px; color:var(--ink-soft);">
+          Los expedientes se guardan directamente en el <strong>Archivo ministerial</strong> y quedan ligados a tu perfil.
+        </p>
+
+        <div class="paste-box">
+          <h3>Pegar ficha completa (opcional)</h3>
+          <div class="form-group">
+            <textarea id="f-paste-raw" rows="5" placeholder="Pega aquí la ficha completa si deseas incluirla en el expediente..."></textarea>
+          </div>
+          <button type="button" class="btn-small" id="extract-sheet-btn">Tomar datos de la ficha pegada</button>
+          <div id="extract-status" class="extract-status"></div>
+        </div>
+
+        <form id="dossier-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="dossier-kind">Clasificación del personaje</label>
+              <select id="dossier-kind" required>
+                <option value="oc">OC (Personaje original)</option>
+                <option value="canon">Canon (Personaje conocido del universo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-nombre">Nombre completo</label>
+              <input type="text" id="f-nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="f-edad">Edad (mínimo 16 años)</label>
+              <input type="number" id="f-edad" min="16" max="150" value="18" required />
+            </div>
+            <div class="form-group">
+              <label for="f-ocupacion">Posición / ocupación</label>
+              <input type="text" id="f-ocupacion" placeholder="Ej. Alumna, Profesor, Auror, Sanador..." required />
+            </div>
+            <div class="form-group">
+              <label for="f-bando-publico">Bando / lealtad</label>
+              <input type="text" id="f-bando-publico" placeholder="Ej. Gryffindor, Ministerio, Neutral..." required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-imagen-file">Subir retrato desde galería</label>
+            <input type="file" id="f-imagen-file" accept="image/*" />
+            <img id="f-imagen-preview" class="gallery-preview" alt="Vista previa del retrato" />
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar en Archivo ministerial</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. ARCHIVO MINISTERIAL -->
+    <section id="tab-archivo" class="tab-section">
+      <div style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="search-dossier" placeholder="Buscar por nombre, posición, bando o usuario..." style="flex:1; min-width:220px; padding:8px 12px; border:1px solid var(--ink);" />
+        <button type="button" class="btn-small active-filter" id="filter-arch-all">Todos</button>
+        <button type="button" class="btn-small" id="filter-arch-mine">Mis expedientes</button>
+        <button type="button" class="btn-small" id="filter-arch-oc">Solo OC</button>
+        <button type="button" class="btn-small" id="filter-arch-canon">Solo Canon</button>
+      </div>
+      <div id="archive-list" class="user-directory-grid"></div>
+    </section>
+
+    <!-- 5. INSTAGRAM MÁGICO (RED MÁGICA INDEPENDIENTE) -->
+    <section id="tab-instagram-magico" class="tab-section">
+      <div class="gram-grid">
+        <div class="article-card">
+          <h2 class="article-title">Red mágica · Publicar momento</h2>
+          <p style="margin-bottom:14px; color:var(--ink-soft);">
+            Elige con cuál de tus personajes subes la fotografía o momento. Sus reacciones son independientes de El profeta.
+          </p>
+          <form id="gram-form">
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="gram-persona-select">Publicar como:</label>
+                <select id="gram-persona-select"></select>
+              </div>
+              <div class="form-group">
+                <label for="gram-location">Ubicación mágica (opcional)</label>
+                <input type="text" id="gram-location" placeholder="Ej. Torre de Astronomía / Hogsmeade" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="gram-caption">Pie de foto / publicación</label>
+              <textarea id="gram-caption" rows="2" placeholder="Escribe lo que comparte tu personaje..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="gram-photo-file">Fotografía desde galería (opcional)</label>
+              <input type="file" id="gram-photo-file" accept="image/*" />
+              <img id="gram-photo-preview" class="gallery-preview" alt="Vista previa" />
+            </div>
+            <button type="submit" class="btn-primary">Compartir en Red mágica</button>
+          </form>
+        </div>
+
+        <div id="gram-feed"></div>
+      </div>
+    </section>
+
+    <!-- 6. CHISMÓGRAFO -->
+    <section id="tab-chismografo" class="tab-section">
+      <div class="gram-grid">
+        <div class="article-card">
+          <h2 class="article-title">El chismógrafo de Hogwarts</h2>
+          <p style="margin-bottom:14px; color:var(--ink-soft);">
+            Suelta un rumor anónimo o fírmalo con tu nombre o personaje. Tiene sus propias reacciones y comentarios.
+          </p>
+          <form id="gossip-form">
+            <div class="two-col-form">
+              <div class="form-group">
+                <label for="gossip-persona-select">Firma del rumor:</label>
+                <select id="gossip-persona-select"></select>
+              </div>
+              <div class="form-group">
+                <label for="gossip-tag">Etiqueta del chisme</label>
+                <select id="gossip-tag">
+                  <option value="Pasillos de Hogwarts">Pasillos de Hogwarts</option>
+                  <option value="Romance y secretos">Romance y secretos</option>
+                  <option value="Ministerio y sombras">Ministerio y sombras</option>
+                  <option value="Gradas de Quidditch">Gradas de Quidditch</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="gossip-text">¿Qué se anda diciendo?</label>
+              <textarea id="gossip-text" rows="3" placeholder="Dicen por ahí que..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Publicar en el chismógrafo</button>
+          </form>
+        </div>
+
+        <div id="gossip-feed"></div>
+      </div>
+    </section>
+
+    <!-- 7. QUIDDITCH (EQUIPOS, INSCRIPCIÓN Y MARCADOR ESTILO GOOGLE) -->
+    <section id="tab-quidditch" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Copa de Quidditch · Equipos de las 4 casas</h2>
+        <p style="margin-bottom:14px; color:var(--ink-soft);">
+          Únete a tu casa con un personaje y puesto, personaliza el escudo si eres miembro e inscribe al equipo para competir.
+        </p>
+
+        <form id="quidditch-join-form" class="paste-box">
+          <h3>Unirme a un equipo de Quidditch</h3>
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="q-join-house">Casa</label>
+              <select id="q-join-house">
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="q-join-character">Tu personaje</label>
+              <select id="q-join-character"></select>
+            </div>
+            <div class="form-group">
+              <label for="q-join-position">Posición en cancha</label>
+              <select id="q-join-position">
+                <option value="Capitán / Cazador">Capitán / Cazador</option>
+                <option value="Cazador">Cazador</option>
+                <option value="Golpeador">Golpeador</option>
+                <option value="Guardián">Guardián</option>
+                <option value="Buscador">Buscador</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Alistar personaje en la casa</button>
+        </form>
+
+        <div id="quidditch-houses-grid" class="houses-grid"></div>
+      </div>
+
+      <div class="article-card">
+        <h2 class="article-title">Programar cruce de Quidditch</h2>
+        <form id="quidditch-match-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="q-home-house">Casa local</label>
+              <select id="q-home-house">
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="q-away-house">Casa visitante</label>
+              <select id="q-away-house">
+                <option value="Slytherin">Slytherin</option>
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="q-match-date">Fecha / jornada del encuentro</label>
+              <input type="text" id="q-match-date" placeholder="Ej. Sábado · Jornada 1 · Estadio de Hogwarts" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Crear partido en el marcador</button>
+        </form>
+      </div>
+
+      <div id="quidditch-matches-list"></div>
+    </section>
+
+    <!-- 8. DIRECTORIO DE USUARIOS (OC, CANON Y CARGOS SEPARADOS) -->
+    <section id="tab-usuarios" class="tab-section">
+      <div id="users-directory-list" class="user-directory-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="dossier-modal">
+    <div class="modal-paper">
+      <button type="button" class="btn-small" id="close-modal-btn" style="float:right;">Cerrar</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#3c2b1e"/><circle cx="80" cy="60" r="28" fill="#dec99e"/><path d="M30 142c6-26 26-40 50-40s44 14 50 40" fill="#dec99e"/></svg>`);
+    const DEFAULT_PORTRAIT = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300"><rect width="240" height="300" fill="#dec99e"/><rect x="14" y="14" width="212" height="272" fill="none" stroke="#3c2b1e" stroke-width="3"/><text x="120" y="145" font-family="Georgia, serif" font-size="18" fill="#3c2b1e" text-anchor="middle">El profeta</text><text x="120" y="172" font-family="Georgia, serif" font-size="13" fill="#66513e" text-anchor="middle">Archivo oficial</text></svg>`);
+
+    function makeHouseSvg(primary, secondary, letter) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="${primary}" stroke="${secondary}" stroke-width="6"/><text x="60" y="74" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="${secondary}" text-anchor="middle">${letter}</text></svg>`);
+    }
+
+    const HOUSE_DEFAULTS = {
+      Gryffindor: { name: "Gryffindor", color: "#991b1b", accent: "#fbbf24", logo: makeHouseSvg("#7f1d1d", "#fbbf24", "G") },
+      Slytherin: { name: "Slytherin", color: "#14532d", accent: "#cbd5e1", logo: makeHouseSvg("#14532d", "#e2e8f0", "S") },
+      Hufflepuff: { name: "Hufflepuff", color: "#b45309", accent: "#fef08a", logo: makeHouseSvg("#ca8a04", "#1c1917", "H") },
+      Ravenclaw: { name: "Ravenclaw", color: "#1e3a8a", accent: "#bfdbfe", logo: makeHouseSvg("#1e3a8a", "#93c5fd", "R") }
+    };
+
+    const QUIDDITCH_DECISIONS = [
+      // OFENSIVA (15)
+      { id: "of-1", cat: "Ofensiva · Quaffle", label: "Finta Porskoff en formación cerrada", type: "goal", pts: 10, risk: 0.25, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "ejecuta la finta Porskoff y encesta en el aro superior." },
+      { id: "of-2", cat: "Ofensiva · Quaffle", label: "Formación Cabeza de Halcón", type: "goal", pts: 10, risk: 0.22, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "rompe la línea rival en formación Cabeza de Halcón y marca." },
+      { id: "of-3", cat: "Ofensiva · Quaffle", label: "Pase cruzado al aro izquierdo", type: "goal", pts: 10, risk: 0.2, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "conecta un pase cruzado preciso y anota en el aro izquierdo." },
+      { id: "of-4", cat: "Ofensiva · Quaffle", label: "Disparo rasante a máxima velocidad", type: "goal", pts: 10, risk: 0.28, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "lanza un tiro rasante imposible para el guardián." },
+      { id: "of-5", cat: "Ofensiva · Quaffle", label: "Contraataque relámpago tras rebote", type: "goal", pts: 10, risk: 0.24, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "encabeza un contraataque relámpago y suma 10 puntos." },
+      { id: "of-6", cat: "Ofensiva · Quaffle", label: "Amague doble frente al guardián", type: "goal", pts: 10, risk: 0.26, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "engaña al guardián con un amague doble y anota." },
+      { id: "of-7", cat: "Ofensiva · Quaffle", label: "Lanzamiento de revés en picada", type: "goal", pts: 10, risk: 0.3, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "suelta un lanzamiento de revés en picada directa al aro central." },
+      { id: "of-8", cat: "Ofensiva · Quaffle", label: "Cruce aéreo con cambio de quaffle", type: "goal", pts: 10, risk: 0.21, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "culmina un cruce aéreo limpio para ampliar la ventaja." },
+      { id: "of-9", cat: "Ofensiva · Quaffle", label: "Presión alta en zona de anotación", type: "goal", pts: 10, risk: 0.27, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "roba la quaffle bajo presión alta y convierte el tanto." },
+      { id: "of-10", cat: "Ofensiva · Quaffle", label: "Tiro bombeado por encima del guardián", type: "goal", pts: 10, risk: 0.29, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "coloca un tiro bombeado milimétrico por encima del guardián." },
+      { id: "of-11", cat: "Ofensiva · Quaffle", label: "Desmarque vertical por el flanco", type: "goal", pts: 10, risk: 0.23, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "gana la espalda por el flanco y encesta sin oposición." },
+      { id: "of-12", cat: "Ofensiva · Quaffle", label: "Pared rápida entre cazadores", type: "goal", pts: 10, risk: 0.2, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "arma una pared rápida entre cazadores y celebra el gol." },
+      { id: "of-13", cat: "Ofensiva · Quaffle", label: "Finta de pase y tiro directo", type: "goal", pts: 10, risk: 0.25, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "finge el pase lateral y clava la quaffle en el aro derecho." },
+      { id: "of-14", cat: "Ofensiva · Quaffle", label: "Ataque en espiral sobre los aros", type: "goal", pts: 10, risk: 0.31, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "completa un ataque en espiral y suma diez puntos más." },
+      { id: "of-15", cat: "Ofensiva · Quaffle", label: "Remate inmediato tras bloqueo", type: "goal", pts: 10, risk: 0.24, badgeColor: "#16a34a", badgeText: "Gol de quaffle (+10)", desc: "aprovecha el bloqueo de su compañero y manda la quaffle adentro." },
+
+      // DEFENSA Y GUARDIÁN (12)
+      { id: "df-1", cat: "Defensa · Guardián", label: "Maniobra Estrella de Mar y Palo", type: "save", pts: 0, risk: 0.18, badgeColor: "#2563eb", badgeText: "Atajada espectacular", desc: "se suspende horizontalmente en el palo y detiene un gol cantado." },
+      { id: "df-2", cat: "Defensa · Guardián", label: "Doble cobertura de los tres aros", type: "save", pts: 0, risk: 0.15, badgeColor: "#2563eb", badgeText: "Muro defensivo", desc: "cierra todos los ángulos de disparo con una cobertura impecable." },
+      { id: "df-3", cat: "Defensa · Guardián", label: "Despeje largo a mano cambiada", type: "save", pts: 0, risk: 0.2, badgeColor: "#2563eb", badgeText: "Atajada clave", desc: "despeja a mano cambiada un tiro que iba directo a la escuadra." },
+      { id: "df-4", cat: "Defensa · Guardián", label: "Intercepción aérea en el círculo", type: "save", pts: 0, risk: 0.19, badgeColor: "#2563eb", badgeText: "Intercepción", desc: "corta el pase final antes de que el cazador rival arme el disparo." },
+      { id: "df-5", cat: "Defensa · Guardián", label: "Cierre de ángulo en salida rápida", type: "save", pts: 0, risk: 0.22, badgeColor: "#2563eb", badgeText: "Salida defensiva", desc: "achica el espacio con valentía y frustra el mano a mano." },
+      { id: "df-6", cat: "Defensa · Guardián", label: "Repliegue táctico de cazadores", type: "save", pts: 0, risk: 0.16, badgeColor: "#2563eb", badgeText: "Repliegue ordenado", desc: "ordena el repliegue del equipo y recupera la posesión limpia." },
+      { id: "df-7", cat: "Defensa · Guardián", label: "Bloqueo doble en el aro central", type: "save", pts: 0, risk: 0.2, badgeColor: "#2563eb", badgeText: "Bloqueo en el aro", desc: "rechaza dos disparos consecutivos sobre el aro central." },
+      { id: "df-8", cat: "Defensa · Guardián", label: "Robo limpio de quaffle en medio campo", type: "save", pts: 0, risk: 0.18, badgeColor: "#2563eb", badgeText: "Robo de quaffle", desc: "anticipa el pase en medio campo y corta el avance rival." },
+      { id: "df-9", cat: "Defensa · Guardián", label: "Vuelo lateral de emergencia", type: "save", pts: 0, risk: 0.23, badgeColor: "#2563eb", badgeText: "Atajada en vuelo", desc: "se lanza de extremo a extremo para desviar la quaffle con la punta de los dedos." },
+      { id: "df-10", cat: "Defensa · Guardián", label: "Marcaje estrecho al capitán rival", type: "save", pts: 0, risk: 0.17, badgeColor: "#2563eb", badgeText: "Marcaje cerrado", desc: "asfixia la salida del capitán rival y fuerza un pase impreciso." },
+      { id: "df-11", cat: "Defensa · Guardián", label: "Desvío con el mango de la escoba", type: "save", pts: 0, risk: 0.25, badgeColor: "#2563eb", badgeText: "Desvío in extremis", desc: "desvía la quaffle con el mango de la escoba en el último segundo." },
+      { id: "df-12", cat: "Defensa · Guardián", label: "Contención en zona baja", type: "save", pts: 0, risk: 0.15, badgeColor: "#2563eb", badgeText: "Contiene el ataque", desc: "sostiene la línea defensiva y neutraliza la embestida." },
+
+      // GOLPEADORES Y FALTAS (12)
+      { id: "bl-1", cat: "Golpeadores · Bludger", label: "Golpe de revés directo al buscador rival", type: "bludger", pts: 0, risk: 0.26, badgeColor: "#d97706", badgeText: "Impacto de bludger", desc: "conecta un batazo seco que obliga al buscador rival a perder altura." },
+      { id: "bl-2", cat: "Golpeadores · Bludger", label: "Escudo de bludger para proteger al cazador", type: "bludger", pts: 0, risk: 0.18, badgeColor: "#d97706", badgeText: "Cobertura de golpeador", desc: "desvía una bludger peligrosa y abre camino libre para su cazador." },
+      { id: "bl-3", cat: "Golpeadores · Bludger", label: "Batazo cruzado al guardián", type: "bludger", pts: 0, risk: 0.28, badgeColor: "#d97706", badgeText: "Presión con bludger", desc: "manda una bludger rasante frente a los aros y desestabiliza al guardián." },
+      { id: "bl-4", cat: "Golpeadores · Bludger", label: "Doble batazo coordinado", type: "bludger", pts: 0, risk: 0.24, badgeColor: "#d97706", badgeText: "Doble batazo", desc: "coordina un doble golpeo que dispersa la formación ofensiva rival." },
+      { id: "bl-5", cat: "Golpeadores · Bludger", label: "Intercepción de bludger en picada", type: "bludger", pts: 0, risk: 0.2, badgeColor: "#d97706", badgeText: "Bludger desviada", desc: "intercepta en picada una bludger dirigida hacia su propio buscador." },
+      { id: "bl-6", cat: "Golpeadores · Bludger", label: "Barrido de zona con bludger", type: "bludger", pts: 0, risk: 0.22, badgeColor: "#d97706", badgeText: "Zona despejada", desc: "limpia el corredor central a base de batazos precisos." },
+      { id: "bl-7", cat: "Golpeadores · Bludger", label: "Cruce agresivo en disputa aérea (riesgo de falta)", type: "foul", pts: 0, risk: 0.45, badgeColor: "#eab308", badgeText: "Advertencia o falta", desc: "comete un cruce demasiado cerrado en el aire y el árbitro señala falta." },
+      { id: "bl-8", cat: "Golpeadores · Bludger", label: "Bloqueo de cola de escoba (riesgo de penal)", type: "foul", pts: 0, risk: 0.48, badgeColor: "#eab308", badgeText: "Falta señalada", desc: "traba la cola de la escoba rival y recibe una amonestación del árbitro." },
+      { id: "bl-9", cat: "Golpeadores · Bludger", label: "Golpe largo desde banda a banda", type: "bludger", pts: 0, risk: 0.24, badgeColor: "#d97706", badgeText: "Batazo de larga distancia", desc: "envía una bludger de banda a banda que corta el contragolpe." },
+      { id: "bl-10", cat: "Golpeadores · Bludger", label: "Defensa cerrada alrededor de los aros", type: "bludger", pts: 0, risk: 0.19, badgeColor: "#d97706", badgeText: "Perímetro protegido", desc: "mantiene a raya a los cazadores rivales con control total de bludgers." },
+      { id: "bl-11", cat: "Golpeadores · Bludger", label: "Desvío aéreo al límite", type: "bludger", pts: 0, risk: 0.25, badgeColor: "#d97706", badgeText: "Golpe reflejo", desc: "reacciona por instinto y devuelve la bludger hacia campo contrario." },
+      { id: "bl-12", cat: "Golpeadores · Bludger", label: "Intimidación en zona de snitch", type: "bludger", pts: 0, risk: 0.27, badgeColor: "#d97706", badgeText: "Disputa en altura", desc: "obliga al buscador rival a abandonar la persecución de la snitch." },
+
+      // BUSCADOR Y SNITCH (11)
+      { id: "sn-1", cat: "Buscador · Snitch", label: "Avistamiento en altura y persecución", type: "snitch_sight", pts: 0, risk: 0.2, badgeColor: "#7e22ce", badgeText: "Snitch avistada", desc: "detecta el destello dorado sobre las torres e inicia la persecución." },
+      { id: "sn-2", cat: "Buscador · Snitch", label: "Amague de Wronski en picada", type: "snitch_sight", pts: 0, risk: 0.32, badgeColor: "#7e22ce", badgeText: "Amague de Wronski", desc: "ejecuta un amague de Wronski vertiginoso y saca ventaja en el aire." },
+      { id: "sn-3", cat: "Buscador · Snitch", label: "Vuelo rasante sobre el césped", type: "snitch_sight", pts: 0, risk: 0.25, badgeColor: "#7e22ce", badgeText: "Persecución rasante", desc: "roza el césped a toda velocidad siguiendo el rastro de la snitch." },
+      { id: "sn-4", cat: "Buscador · Snitch", label: "Maniobra entre gradas a máxima velocidad", type: "snitch_sight", pts: 0, risk: 0.28, badgeColor: "#7e22ce", badgeText: "Vuelo entre gradas", desc: "esquiva los postes de las gradas sin perder de vista la snitch." },
+      { id: "sn-5", cat: "Buscador · Snitch", label: "Búsqueda silenciosa sobre las nubes", type: "snitch_sight", pts: 0, risk: 0.18, badgeColor: "#7e22ce", badgeText: "Rastreo en altura", desc: "gana altura estratégica para dominar todo el estadio desde arriba." },
+      { id: "sn-6", cat: "Buscador · Snitch", label: "Codo a codo por la Snitch Dorada", type: "snitch_sight", pts: 0, risk: 0.3, badgeColor: "#7e22ce", badgeText: "Duelo de buscadores", desc: "mantiene el pulso codo a codo a centímetros de la snitch." },
+      { id: "sn-7", cat: "Buscador · Snitch", label: "Giro cerrado de 180 grados", type: "snitch_sight", pts: 0, risk: 0.24, badgeColor: "#7e22ce", badgeText: "Giro cerrado", desc: "invierte la trayectoria en seco cuando la snitch cambia de rumbo." },
+      { id: "sn-8", cat: "Buscador · Snitch", label: "Sprint vertical al límite de la escoba", type: "snitch_sight", pts: 0, risk: 0.29, badgeColor: "#7e22ce", badgeText: "Sprint vertical", desc: "exprime la escoba al máximo en ascenso vertical tras el destello." },
+      { id: "sn-9", cat: "Buscador · Snitch", label: "Captura de la Snitch Dorada (+150 y fin)", type: "snitch_catch", pts: 150, risk: 0.38, badgeColor: "#b45309", badgeText: "✨ Snitch atrapada (+150)", desc: "extiende el brazo en el instante decisivo, atrapa la Snitch Dorada y cierra el partido." },
+      { id: "sn-10", cat: "Buscador · Snitch", label: "Picada final por la Snitch (+150 y fin)", type: "snitch_catch", pts: 150, risk: 0.42, badgeColor: "#b45309", badgeText: "✨ Snitch atrapada (+150)", desc: "se lanza sin freno en picada final y asegura la Snitch Dorada para su casa." },
+      { id: "sn-11", cat: "Buscador · Snitch", label: "Cierre épico atrapando la Snitch (+150)", type: "snitch_catch", pts: 150, risk: 0.4, badgeColor: "#b45309", badgeText: "✨ Snitch atrapada (+150)", desc: "supera al buscador rival en el último suspiro y captura la Snitch Dorada." }
+    ];
+
+    const MONTHS_ES = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    const POSITION_COLOR_MAP = [
+      { keys: ["alumna", "alumno", "estudiante", "prefecto", "prefecta"], color: "#b91c1c" },
+      { keys: ["profesor", "profesora", "docente", "catedratico", "catedrático", "director", "directora"], color: "#1d4ed8" },
+      { keys: ["auror", "inquisidor", "inquisidora", "cazarrecompensas"], color: "#15803d" },
+      { keys: ["periodista", "reportero", "reportera", "corresponsal", "redactor", "redactora", "prensa"], color: "#2563eb" },
+      { keys: ["sanador", "sanadora", "mediomago", "mediomaga", "enfermero", "enfermera"], color: "#0f766e" },
+      { keys: ["ministerio", "funcionario", "funcionaria", "magilé", "magile", "diplomatico", "diplomático"], color: "#6d28d9" },
+      { keys: ["comerciante", "dueño", "dueña", "tabernero", "tabernera", "boticario", "boticaria"], color: "#b45309" },
+      { keys: ["mortifago", "mortífago", "infiltrado", "infiltrada", "oscuro", "oscura"], color: "#3f3f46" }
+    ];
+
+    const ROLE_COLOR_PALETTE = [
+      "#15803d",
+      "#1d4ed8",
+      "#b45309",
+      "#be123c",
+      "#0e7490",
+      "#7e22ce"
+    ];
+
+    let archiveFilterMode = "all";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getRoleColor(ocupacion, fallbackLabel = "") {
+      const text = `${ocupacion || ""} ${fallbackLabel || ""}`.toLowerCase();
+      for (const entry of POSITION_COLOR_MAP) {
+        if (entry.keys.some(k => text.includes(k))) return entry.color;
+      }
+      const seed = String(ocupacion || fallbackLabel || "posicion").toLowerCase();
+      let hash = 0;
+      for (let i = 0; i < seed.length; i++) {
+        hash = seed.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      return ROLE_COLOR_PALETTE[Math.abs(hash) % ROLE_COLOR_PALETTE.length];
+    }
+
+    function buildFullSheetText(d) {
+      if (d.rawSheet && String(d.rawSheet).trim()) return String(d.rawSheet).trim();
+      return [
+        `Expediente oficial · El profeta`,
+        `Clasificación: ${d.kind === "canon" ? "Canon (Figura conocida)" : "OC (Personaje original)"}`,
+        `Nombre completo: ${d.nombre}`,
+        `Edad: ${d.edad} años`,
+        `Posición / ocupación: ${d.ocupacion}`,
+        `Bando / lealtad: ${d.bandoPublico}`,
+        `Usuario vinculado: ${d.ownerUsername || "Sin vincular"}`
+      ].join("\n");
+    }
+
+    function isPostOwnedByCurrentUser(post) {
+      if (!state.currentUser || !state.currentUser.username || !post) return false;
+      const me = state.currentUser.username.trim().toLowerCase();
+      const owner = String((post.dossier && post.dossier.ownerUsername) || post.authorUsername || "").trim().toLowerCase();
+      return Boolean(owner && owner === me);
+    }
+
+    function isCharacterAlreadyInCurrentUser(dossier) {
+      if (!state.currentUser || !dossier || !dossier.nombre) return false;
+      const targetName = dossier.nombre.trim().toLowerCase();
+      const ocList = parseCharacterList(state.currentUser.ocList, "OC");
+      const canonList = parseCharacterList(state.currentUser.canonList, "Canon");
+      return [...ocList, ...canonList].some(item => item.name.trim().toLowerCase() === targetName);
+    }
+
+    function normalizeReactions(r) {
+      const base = (r && typeof r === "object") ? r : {};
+      const toArr = (val) => {
+        if (Array.isArray(val)) return val.filter(Boolean);
+        if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+        return [];
+      };
+      return {
+        like: toArr(base.like),
+        love: toArr(base.love),
+        laugh: toArr(base.laugh),
+        angry: toArr(base.angry)
+      };
+    }
+
+    function normalizeComments(rawComments) {
+      const list = Array.isArray(rawComments)
+        ? rawComments
+        : (rawComments && typeof rawComments === "object" ? Object.values(rawComments) : []);
+      return list
+        .filter(c => c && typeof c === "object")
+        .map(c => ({
+          user: String(c.user || c.author || "Usuario").trim() || "Usuario",
+          displayAs: String(c.displayAs || c.user || c.author || "Usuario").trim() || "Usuario",
+          avatar: c.avatar || DEFAULT_AVATAR,
+          text: String(c.text || c.comment || "").trim()
+        }))
+        .filter(c => c.text);
+    }
+
+    function normalizePost(raw, fallbackId = "post-item") {
+      const src = (raw && typeof raw === "object") ? raw : {};
+      const id = String(src.id || fallbackId).trim() || fallbackId;
+      const authorUsername = String(src.authorUsername || src.author || "RedaccionProfeta").trim() || "RedaccionProfeta";
+      const kicker = String(src.kicker || src.category || src.tag || "Crónica · El profeta").trim() || "Crónica · El profeta";
+      const title = String(src.title || src.headline || src.name || "Edición de El profeta").trim() || "Edición de El profeta";
+      const summary = String(src.summary || src.body || src.content || src.description || "Publicación registrada en los archivos de El profeta.").trim();
+
+      let portrait = String(src.portrait || src.image || src.imageUrl || DEFAULT_PORTRAIT).trim();
+      if (!portrait || portrait === "undefined" || portrait === "null") portrait = DEFAULT_PORTRAIT;
+
+      const rawPills = Array.isArray(src.pills)
+        ? src.pills
+        : (src.pills && typeof src.pills === "object" ? Object.values(src.pills) : []);
+      const pills = rawPills.map(t => String(t || "").trim()).filter(Boolean);
+
+      let dossier = null;
+      if (src.dossier && typeof src.dossier === "object") {
+        const d = src.dossier;
+        const nombre = String(d.nombre || title).trim() || "Expediente";
+        const edad = String(d.edad || "18").trim() || "18";
+        const ocupacion = String(d.ocupacion || "Sin especificar").trim() || "Sin especificar";
+        const bandoPublico = String(d.bandoPublico || d.bando || "Sin especificar").trim() || "Sin especificar";
+        const ownerUsername = String(d.ownerUsername || authorUsername).trim() || authorUsername;
+        let dImg = String(d.imagen || portrait || DEFAULT_PORTRAIT).trim();
+        if (!dImg || dImg === "undefined" || dImg === "null") dImg = DEFAULT_PORTRAIT;
+        const color = getRoleColor(ocupacion, nombre);
+        dossier = {
+          kind: d.kind === "canon" ? "canon" : "oc",
+          nombre,
+          edad,
+          ocupacion,
+          bandoPublico,
+          ownerUsername,
+          color,
+          imagen: dImg,
+          rawSheet: String(d.rawSheet || "").trim(),
+          fullSheet: buildFullSheetText({
+            ...d,
+            kind: d.kind === "canon" ? "canon" : "oc",
+            nombre,
+            edad,
+            ocupacion,
+            bandoPublico,
+            ownerUsername
+          })
+        };
+      }
+
+      return {
+        ...src,
+        id,
+        createdAt: Number(src.createdAt) || Date.now(),
+        pinned: Boolean(src.pinned),
+        isBreaking: Boolean(src.isBreaking),
+        authorUsername,
+        kicker,
+        title,
+        summary,
+        portrait,
+        pills: pills.length ? pills : ["Crónica"],
+        reactions: normalizeReactions(src.reactions),
+        comments: normalizeComments(src.comments),
+        dossier
+      };
+    }
+
+    function parseCharacterList(rawValue, defaultType) {
+      if (!rawValue) return [];
+      const items = Array.isArray(rawValue)
+        ? rawValue
+        : String(rawValue).split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+
+      return items.map(entry => {
+        if (typeof entry === "object" && entry !== null) {
+          const name = String(entry.name || "").trim();
+          const ocupacion = String(entry.ocupacion || "").trim();
+          return {
+            name,
+            ocupacion,
+            color: getRoleColor(ocupacion, name),
+            type: entry.type || defaultType
+          };
+        }
+        const parts = String(entry).split("·").map(p => p.trim()).filter(Boolean);
+        const name = parts[0] || "";
+        const ocupacion = parts[1] || "";
+        return {
+          name,
+          ocupacion,
+          color: getRoleColor(ocupacion, name),
+          type: defaultType
+        };
+      }).filter(item => item.name);
+    }
+
+    function formatEntryDate(dateObj = new Date()) {
+      return `${dateObj.getDate()} de ${MONTHS_ES[dateObj.getMonth()]}`;
+    }
+
+    function readFileAsDataUrl(fileInput, callback) {
+      const file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) {
+        callback(null);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.onerror = () => callback(null);
+      reader.readAsDataURL(file);
+    }
+
+    function bindImagePreview(inputId, previewId) {
+      const inputEl = document.getElementById(inputId);
+      const previewEl = document.getElementById(previewId);
+      if (!inputEl || !previewEl) return;
+      inputEl.addEventListener("change", () => {
+        readFileAsDataUrl(inputEl, (dataUrl) => {
+          if (dataUrl) {
+            previewEl.src = dataUrl;
+            previewEl.classList.add("visible");
+          } else {
+            previewEl.src = "";
+            previewEl.classList.remove("visible");
+          }
+        });
+      });
+    }
+
+    function withTimeout(promise, ms = 1000) {
+      return Promise.race([
+        Promise.resolve(promise),
+        new Promise((resolve) => setTimeout(() => resolve(null), ms))
+      ]);
+    }
+
+    let state = {
+      currentUser: (() => {
+        try {
+          return JSON.parse(localStorage.getItem("hp_current_user_rtdb_v1") || "null");
+        } catch (_) {
+          return null;
+        }
+      })(),
+      users: [],
+      posts: [],
+      gramPosts: [],
+      gossipPosts: [],
+      quidditchTeams: {},
+      quidditchMatches: []
+    };
+
+    function saveLocalSession() {
+      try {
+        localStorage.setItem("hp_current_user_rtdb_v1", JSON.stringify(state.currentUser));
+      } catch (_) {}
+    }
+
+    function mergeUserRecords(existing, incoming) {
+      return {
+        ...(existing || {}),
+        ...(incoming || {}),
+        username: (incoming && incoming.username) || (existing && existing.username) || "",
+        titlePrefix: (incoming && incoming.titlePrefix) || (existing && existing.titlePrefix) || "Sr.",
+        age: (incoming && incoming.age) || (existing && existing.age) || "xx",
+        birthdate: (incoming && incoming.birthdate) || (existing && existing.birthdate) || "xx/xx/xxxx",
+        entryDate: (incoming && incoming.entryDate) || (existing && existing.entryDate) || formatEntryDate(),
+        avatar: (incoming && incoming.avatar) || (existing && existing.avatar) || DEFAULT_AVATAR,
+        bio: (incoming && incoming.bio) || (existing && existing.bio) || "Usuario activo en El profeta.",
+        ocList: Array.isArray(incoming && incoming.ocList)
+          ? incoming.ocList
+          : (Array.isArray(existing && existing.ocList) ? existing.ocList : []),
+        canonList: Array.isArray(incoming && incoming.canonList)
+          ? incoming.canonList
+          : (Array.isArray(existing && existing.canonList) ? existing.canonList : [])
+      };
+    }
+
+    function syncUserIntoState(userObj) {
+      if (!userObj || !userObj.username) return;
+      const idx = state.users.findIndex(
+        u => u && u.username && u.username.toLowerCase() === userObj.username.toLowerCase()
+      );
+      if (idx >= 0) state.users[idx] = mergeUserRecords(state.users[idx], userObj);
+      else state.users.push(mergeUserRecords(null, userObj));
+    }
+
+    function saveUserNonBlocking(userObj) {
+      syncUserIntoState(userObj);
+      if (typeof window.rtdbSaveUser === "function") {
+        try {
+          Promise.resolve(window.rtdbSaveUser(userObj)).catch(() => {});
+        } catch (_) {}
+      }
+    }
+
+    function getActiveUsers() {
+      return state.users.filter(u => u && u.active !== false);
+    }
+
+    function getUserCharacters(username) {
+      const userObj = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === String(username || "").toLowerCase()
+      ) || (state.currentUser && state.currentUser.username && state.currentUser.username.toLowerCase() === String(username || "").toLowerCase()
+        ? state.currentUser
+        : null);
+
+      const ocs = [];
+      const canons = [];
+      const seenOc = new Set();
+      const seenCanon = new Set();
+
+      const addOc = (name, ocupacion) => {
+        const n = String(name || "").trim();
+        if (!n || seenOc.has(n.toLowerCase())) return;
+        seenOc.add(n.toLowerCase());
+        ocs.push({ name: n, ocupacion: String(ocupacion || "").trim(), color: getRoleColor(ocupacion, n), type: "OC" });
+      };
+
+      const addCanon = (name, ocupacion) => {
+        const n = String(name || "").trim();
+        if (!n || seenCanon.has(n.toLowerCase())) return;
+        seenCanon.add(n.toLowerCase());
+        canons.push({ name: n, ocupacion: String(ocupacion || "").trim(), color: getRoleColor(ocupacion, n), type: "Canon" });
+      };
+
+      if (userObj) {
+        parseCharacterList(userObj.ocList, "OC").forEach(x => addOc(x.name, x.ocupacion));
+        parseCharacterList(userObj.canonList, "Canon").forEach(x => addCanon(x.name, x.ocupacion));
+      }
+
+      state.posts
+        .map(p => normalizePost(p))
+        .filter(p => p.dossier && (
+          (p.dossier.ownerUsername && p.dossier.ownerUsername.toLowerCase() === String(username || "").toLowerCase()) ||
+          (p.authorUsername && p.authorUsername.toLowerCase() === String(username || "").toLowerCase())
+        ))
+        .forEach(p => {
+          if (p.dossier.kind === "canon") addCanon(p.dossier.nombre, p.dossier.ocupacion);
+          else addOc(p.dossier.nombre, p.dossier.ocupacion);
+        });
+
+      const cargos = [];
+      if (userObj && userObj.isJournalist) {
+        cargos.push({
+          name: userObj.journalistName || userObj.username,
+          ocupacion: "Periodista",
+          color: userObj.journalistColor || "#2563eb"
+        });
+      }
+
+      return { ocs, canons, cargos };
+    }
+
+    function getPersonaPortrait(characterName, fallbackAvatar) {
+      const target = String(characterName || "").trim().toLowerCase();
+      if (!target) return fallbackAvatar || DEFAULT_AVATAR;
+      const matchPost = state.posts
+        .map(p => normalizePost(p))
+        .find(p => p.dossier && p.dossier.nombre.trim().toLowerCase() === target);
+      if (matchPost && matchPost.dossier && matchPost.dossier.imagen) {
+        return matchPost.dossier.imagen;
+      }
+      return fallbackAvatar || DEFAULT_AVATAR;
+    }
+
+    function buildPersonaOptionsHTML(includeUser = true, includeAnon = false) {
+      if (!state.currentUser) return "";
+      const { ocs, canons } = getUserCharacters(state.currentUser.username);
+      const opts = [];
+      const seen = new Set();
+
+      const addOpt = (val, label) => {
+        const key = String(val || "").trim().toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        opts.push(`<option value="${escapeHtml(val)}">${escapeHtml(label)}</option>`);
+      };
+
+      if (includeAnon) {
+        addOpt("__ANON__", "Anónimo");
+      }
+      if (includeUser) {
+        addOpt(state.currentUser.username, state.currentUser.username);
+      }
+      ocs.forEach(c => addOpt(c.name, c.name));
+      canons.forEach(c => addOpt(c.name, c.name));
+      return opts.join("");
+    }
+
+    function getUserComments(username) {
+      const result = [];
+      state.posts.forEach(rawPost => {
+        const post = normalizePost(rawPost);
+        (post.comments || []).forEach(c => {
+          if (c.user && c.user.toLowerCase() === username.toLowerCase()) {
+            result.push({ postTitle: post.title, text: c.text });
+          }
+        });
+      });
+      return result;
+    }
+
+    function switchAuthTab(mode) {
+      const isRegister = mode === "register";
+      document.getElementById("tab-login-btn").classList.toggle("active", !isRegister);
+      document.getElementById("tab-register-btn").classList.toggle("active", isRegister);
+      document.getElementById("login-form").style.display = isRegister ? "none" : "block";
+      document.getElementById("register-form").style.display = isRegister ? "block" : "none";
+    }
+
+    function playLetterMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      try {
+        audio.currentTime = 0;
+        audio.volume = 0.65;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (_) {}
+    }
+
+    function stopLetterMusic() {
+      const audio = document.getElementById("hogwarts-music");
+      if (!audio) return;
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch (_) {}
+    }
+
+    function handleLogin(e) {
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      const usernameInput = (document.getElementById("login-username").value || "").trim();
+      const passwordInput = (document.getElementById("login-password").value || "");
+      const titlePrefix = (document.getElementById("letter-title-select").value || "Sr.");
+      if (!usernameInput) return;
+
+      const found = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === usernameInput.toLowerCase()
+      );
+
+      if (found && found.password && found.password !== passwordInput) {
+        alert("Contraseña incorrecta.");
+        return;
+      }
+
+      const activeAccount = found
+        ? mergeUserRecords(found, {
+            ...found,
+            password: found.password || passwordInput,
+            active: true,
+            titlePrefix: titlePrefix || found.titlePrefix || "Sr."
+          })
+        : {
+            username: usernameInput,
+            password: passwordInput,
+            titlePrefix,
+            age: "xx",
+            birthdate: "xx/xx/xxxx",
+            entryDate: formatEntryDate(),
+            avatar: DEFAULT_AVATAR,
+            bio: "Usuario activo en El profeta.",
+            ocList: [],
+            canonList: [],
+            isJournalist: false,
+            active: true
+          };
+
+      state.currentUser = activeAccount;
+      saveLocalSession();
+      saveUserNonBlocking(activeAccount);
+      showUnrollingLetter();
+    }
+
+    function handleRegister(e) {
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      const username = (document.getElementById("reg-username").value || "").trim();
+      const password = (document.getElementById("reg-password").value || "");
+      const titlePrefix = (document.getElementById("letter-title-select").value || "Sr.");
+      const age = (document.getElementById("reg-age").value || "").trim() || "xx";
+      const birthdate = (document.getElementById("reg-birthdate").value || "").trim() || "xx/xx/xxxx";
+      const entryDate = formatEntryDate();
+      const bio = (document.getElementById("reg-bio").value || "").trim() || "Usuario activo en El profeta.";
+      const fileInput = document.getElementById("reg-avatar-file");
+      if (!username) return;
+
+      const existing = state.users.find(
+        u => u && u.username && u.username.toLowerCase() === username.toLowerCase()
+      );
+      if (existing && existing.username) {
+        alert("Ese nombre de usuario ya existe. Usa Iniciar sesión.");
+        return;
+      }
+
+      const finishRegistration = (avatarDataUrl) => {
+        const newUser = {
+          username,
+          password,
+          titlePrefix,
+          age,
+          birthdate,
+          entryDate,
+          avatar: avatarDataUrl || DEFAULT_AVATAR,
+          bio,
+          ocList: [],
+          canonList: [],
+          isJournalist: false,
+          active: true
+        };
+        state.currentUser = newUser;
+        saveLocalSession();
+        saveUserNonBlocking(newUser);
+        showUnrollingLetter();
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readFileAsDataUrl(fileInput, finishRegistration);
+      } else {
+        finishRegistration(DEFAULT_AVATAR);
+      }
+    }
+
+    function showUnrollingLetter() {
+      const u = state.currentUser;
+      if (!u) return;
+
+      const entryDate = u.entryDate || formatEntryDate();
+      const prefix = u.titlePrefix || "Sr.";
+
+      document.getElementById("letter-entry-date").textContent = entryDate;
+      document.getElementById("letter-body-date").textContent = entryDate;
+      document.getElementById("letter-greeting-line").textContent = `Dear ${prefix} ${u.username},`;
+      document.getElementById("letter-age-display").textContent = u.age || "xx";
+      document.getElementById("letter-birthdate-display").textContent = u.birthdate || "xx/xx/xxxx";
+
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "flex";
+
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+
+      playLetterMusic();
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          wrapper.classList.add("unrolled");
+        }, 120);
+      });
+    }
+
+    function replayScrollAnimation() {
+      const wrapper = document.getElementById("scroll-wrapper");
+      wrapper.classList.remove("unrolled");
+      playLetterMusic();
+      setTimeout(() => {
+        wrapper.classList.add("unrolled");
+      }, 450);
+    }
+
+    function logoutUser() {
+      stopLetterMusic();
+      if (state.currentUser) saveUserNonBlocking({ ...state.currentUser, active: false });
+      state.currentUser = null;
+      saveLocalSession();
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    }
+
+    function enterNewspaper() {
+      if (!state.currentUser) return;
+      stopLetterMusic();
+      const activeUser = mergeUserRecords(state.currentUser, { ...state.currentUser, active: true });
+      state.currentUser = activeUser;
+      saveLocalSession();
+      saveUserNonBlocking(activeUser);
+
+      const entryDate = activeUser.entryDate || formatEntryDate();
+      document.getElementById("masthead-entry-date").textContent = `Ingreso: ${entryDate} · Crónica del mundo mágico`;
+
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "block";
+      renderHeaderUser();
+      renderAll();
+    }
+
+    function renderHeaderUser() {
+      const u = state.currentUser;
+      if (!u) return;
+      const prefix = u.titlePrefix ? `${u.titlePrefix} ` : "";
+      document.getElementById("header-user-info").innerHTML = `
+        <img src="${u.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(u.username)}" />
+        <div>
+          <strong>${escapeHtml(prefix + u.username)}</strong>
+        </div>
+      `;
+    }
+
+    function refreshPersonaSelectors() {
+      const gramSel = document.getElementById("gram-persona-select");
+      if (gramSel) gramSel.innerHTML = buildPersonaOptionsHTML(true, false);
+
+      const gossipSel = document.getElementById("gossip-persona-select");
+      if (gossipSel) gossipSel.innerHTML = buildPersonaOptionsHTML(true, true);
+
+      const qCharSel = document.getElementById("q-join-character");
+      if (qCharSel) {
+        const opts = buildPersonaOptionsHTML(false, false);
+        qCharSel.innerHTML = opts || `<option value="${escapeHtml(state.currentUser.username)}">${escapeHtml(state.currentUser.username)}</option>`;
+      }
+    }
+
+    function openEditProfileModal() {
+      const u = state.currentUser;
+      if (!u) return;
+
+      const ocText = parseCharacterList(u.ocList, "OC")
+        .map(item => item.ocupacion ? `${item.name} · ${item.ocupacion}` : item.name)
+        .join("\n");
+
+      const canonText = parseCharacterList(u.canonList, "Canon")
+        .map(item => item.ocupacion ? `${item.name} · ${item.ocupacion}` : item.name)
+        .join("\n");
+
+      document.getElementById("modal-content").innerHTML = `
+        <h2 class="article-title">Editar perfil</h2>
+        <form id="edit-profile-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="edit-title-prefix">Tratamiento</label>
+              <select id="edit-title-prefix">
+                <option value="Sr." ${(u.titlePrefix || "Sr.") === "Sr." ? "selected" : ""}>Sr.</option>
+                <option value="Sra." ${u.titlePrefix === "Sra." ? "selected" : ""}>Sra.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-age">Edad</label>
+              <input type="text" id="edit-age" value="${escapeHtml(u.age || "xx")}" />
+            </div>
+            <div class="form-group">
+              <label for="edit-birthdate">Fecha de nacimiento</label>
+              <input type="text" id="edit-birthdate" value="${escapeHtml(u.birthdate || "xx/xx/xxxx")}" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-bio">Presentación breve</label>
+            <input type="text" id="edit-bio" value="${escapeHtml(u.bio || "")}" />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-avatar-file">Cambiar foto de perfil desde galería (opcional)</label>
+            <input type="file" id="edit-avatar-file" accept="image/*" />
+            <img id="edit-avatar-preview" class="gallery-preview visible" src="${u.avatar || DEFAULT_AVATAR}" alt="Vista previa" />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-oc-list">Personajes OC ligados (uno por línea: Nombre · Posición)</label>
+            <textarea id="edit-oc-list" rows="3" placeholder="Ej. Dayana Quinn · Alumna">${escapeHtml(ocText)}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-canon-list">Personajes Canon ligados (uno por línea: Nombre · Posición)</label>
+            <textarea id="edit-canon-list" rows="3" placeholder="Ej. Remus Lupin · Profesor">${escapeHtml(canonText)}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar cambios del perfil</button>
+        </form>
+      `;
+
+      bindImagePreview("edit-avatar-file", "edit-avatar-preview");
+      document.getElementById("edit-profile-form").addEventListener("submit", handleSaveProfileEdit);
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function handleSaveProfileEdit(e) {
+      e.preventDefault();
+      const u = state.currentUser;
+      if (!u) return;
+
+      const titlePrefix = document.getElementById("edit-title-prefix").value;
+      const age = document.getElementById("edit-age").value.trim() || "xx";
+      const birthdate = document.getElementById("edit-birthdate").value.trim() || "xx/xx/xxxx";
+      const bio = document.getElementById("edit-bio").value.trim() || "Usuario activo en El profeta.";
+      const ocList = parseCharacterList(document.getElementById("edit-oc-list").value, "OC");
+      const canonList = parseCharacterList(document.getElementById("edit-canon-list").value, "Canon");
+      const fileInput = document.getElementById("edit-avatar-file");
+
+      const applyChanges = (avatarUrl) => {
+        const updatedUser = mergeUserRecords(u, {
+          ...u,
+          titlePrefix,
+          age,
+          birthdate,
+          bio,
+          ocList,
+          canonList,
+          avatar: avatarUrl || u.avatar || DEFAULT_AVATAR,
+          active: true
+        });
+        state.currentUser = updatedUser;
+        saveLocalSession();
+        saveUserNonBlocking(updatedUser);
+        closeModal();
+        renderHeaderUser();
+        renderAll();
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readFileAsDataUrl(fileInput, applyChanges);
+      } else {
+        applyChanges(u.avatar || DEFAULT_AVATAR);
+      }
+    }
+
+    async function addExistingDossierToMySheet(postId) {
+      if (!state.currentUser) return;
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0) return;
+
+      const post = normalizePost(state.posts[idxPost], postId);
+      if (!post.dossier) return;
+
+      const d = post.dossier;
+      const kind = d.kind === "canon" ? "canon" : "oc";
+      const listKey = kind === "canon" ? "canonList" : "ocList";
+      const roleColor = getRoleColor(d.ocupacion, d.nombre);
+      const currentList = parseCharacterList(state.currentUser[listKey], kind === "canon" ? "Canon" : "OC");
+
+      if (!currentList.some(item => item.name.trim().toLowerCase() === d.nombre.trim().toLowerCase())) {
+        currentList.push({
+          name: d.nombre,
+          ocupacion: d.ocupacion,
+          color: roleColor,
+          type: kind === "canon" ? "Canon" : "OC"
+        });
+      }
+
+      const updatedUser = mergeUserRecords(state.currentUser, {
+        ...state.currentUser,
+        [listKey]: currentList,
+        active: true
+      });
+      state.currentUser = updatedUser;
+      saveLocalSession();
+      saveUserNonBlocking(updatedUser);
+
+      const updatedDossier = {
+        ...d,
+        ownerUsername: d.ownerUsername || state.currentUser.username,
+        color: roleColor
+      };
+      updatedDossier.fullSheet = buildFullSheetText(updatedDossier);
+      post.dossier = updatedDossier;
+      state.posts[idxPost] = post;
+
+      if (typeof window.rtdbUpdatePost === "function") {
+        await withTimeout(window.rtdbUpdatePost(postId, { dossier: updatedDossier }), 1000);
+      }
+
+      renderHeaderUser();
+      renderAll();
+      if (document.getElementById("dossier-modal").classList.contains("open")) {
+        openDossierModal(postId);
+      }
+    }
+
+    function openEditDossierModal(postId) {
+      const rawPost = state.posts.find(p => p && p.id === postId);
+      const post = rawPost ? normalizePost(rawPost, postId) : null;
+      if (!post || !post.dossier) return;
+
+      if (!isPostOwnedByCurrentUser(post)) {
+        alert("Solo puedes editar los expedientes que te pertenecen.");
+        return;
+      }
+
+      const d = post.dossier;
+
+      document.getElementById("modal-content").innerHTML = `
+        <h2 class="article-title">Editar expediente propio</h2>
+        <form id="edit-dossier-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="edit-d-kind">Clasificación</label>
+              <select id="edit-d-kind">
+                <option value="oc" ${d.kind !== "canon" ? "selected" : ""}>OC (Personaje original)</option>
+                <option value="canon" ${d.kind === "canon" ? "selected" : ""}>Canon (Figura conocida)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-d-nombre">Nombre completo</label>
+              <input type="text" id="edit-d-nombre" value="${escapeHtml(d.nombre)}" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-d-edad">Edad</label>
+              <input type="number" id="edit-d-edad" min="16" max="150" value="${escapeHtml(d.edad)}" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-d-ocupacion">Posición / ocupación</label>
+              <input type="text" id="edit-d-ocupacion" value="${escapeHtml(d.ocupacion)}" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-d-bando">Bando / lealtad</label>
+              <input type="text" id="edit-d-bando" value="${escapeHtml(d.bandoPublico)}" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-d-imagen-file">Cambiar retrato desde galería (opcional)</label>
+            <input type="file" id="edit-d-imagen-file" accept="image/*" />
+            <img id="edit-d-imagen-preview" class="gallery-preview visible" src="${d.imagen || post.portrait || DEFAULT_PORTRAIT}" alt="Vista previa del retrato" />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-d-sheet">Ficha completa</label>
+            <textarea id="edit-d-sheet" rows="6">${escapeHtml(buildFullSheetText(d))}</textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Guardar cambios del expediente</button>
+        </form>
+      `;
+
+      bindImagePreview("edit-d-imagen-file", "edit-d-imagen-preview");
+      document.getElementById("edit-dossier-form").addEventListener("submit", (ev) => handleSaveDossierEdit(ev, postId));
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function handleSaveDossierEdit(e, postId) {
+      e.preventDefault();
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0 || !state.currentUser) return;
+
+      const post = normalizePost(state.posts[idxPost], postId);
+      if (!post.dossier || !isPostOwnedByCurrentUser(post)) {
+        alert("Solo puedes editar los expedientes que te pertenecen.");
+        return;
+      }
+
+      const prevD = post.dossier;
+      const kind = document.getElementById("edit-d-kind").value === "canon" ? "canon" : "oc";
+      const nombre = document.getElementById("edit-d-nombre").value.trim() || prevD.nombre;
+      const edad = document.getElementById("edit-d-edad").value.trim() || prevD.edad;
+      const ocupacion = document.getElementById("edit-d-ocupacion").value.trim() || prevD.ocupacion;
+      const bandoPublico = document.getElementById("edit-d-bando").value.trim() || prevD.bandoPublico;
+      const rawSheet = (document.getElementById("edit-d-sheet").value || "").trim();
+      const fileInput = document.getElementById("edit-d-imagen-file");
+      const roleColor = getRoleColor(ocupacion, nombre);
+
+      const finishSave = async (imgUrl) => {
+        const finalImg = imgUrl || prevD.imagen || post.portrait || DEFAULT_PORTRAIT;
+        const updatedDossier = {
+          ...prevD,
+          kind,
+          nombre,
+          edad,
+          ocupacion,
+          bandoPublico,
+          ownerUsername: state.currentUser.username,
+          color: roleColor,
+          imagen: finalImg,
+          rawSheet
+        };
+        updatedDossier.fullSheet = buildFullSheetText(updatedDossier);
+
+        const updatedPost = normalizePost({
+          ...post,
+          authorUsername: state.currentUser.username,
+          kicker: `Expediente · ${kind === "canon" ? "Canon" : "OC"}`,
+          title: nombre,
+          summary: `Ligado a: ${state.currentUser.username}`,
+          portrait: finalImg,
+          pills: [`${edad} años`, ocupacion, `Bando: ${bandoPublico}`],
+          dossier: updatedDossier
+        }, postId);
+
+        const syncList = (listKey, targetKind) => {
+          const list = parseCharacterList(state.currentUser[listKey], targetKind === "canon" ? "Canon" : "OC");
+          const filtered = list.filter(
+            item => item.name.trim().toLowerCase() !== prevD.nombre.trim().toLowerCase()
+          );
+          if (kind === targetKind) {
+            filtered.push({
+              name: nombre,
+              ocupacion,
+              color: roleColor,
+              type: targetKind === "canon" ? "Canon" : "OC"
+            });
+          }
+          return filtered;
+        };
+
+        const updatedUser = mergeUserRecords(state.currentUser, {
+          ...state.currentUser,
+          ocList: syncList("ocList", "oc"),
+          canonList: syncList("canonList", "canon"),
+          active: true
+        });
+        state.currentUser = updatedUser;
+        saveLocalSession();
+        saveUserNonBlocking(updatedUser);
+
+        state.posts[idxPost] = updatedPost;
+        if (typeof window.rtdbSavePost === "function") {
+          await withTimeout(window.rtdbSavePost(updatedPost), 1000);
+        }
+
+        closeModal();
+        renderHeaderUser();
+        renderAll();
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readFileAsDataUrl(fileInput, finishSave);
+      } else {
+        finishSave(prevD.imagen || post.portrait || DEFAULT_PORTRAIT);
+      }
+    }
+
+    function toggleJournalistFields() {
+      const sel = document.getElementById("n-is-journalist");
+      const box = document.getElementById("journalist-extra-fields");
+      if (!sel || !box) return;
+      box.style.display = sel.value === "si" ? "block" : "none";
+    }
+
+    function handlePublishNews(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const isJournalist = document.getElementById("n-is-journalist").value === "si";
+      const isBreaking = document.getElementById("n-is-breaking").value === "si";
+      const authorName = document.getElementById("n-author-name").value.trim() || state.currentUser.username;
+      const roleColor = document.getElementById("n-role-color").value || "#2563eb";
+      const section = document.getElementById("n-section").value.trim() || "Crónica general";
+      const location = document.getElementById("n-location").value.trim() || "Londres";
+      const source = document.getElementById("n-source").value.trim() || "Corresponsalía";
+      const title = document.getElementById("n-title").value.trim();
+      const bodyText = document.getElementById("n-body").value.trim();
+      const mainImgInput = document.getElementById("n-main-file");
+      const generalInput = document.getElementById("n-image-file");
+
+      const readOptionalInput = (inputEl, cb) => {
+        if (inputEl && inputEl.files && inputEl.files[0]) readFileAsDataUrl(inputEl, cb);
+        else cb(null);
+      };
+
+      readOptionalInput(mainImgInput, (mainImg) => {
+        readOptionalInput(generalInput, async (generalImg) => {
+          const chosenImage = mainImg || generalImg || DEFAULT_PORTRAIT;
+          const postId = "noticia-" + Date.now();
+          const extraSummary = isJournalist
+            ? `${bodyText} (${location} · Fuente: ${source})`
+            : bodyText;
+
+          const pills = isJournalist
+            ? [section, location, `Firma: ${authorName}`]
+            : [section, `Firma: ${authorName}`];
+
+          const newPost = normalizePost({
+            id: postId,
+            createdAt: Date.now(),
+            pinned: isBreaking,
+            isBreaking,
+            authorUsername: state.currentUser.username,
+            kicker: isBreaking
+              ? `Última hora · ${section}`
+              : (isJournalist ? `Periodista · ${section}` : `Crónica · ${section}`),
+            title,
+            summary: extraSummary,
+            portrait: chosenImage,
+            pills,
+            reactions: { like: [], love: [], laugh: [], angry: [] },
+            comments: [],
+            newsMeta: {
+              isJournalist,
+              isBreaking,
+              authorName,
+              section,
+              location,
+              source,
+              color: roleColor
+            }
+          }, postId);
+
+          if (isJournalist) {
+            const updatedUser = mergeUserRecords(state.currentUser, {
+              ...state.currentUser,
+              isJournalist: true,
+              journalistName: authorName,
+              journalistColor: roleColor
+            });
+            state.currentUser = updatedUser;
+            saveLocalSession();
+            saveUserNonBlocking(updatedUser);
+          }
+
+          state.posts.unshift(newPost);
+          if (typeof window.rtdbSavePost === "function") {
+            await withTimeout(window.rtdbSavePost(newPost), 1000);
+          }
+
+          document.getElementById("news-form").reset();
+          toggleJournalistFields();
+          ["n-main-preview", "n-image-preview"].forEach((id) => {
+            const preview = document.getElementById(id);
+            if (preview) {
+              preview.src = "";
+              preview.classList.remove("visible");
+            }
+          });
+          renderHeaderUser();
+          showTab("portada");
+        });
+      });
+    }
+
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      const target = document.getElementById("tab-" + tabId);
+      if (target) target.classList.add("active");
+      renderAll();
+    }
+
+    function getTotalReactions(item) {
+      const r = normalizeReactions(item && item.reactions);
+      return r.like.length + r.love.length + r.laugh.length + r.angry.length;
+    }
+
+    async function toggleReaction(postId, type) {
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0 || !state.currentUser) return;
+      const post = normalizePost(state.posts[idxPost], postId);
+      const user = state.currentUser.username;
+      const reactions = normalizeReactions(post.reactions);
+      const list = [...reactions[type]];
+      const idx = list.indexOf(user);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(user);
+      reactions[type] = list;
+      post.reactions = reactions;
+      state.posts[idxPost] = post;
+      renderFeed();
+      renderHighlights();
+      if (typeof window.rtdbUpdatePost === "function") {
+        await withTimeout(window.rtdbUpdatePost(postId, { reactions }), 1000);
+      }
+    }
+
+    async function togglePin(postId) {
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0) return;
+      const post = normalizePost(state.posts[idxPost], postId);
+      const pinned = !post.pinned;
+      post.pinned = pinned;
+      state.posts[idxPost] = post;
+      renderFeed();
+      renderHighlights();
+      if (typeof window.rtdbUpdatePost === "function") {
+        await withTimeout(window.rtdbUpdatePost(postId, { pinned }), 1000);
+      }
+    }
+
+    async function toggleBreaking(postId) {
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0) return;
+      const post = normalizePost(state.posts[idxPost], postId);
+      const isBreaking = !post.isBreaking;
+      post.isBreaking = isBreaking;
+      if (isBreaking) post.pinned = true;
+      state.posts[idxPost] = post;
+      renderFeed();
+      renderHighlights();
+      if (typeof window.rtdbUpdatePost === "function") {
+        await withTimeout(window.rtdbUpdatePost(postId, { isBreaking, pinned: post.pinned }), 1000);
+      }
+    }
+
+    async function addComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById("comment-input-" + postId);
+      const personaSel = document.getElementById("comment-persona-" + postId);
+      if (!input || !state.currentUser) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const displayAs = (personaSel && personaSel.value) ? personaSel.value : state.currentUser.username;
+      const avatar = getPersonaPortrait(displayAs, state.currentUser.avatar || DEFAULT_AVATAR);
+
+      const idxPost = state.posts.findIndex(p => p && p.id === postId);
+      if (idxPost < 0) return;
+      const post = normalizePost(state.posts[idxPost], postId);
+      const comments = normalizeComments(post.comments);
+      comments.push({
+        user: state.currentUser.username,
+        displayAs,
+        avatar,
+        text
+      });
+      post.comments = comments;
+      state.posts[idxPost] = post;
+      input.value = "";
+      renderFeed();
+      renderUsersDirectory();
+      if (typeof window.rtdbUpdatePost === "function") {
+        await withTimeout(window.rtdbUpdatePost(postId, { comments }), 1000);
+      }
+    }
+
+    function getNewsOnlyPosts() {
+      return state.posts
+        .map((p, i) => normalizePost(p, `post-${i}`))
+        .filter(p => !p.dossier);
+    }
+
+    function renderHighlights() {
+      const newsPosts = getNewsOnlyPosts();
+
+      const breakingList = newsPosts.filter(p => p.isBreaking);
+      const bannerEl = document.getElementById("breaking-news-banner");
+      if (breakingList.length) {
+        const latest = breakingList[0];
+        bannerEl.innerHTML = `
+          <span class="breaking-badge">Última hora</span>
+          <strong style="font-size:1rem;">${escapeHtml(latest.title)}</strong>
+          <span style="font-size:0.9rem; opacity:0.92;">— ${escapeHtml(latest.summary.slice(0, 120))}${latest.summary.length > 120 ? "..." : ""}</span>
+        `;
+        bannerEl.classList.add("visible");
+      } else {
+        bannerEl.classList.remove("visible");
+        bannerEl.innerHTML = "";
+      }
+
+      const pinned = newsPosts.filter(p => p.pinned);
+      document.getElementById("pinned-summary-list").innerHTML = pinned.length
+        ? pinned.map(p => `<div class="highlight-item"><span>${escapeHtml(p.title)}</span><strong>📌</strong></div>`).join("")
+        : `<div class="highlight-item"><span>Sin ediciones ancladas aún.</span></div>`;
+
+      const topReacted = [...newsPosts]
+        .sort((a, b) => getTotalReactions(b) - getTotalReactions(a))
+        .slice(0, 3);
+
+      document.getElementById("top-reacted-list").innerHTML = topReacted.length
+        ? topReacted.map(p => `<div class="highlight-item"><span>${escapeHtml(p.title)}</span><strong>${getTotalReactions(p)} reacciones</strong></div>`).join("")
+        : `<div class="highlight-item"><span>Sin noticias aún.</span></div>`;
+
+      document.getElementById("sidebar-ranking").innerHTML = topReacted.length
+        ? topReacted.map((p, i) => `<p style="font-size:0.92rem; margin-bottom:8px;"><strong>#${i + 1}</strong> ${escapeHtml(p.title)} <em>(${getTotalReactions(p)})</em></p>`).join("")
+        : `<p style="font-size:0.92rem; color:var(--ink-soft);">Aún no hay noticias publicadas.</p>`;
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("news-feed");
+      const u = state.currentUser;
+      if (!u) return;
+
+      const newsOnly = getNewsOnlyPosts();
+      const sortedPosts = [...newsOnly].sort((a, b) => {
+        if (b.isBreaking !== a.isBreaking) return b.isBreaking ? 1 : -1;
+        if (b.pinned !== a.pinned) return b.pinned ? 1 : -1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      if (!sortedPosts.length) {
+        feed.innerHTML = `
+          <article class="article-card">
+            <h2 class="article-title">Aún no hay noticias en la portada</h2>
+            <p style="color:var(--ink-soft);">Las fichas de personajes ahora se guardan ordenadas en <strong>Archivo ministerial</strong>. Ve a <strong>Publicar noticia</strong> para estrenar una crónica en portada.</p>
+          </article>
+        `;
+        return;
+      }
+
+      const personaOptions = buildPersonaOptionsHTML(true, false);
+
+      feed.innerHTML = sortedPosts.map(post => {
+        const r = normalizeReactions(post.reactions);
+        const comments = normalizeComments(post.comments);
+        const hasReacted = (type) => r[type].includes(u.username) ? "reacted" : "";
+
+        return `
+          <article class="article-card ${post.pinned ? "pinned" : ""}">
+            <div class="article-header">
+              <div class="article-kicker">
+                ${post.isBreaking ? `<span class="breaking-badge" style="margin-right:6px;">Última hora</span>` : ""}
+                ${post.pinned && !post.isBreaking ? "📌 Anclada · " : ""}${escapeHtml(post.kicker)}
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-small breaking-btn" data-post-id="${escapeHtml(post.id)}">
+                  ${post.isBreaking ? "Quitar última hora" : "🚨 Última hora"}
+                </button>
+                <button type="button" class="btn-small pin-btn" data-post-id="${escapeHtml(post.id)}">
+                  ${post.pinned ? "Desanclar" : "📌 Anclar"}
+                </button>
+              </div>
+            </div>
+
+            <h2 class="article-title">${escapeHtml(post.title)}</h2>
+
+            <div class="article-body-grid">
+              <img class="article-portrait" src="${post.portrait}" alt="${escapeHtml(post.title)}" />
+              <div>
+                <div class="dossier-pills">
+                  ${(post.pills || []).map(tag => `<span class="pill">${escapeHtml(tag)}</span>`).join("")}
+                </div>
+                <p>${escapeHtml(post.summary)}</p>
+              </div>
+            </div>
+
+            <div class="reactions-bar">
+              <button type="button" class="react-btn ${hasReacted("like")}" data-post-id="${escapeHtml(post.id)}" data-react="like">👍 Me gusta (${r.like.length})</button>
+              <button type="button" class="react-btn ${hasReacted("love")}" data-post-id="${escapeHtml(post.id)}" data-react="love">❤️ Me encanta (${r.love.length})</button>
+              <button type="button" class="react-btn ${hasReacted("laugh")}" data-post-id="${escapeHtml(post.id)}" data-react="laugh">😂 Me divierte (${r.laugh.length})</button>
+              <button type="button" class="react-btn ${hasReacted("angry")}" data-post-id="${escapeHtml(post.id)}" data-react="angry">😡 Me enoja (${r.angry.length})</button>
+            </div>
+
+            <div class="comments-section">
+              <strong style="font-size:0.95rem;">Comentarios (${comments.length})</strong>
+              <div>
+                ${comments.map(c => `
+                  <div class="comment-item">
+                    <img class="comment-avatar" src="${c.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(c.displayAs)}" />
+                    <div>
+                      <div class="comment-meta">${escapeHtml(c.displayAs)}</div>
+                      <div>${escapeHtml(c.text)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <form class="comment-compose" data-post-id="${escapeHtml(post.id)}">
+                <div class="comment-compose-header">
+                  <span>Comentar como:</span>
+                  <select id="comment-persona-${escapeHtml(post.id)}">${personaOptions}</select>
+                </div>
+                <div class="comment-compose-row">
+                  <input type="text" id="comment-input-${escapeHtml(post.id)}" placeholder="Escribe un comentario..." required />
+                  <button type="submit" class="btn-small">Comentar</button>
+                </div>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      feed.querySelectorAll(".pin-btn").forEach(btn => {
+        btn.addEventListener("click", () => togglePin(btn.dataset.postId));
+      });
+      feed.querySelectorAll(".breaking-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleBreaking(btn.dataset.postId));
+      });
+      feed.querySelectorAll(".react-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleReaction(btn.dataset.postId, btn.dataset.react));
+      });
+      feed.querySelectorAll(".comment-compose").forEach(form => {
+        form.addEventListener("submit", (ev) => addComment(ev, form.dataset.postId));
+      });
+    }
+
+    function extractPastedSheet() {
+      const raw = (document.getElementById("f-paste-raw").value || "").trim();
+      const statusEl = document.getElementById("extract-status");
+
+      if (!raw) {
+        statusEl.textContent = "Pega primero tu ficha en el recuadro.";
+        return;
+      }
+
+      const isCanon = /𝒻ℴ𝓇\s*:\s*ℂ𝕒𝕟𝕠𝕟|situación actual|evolución/i.test(raw);
+      document.getElementById("dossier-kind").value = isCanon ? "canon" : "oc";
+
+      const cleanedLines = raw
+        .split(/\r?\n/)
+        .map(l => l.replace(/^[│┃|─━═\s]+/, "").trim())
+        .filter(Boolean);
+
+      const grabValue = (patterns) => {
+        for (const line of cleanedLines) {
+          for (const pat of patterns) {
+            const match = line.match(pat);
+            if (match && match[1]) return match[1].trim();
+          }
+        }
+        return "";
+      };
+
+      const nombre = grabValue([/nombre\s*completo\s*[:\-]\s*(.+)/i, /nombre\s*[:\-]\s*(.+)/i]);
+      const edadRaw = grabValue([/edad\s*[:\-]\s*(\d+)/i]);
+      const ocupacion = grabValue([/ocupaci[oó]n\s*\/?\s*profesi[oó]n\s*[:\-]\s*(.+)/i, /ocupaci[oó]n\s*[:\-]\s*(.+)/i, /posici[oó]n\s*[:\-]\s*(.+)/i]);
+      const bando = grabValue([/bando\s*principal\s*[:\-]\s*(.+)/i, /bando\s*\/?\s*lealtad\s*[:\-]\s*(.+)/i, /lealtad\s*[:\-]\s*(.+)/i, /bando\s*[:\-]\s*(.+)/i]);
+
+      let filledCount = 0;
+      const setIf = (id, val) => {
+        if (val) {
+          document.getElementById(id).value = val;
+          filledCount++;
+        }
+      };
+
+      setIf("f-nombre", nombre);
+      setIf("f-edad", edadRaw);
+      setIf("f-ocupacion", ocupacion);
+      setIf("f-bando-publico", bando);
+
+      statusEl.textContent = filledCount > 0
+        ? `Se extrajeron ${filledCount} dato(s). Confirma arriba si es OC o Canon.`
+        : "Ficha completa guardada. Confirma arriba si es OC o Canon.";
+    }
+
+    function handlePublishDossier(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+      const kind = document.getElementById("dossier-kind").value === "canon" ? "canon" : "oc";
+      const nombre = document.getElementById("f-nombre").value.trim();
+      const edad = document.getElementById("f-edad").value;
+      const ocupacion = document.getElementById("f-ocupacion").value.trim();
+      const bandoPublico = document.getElementById("f-bando-publico").value.trim();
+      const rawSheet = (document.getElementById("f-paste-raw").value || "").trim();
+      const fileInput = document.getElementById("f-imagen-file");
+      const ownerUsername = state.currentUser.username;
+
+      const finishPublish = async (imagen) => {
+        const postId = "post-" + Date.now();
+        const roleColor = getRoleColor(ocupacion, nombre);
+        const dossierData = {
+          kind,
+          nombre,
+          edad,
+          ocupacion,
+          bandoPublico,
+          ownerUsername,
+          color: roleColor,
+          imagen: imagen || DEFAULT_PORTRAIT,
+          rawSheet
+        };
+        dossierData.fullSheet = buildFullSheetText(dossierData);
+
+        const newPost = normalizePost({
+          id: postId,
+          createdAt: Date.now(),
+          pinned: false,
+          authorUsername: ownerUsername,
+          kicker: `Expediente · ${kind === "canon" ? "Canon" : "OC"}`,
+          title: nombre,
+          summary: `Ligado a: ${ownerUsername}`,
+          portrait: imagen || DEFAULT_PORTRAIT,
+          pills: [`${edad} años`, ocupacion, `Bando: ${bandoPublico}`],
+          reactions: { like: [], love: [], laugh: [], angry: [] },
+          comments: [],
+          dossier: dossierData
+        }, postId);
+
+        const listKey = kind === "canon" ? "canonList" : "ocList";
+        const currentList = parseCharacterList(state.currentUser[listKey], kind === "canon" ? "Canon" : "OC");
+        if (!currentList.some(item => item.name.toLowerCase() === nombre.toLowerCase())) {
+          currentList.push({ name: nombre, ocupacion, color: roleColor, type: kind === "canon" ? "Canon" : "OC" });
+          const updatedUser = mergeUserRecords(state.currentUser, { ...state.currentUser, [listKey]: currentList });
+          state.currentUser = updatedUser;
+          saveLocalSession();
+          saveUserNonBlocking(updatedUser);
+        }
+
+        state.posts.unshift(newPost);
+        if (typeof window.rtdbSavePost === "function") {
+          await withTimeout(window.rtdbSavePost(newPost), 1000);
+        }
+
+        document.getElementById("dossier-form").reset();
+        document.getElementById("f-paste-raw").value = "";
+        document.getElementById("extract-status").textContent = "";
+        const preview = document.getElementById("f-imagen-preview");
+        if (preview) {
+          preview.src = "";
+          preview.classList.remove("visible");
+        }
+        renderHeaderUser();
+        showTab("archivo");
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readFileAsDataUrl(fileInput, finishPublish);
+      } else {
+        finishPublish(DEFAULT_PORTRAIT);
+      }
+    }
+
+    function setArchiveFilter(mode) {
+      archiveFilterMode = mode;
+      ["all", "mine", "oc", "canon"].forEach(m => {
+        const el = document.getElementById(`filter-arch-${m}`);
+        if (el) el.classList.toggle("active-filter", m === mode);
+      });
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const archiveEl = document.getElementById("archive-list");
+      const q = (document.getElementById("search-dossier").value || "").toLowerCase();
+      let dossiers = state.posts
+        .map((p, i) => normalizePost(p, `post-${i}`))
+        .filter(p => p.dossier && (
+          p.dossier.nombre.toLowerCase().includes(q) ||
+          p.dossier.ocupacion.toLowerCase().includes(q) ||
+          p.dossier.bandoPublico.toLowerCase().includes(q) ||
+          (p.dossier.ownerUsername || p.authorUsername).toLowerCase().includes(q)
+        ));
+
+      if (archiveFilterMode === "mine") {
+        dossiers = dossiers.filter(p => isPostOwnedByCurrentUser(p));
+      } else if (archiveFilterMode === "oc") {
+        dossiers = dossiers.filter(p => p.dossier.kind !== "canon");
+      } else if (archiveFilterMode === "canon") {
+        dossiers = dossiers.filter(p => p.dossier.kind === "canon");
+      }
+
+      archiveEl.innerHTML = dossiers.length
+        ? dossiers.map(p => {
+            const d = p.dossier;
+            const posColor = getRoleColor(d.ocupacion, d.nombre);
+            const ownedByMe = isPostOwnedByCurrentUser(p);
+            const alreadyAdded = isCharacterAlreadyInCurrentUser(d);
+
+            return `
+              <div class="discord-profile-card" style="border-top:4px solid ${posColor};">
+                <div>
+                  <img class="dossier-portrait-full" src="${d.imagen}" alt="${escapeHtml(d.nombre)}" style="border-color:${posColor};" />
+                  <strong style="font-size:1.15rem; display:block; margin-bottom:6px;">${escapeHtml(d.nombre)}</strong>
+                  <div class="dossier-pills">
+                    <span class="pill">${d.kind === "canon" ? "Canon" : "OC"}</span>
+                    <span class="pill">${escapeHtml(d.edad)} años</span>
+                    <span class="pill pill-role" style="background:${posColor};">${escapeHtml(d.ocupacion)}</span>
+                    <span class="pill">${escapeHtml(d.bandoPublico)}</span>
+                  </div>
+                  <div style="font-size:0.86rem; color:var(--ink-soft);">Usuario: <strong>${escapeHtml(d.ownerUsername || p.authorUsername)}</strong></div>
+                </div>
+                <div class="card-actions-row">
+                  <button type="button" class="btn-small archive-open-btn" data-post-id="${escapeHtml(p.id)}">Ver ficha completa</button>
+                  ${!alreadyAdded
+                    ? `<button type="button" class="btn-small archive-add-sheet-btn" data-post-id="${escapeHtml(p.id)}">Agregar a mi ficha</button>`
+                    : `<span class="pill">En tu ficha</span>`
+                  }
+                  ${ownedByMe
+                    ? `<button type="button" class="btn-small archive-edit-btn" data-post-id="${escapeHtml(p.id)}">Editar expediente</button>`
+                    : ""
+                  }
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p>No hay expedientes en esta vista todavía.</p>`;
+
+      archiveEl.querySelectorAll(".archive-open-btn").forEach(btn => {
+        btn.addEventListener("click", () => openDossierModal(btn.dataset.postId));
+      });
+      archiveEl.querySelectorAll(".archive-add-sheet-btn").forEach(btn => {
+        btn.addEventListener("click", () => addExistingDossierToMySheet(btn.dataset.postId));
+      });
+      archiveEl.querySelectorAll(".archive-edit-btn").forEach(btn => {
+        btn.addEventListener("click", () => openEditDossierModal(btn.dataset.postId));
+      });
+    }
+
+    /* ================= INSTAGRAM MÁGICO (INDEPENDIENTE) ================= */
+    function handlePublishGram(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const persona = document.getElementById("gram-persona-select").value || state.currentUser.username;
+      const location = document.getElementById("gram-location").value.trim() || "Hogwarts";
+      const caption = document.getElementById("gram-caption").value.trim();
+      const fileInput = document.getElementById("gram-photo-file");
+
+      const finishGram = async (photoUrl) => {
+        const id = "gram-" + Date.now();
+        const postObj = {
+          id,
+          createdAt: Date.now(),
+          ownerUsername: state.currentUser.username,
+          personaName: persona,
+          personaAvatar: getPersonaPortrait(persona, state.currentUser.avatar || DEFAULT_AVATAR),
+          location,
+          caption,
+          photo: photoUrl || "",
+          reactions: { like: [], love: [], laugh: [], angry: [] },
+          comments: []
+        };
+
+        state.gramPosts.unshift(postObj);
+        if (typeof window.rtdbSaveGram === "function") {
+          await withTimeout(window.rtdbSaveGram(postObj), 1000);
+        }
+
+        document.getElementById("gram-form").reset();
+        refreshPersonaSelectors();
+        const prev = document.getElementById("gram-photo-preview");
+        if (prev) {
+          prev.src = "";
+          prev.classList.remove("visible");
+        }
+        renderGramFeed();
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        readFileAsDataUrl(fileInput, finishGram);
+      } else {
+        finishGram("");
+      }
+    }
+
+    async function toggleGramReaction(gramId, type) {
+      const idx = state.gramPosts.findIndex(g => g && g.id === gramId);
+      if (idx < 0 || !state.currentUser) return;
+      const item = state.gramPosts[idx];
+      const reactions = normalizeReactions(item.reactions);
+      const user = state.currentUser.username;
+      const list = [...reactions[type]];
+      const pos = list.indexOf(user);
+      if (pos >= 0) list.splice(pos, 1);
+      else list.push(user);
+      reactions[type] = list;
+      item.reactions = reactions;
+      state.gramPosts[idx] = item;
+      renderGramFeed();
+      if (typeof window.rtdbUpdateGram === "function") {
+        await withTimeout(window.rtdbUpdateGram(gramId, { reactions }), 1000);
+      }
+    }
+
+    async function addGramComment(e, gramId) {
+      e.preventDefault();
+      const input = document.getElementById("gram-c-input-" + gramId);
+      const sel = document.getElementById("gram-c-persona-" + gramId);
+      if (!input || !state.currentUser) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const displayAs = (sel && sel.value) ? sel.value : state.currentUser.username;
+      const avatar = getPersonaPortrait(displayAs, state.currentUser.avatar || DEFAULT_AVATAR);
+
+      const idx = state.gramPosts.findIndex(g => g && g.id === gramId);
+      if (idx < 0) return;
+      const item = state.gramPosts[idx];
+      const comments = normalizeComments(item.comments);
+      comments.push({
+        user: state.currentUser.username,
+        displayAs,
+        avatar,
+        text
+      });
+      item.comments = comments;
+      state.gramPosts[idx] = item;
+      input.value = "";
+      renderGramFeed();
+      if (typeof window.rtdbUpdateGram === "function") {
+        await withTimeout(window.rtdbUpdateGram(gramId, { comments }), 1000);
+      }
+    }
+
+    function renderGramFeed() {
+      const container = document.getElementById("gram-feed");
+      if (!container || !state.currentUser) return;
+      const u = state.currentUser;
+      const personaOptions = buildPersonaOptionsHTML(true, false);
+
+      if (!state.gramPosts.length) {
+        container.innerHTML = `
+          <div class="article-card">
+            <h3 style="font-family:'Cinzel', serif;">Aún no hay publicaciones en la Red mágica</h3>
+            <p style="color:var(--ink-soft);">Comparte la primera fotografía o estado con uno de tus personajes.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.gramPosts.map(g => {
+        const r = normalizeReactions(g.reactions);
+        const comments = normalizeComments(g.comments);
+        const hasReacted = (type) => r[type].includes(u.username) ? "reacted" : "";
+
+        return `
+          <article class="gram-card">
+            <div class="gram-header">
+              <div class="gram-author-info">
+                <img src="${g.personaAvatar || DEFAULT_AVATAR}" alt="${escapeHtml(g.personaName)}" />
+                <div>
+                  <strong>${escapeHtml(g.personaName)}</strong>
+                  <div style="font-size:0.82rem; color:var(--ink-soft);">${escapeHtml(g.location || "Hogwarts")} · por ${escapeHtml(g.ownerUsername)}</div>
+                </div>
+              </div>
+            </div>
+
+            ${g.photo ? `<img class="gram-photo" src="${g.photo}" alt="${escapeHtml(g.personaName)}" />` : ""}
+
+            <div class="gram-body">
+              <p style="margin-bottom:8px;"><strong>${escapeHtml(g.personaName)}:</strong> ${escapeHtml(g.caption)}</p>
+
+              <div class="reactions-bar">
+                <button type="button" class="react-btn gram-react-btn ${hasReacted("like")}" data-id="${escapeHtml(g.id)}" data-react="like">👍 (${r.like.length})</button>
+                <button type="button" class="react-btn gram-react-btn ${hasReacted("love")}" data-id="${escapeHtml(g.id)}" data-react="love">❤️ (${r.love.length})</button>
+                <button type="button" class="react-btn gram-react-btn ${hasReacted("laugh")}" data-id="${escapeHtml(g.id)}" data-react="laugh">😂 (${r.laugh.length})</button>
+                <button type="button" class="react-btn gram-react-btn ${hasReacted("angry")}" data-id="${escapeHtml(g.id)}" data-react="angry">😡 (${r.angry.length})</button>
+              </div>
+
+              <div class="comments-section">
+                <strong style="font-size:0.92rem;">Comentarios (${comments.length})</strong>
+                <div>
+                  ${comments.map(c => `
+                    <div class="comment-item">
+                      <img class="comment-avatar" src="${c.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(c.displayAs)}" />
+                      <div>
+                        <div class="comment-meta">${escapeHtml(c.displayAs)}</div>
+                        <div>${escapeHtml(c.text)}</div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <form class="comment-compose gram-comment-form" data-id="${escapeHtml(g.id)}">
+                  <div class="comment-compose-header">
+                    <span>Comentar como:</span>
+                    <select id="gram-c-persona-${escapeHtml(g.id)}">${personaOptions}</select>
+                  </div>
+                  <div class="comment-compose-row">
+                    <input type="text" id="gram-c-input-${escapeHtml(g.id)}" placeholder="Responder a la publicación..." required />
+                    <button type="submit" class="btn-small">Enviar</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".gram-react-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleGramReaction(btn.dataset.id, btn.dataset.react));
+      });
+      container.querySelectorAll(".gram-comment-form").forEach(form => {
+        form.addEventListener("submit", (ev) => addGramComment(ev, form.dataset.id));
+      });
+    }
+
+    /* ================= CHISMÓGRAFO ================= */
+    async function handlePublishGossip(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const rawPersona = document.getElementById("gossip-persona-select").value;
+      const isAnon = rawPersona === "__ANON__";
+      const authorLabel = isAnon ? "Anónimo" : (rawPersona || state.currentUser.username);
+      const tag = document.getElementById("gossip-tag").value;
+      const text = document.getElementById("gossip-text").value.trim();
+      if (!text) return;
+
+      const gossipObj = {
+        id: "gossip-" + Date.now(),
+        createdAt: Date.now(),
+        authorLabel,
+        tag,
+        text,
+        reactions: { like: [], love: [], laugh: [], angry: [] },
+        comments: []
+      };
+
+      state.gossipPosts.unshift(gossipObj);
+      if (typeof window.rtdbSaveGossip === "function") {
+        await withTimeout(window.rtdbSaveGossip(gossipObj), 1000);
+      }
+
+      document.getElementById("gossip-form").reset();
+      refreshPersonaSelectors();
+      renderGossipFeed();
+    }
+
+    async function toggleGossipReaction(gossipId, type) {
+      const idx = state.gossipPosts.findIndex(g => g && g.id === gossipId);
+      if (idx < 0 || !state.currentUser) return;
+      const item = state.gossipPosts[idx];
+      const reactions = normalizeReactions(item.reactions);
+      const user = state.currentUser.username;
+      const list = [...reactions[type]];
+      const pos = list.indexOf(user);
+      if (pos >= 0) list.splice(pos, 1);
+      else list.push(user);
+      reactions[type] = list;
+      item.reactions = reactions;
+      state.gossipPosts[idx] = item;
+      renderGossipFeed();
+      if (typeof window.rtdbUpdateGossip === "function") {
+        await withTimeout(window.rtdbUpdateGossip(gossipId, { reactions }), 1000);
+      }
+    }
+
+    async function addGossipComment(e, gossipId) {
+      e.preventDefault();
+      const input = document.getElementById("gossip-c-input-" + gossipId);
+      const sel = document.getElementById("gossip-c-persona-" + gossipId);
+      if (!input || !state.currentUser) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const rawVal = sel ? sel.value : state.currentUser.username;
+      const displayAs = rawVal === "__ANON__" ? "Anónimo" : rawVal;
+      const avatar = rawVal === "__ANON__"
+        ? DEFAULT_AVATAR
+        : getPersonaPortrait(displayAs, state.currentUser.avatar || DEFAULT_AVATAR);
+
+      const idx = state.gossipPosts.findIndex(g => g && g.id === gossipId);
+      if (idx < 0) return;
+      const item = state.gossipPosts[idx];
+      const comments = normalizeComments(item.comments);
+      comments.push({
+        user: state.currentUser.username,
+        displayAs,
+        avatar,
+        text
+      });
+      item.comments = comments;
+      state.gossipPosts[idx] = item;
+      input.value = "";
+      renderGossipFeed();
+      if (typeof window.rtdbUpdateGossip === "function") {
+        await withTimeout(window.rtdbUpdateGossip(gossipId, { comments }), 1000);
+      }
+    }
+
+    function renderGossipFeed() {
+      const container = document.getElementById("gossip-feed");
+      if (!container || !state.currentUser) return;
+      const u = state.currentUser;
+      const personaOptions = buildPersonaOptionsHTML(true, true);
+
+      if (!state.gossipPosts.length) {
+        container.innerHTML = `
+          <div class="article-card">
+            <h3 style="font-family:'Cinzel', serif;">Silencio sospechoso en los pasillos...</h3>
+            <p style="color:var(--ink-soft);">Aún no hay rumores en el chismógrafo. Sé el primero en soltar uno.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.gossipPosts.map(g => {
+        const r = normalizeReactions(g.reactions);
+        const comments = normalizeComments(g.comments);
+        const hasReacted = (type) => r[type].includes(u.username) ? "reacted" : "";
+
+        return `
+          <div class="gossip-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="pill" style="background:var(--wax-red); color:#fff;">${escapeHtml(g.tag || "Rumor")}</span>
+              <span style="font-size:0.86rem; color:var(--ink-soft);">Firma: <strong>${escapeHtml(g.authorLabel || "Anónimo")}</strong></span>
+            </div>
+            <p style="font-size:1.05rem; margin-bottom:10px;">“${escapeHtml(g.text)}”</p>
+
+            <div class="reactions-bar">
+              <button type="button" class="react-btn gossip-react-btn ${hasReacted("like")}" data-id="${escapeHtml(g.id)}" data-react="like">👀 (${r.like.length})</button>
+              <button type="button" class="react-btn gossip-react-btn ${hasReacted("love")}" data-id="${escapeHtml(g.id)}" data-react="love">❤️ (${r.love.length})</button>
+              <button type="button" class="react-btn gossip-react-btn ${hasReacted("laugh")}" data-id="${escapeHtml(g.id)}" data-react="laugh">😂 (${r.laugh.length})</button>
+              <button type="button" class="react-btn gossip-react-btn ${hasReacted("angry")}" data-id="${escapeHtml(g.id)}" data-react="angry">😱 (${r.angry.length})</button>
+            </div>
+
+            <div class="comments-section">
+              <strong style="font-size:0.92rem;">Respuestas (${comments.length})</strong>
+              <div>
+                ${comments.map(c => `
+                  <div class="comment-item">
+                    <img class="comment-avatar" src="${c.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(c.displayAs)}" />
+                    <div>
+                      <div class="comment-meta">${escapeHtml(c.displayAs)}</div>
+                      <div>${escapeHtml(c.text)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <form class="comment-compose gossip-comment-form" data-id="${escapeHtml(g.id)}">
+                <div class="comment-compose-header">
+                  <span>Responder como:</span>
+                  <select id="gossip-c-persona-${escapeHtml(g.id)}">${personaOptions}</select>
+                </div>
+                <div class="comment-compose-row">
+                  <input type="text" id="gossip-c-input-${escapeHtml(g.id)}" placeholder="Opina sobre este rumor..." required />
+                  <button type="submit" class="btn-small">Comentar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".gossip-react-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleGossipReaction(btn.dataset.id, btn.dataset.react));
+      });
+      container.querySelectorAll(".gossip-comment-form").forEach(form => {
+        form.addEventListener("submit", (ev) => addGossipComment(ev, form.dataset.id));
+      });
+    }
+
+    /* ================= QUIDDITCH · EQUIPOS Y MARCADOR ESTILO GOOGLE ================= */
+    function getHouseData(houseName) {
+      const base = HOUSE_DEFAULTS[houseName] || HOUSE_DEFAULTS.Gryffindor;
+      const saved = (state.quidditchTeams && state.quidditchTeams[houseName]) || {};
+      const members = Array.isArray(saved.members)
+        ? saved.members
+        : (saved.members && typeof saved.members === "object" ? Object.values(saved.members) : []);
+      return {
+        ...base,
+        logo: saved.logo || base.logo,
+        enrolled: Boolean(saved.enrolled),
+        members
+      };
+    }
+
+    async function handleJoinQuidditchHouse(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const houseName = document.getElementById("q-join-house").value;
+      const characterName = document.getElementById("q-join-character").value || state.currentUser.username;
+      const position = document.getElementById("q-join-position").value;
+
+      const currentHouse = getHouseData(houseName);
+      const filteredMembers = currentHouse.members.filter(
+        m => !(m.username.toLowerCase() === state.currentUser.username.toLowerCase() && m.characterName.toLowerCase() === characterName.toLowerCase())
+      );
+
+      filteredMembers.push({
+        username: state.currentUser.username,
+        characterName,
+        position,
+        portrait: getPersonaPortrait(characterName, state.currentUser.avatar || DEFAULT_AVATAR)
+      });
+
+      const updatedTeam = {
+        name: houseName,
+        logo: currentHouse.logo,
+        enrolled: true,
+        members: filteredMembers
+      };
+
+      state.quidditchTeams[houseName] = updatedTeam;
+      if (typeof window.rtdbSaveQuidditchTeam === "function") {
+        await withTimeout(window.rtdbSaveQuidditchTeam(houseName, updatedTeam), 1000);
+      }
+
+      renderQuidditchSection();
+    }
+
+    async function toggleHouseEnrollment(houseName) {
+      const currentHouse = getHouseData(houseName);
+      const updatedTeam = {
+        name: houseName,
+        logo: currentHouse.logo,
+        enrolled: !currentHouse.enrolled,
+        members: currentHouse.members
+      };
+      state.quidditchTeams[houseName] = updatedTeam;
+      if (typeof window.rtdbSaveQuidditchTeam === "function") {
+        await withTimeout(window.rtdbSaveQuidditchTeam(houseName, updatedTeam), 1000);
+      }
+      renderQuidditchSection();
+    }
+
+    function uploadHouseLogo(houseName, fileInput) {
+      readFileAsDataUrl(fileInput, async (dataUrl) => {
+        if (!dataUrl) return;
+        const currentHouse = getHouseData(houseName);
+        const updatedTeam = {
+          name: houseName,
+          logo: dataUrl,
+          enrolled: currentHouse.enrolled,
+          members: currentHouse.members
+        };
+        state.quidditchTeams[houseName] = updatedTeam;
+        if (typeof window.rtdbSaveQuidditchTeam === "function") {
+          await withTimeout(window.rtdbSaveQuidditchTeam(houseName, updatedTeam), 1000);
+        }
+        renderQuidditchSection();
+      });
+    }
+
+    async function handleCreateQuidditchMatch(e) {
+      e.preventDefault();
+      if (!state.currentUser) return;
+
+      const homeHouse = document.getElementById("q-home-house").value;
+      const awayHouse = document.getElementById("q-away-house").value;
+      const matchDate = document.getElementById("q-match-date").value.trim() || "Jornada oficial";
+
+      if (homeHouse === awayHouse) {
+        alert("Elige dos casas distintas para el partido.");
+        return;
+      }
+
+      const matchObj = {
+        id: "qmatch-" + Date.now(),
+        createdAt: Date.now(),
+        homeHouse,
+        awayHouse,
+        matchDate,
+        homeScore: 0,
+        awayScore: 0,
+        minute: 5,
+        status: "En vivo",
+        events: []
+      };
+
+      state.quidditchMatches.unshift(matchObj);
+      if (typeof window.rtdbSaveQuidditchMatch === "function") {
+        await withTimeout(window.rtdbSaveQuidditchMatch(matchObj), 1000);
+      }
+
+      document.getElementById("quidditch-match-form").reset();
+      renderQuidditchSection();
+    }
+
+    function getUserPlayingHousesInMatch(match) {
+      if (!state.currentUser || !match) return [];
+      const me = state.currentUser.username.toLowerCase();
+      const playingHouses = [];
+      [match.homeHouse, match.awayHouse].forEach(hName => {
+        const hData = getHouseData(hName);
+        if (hData.members.some(m => m.username.toLowerCase() === me)) {
+          playingHouses.push(hName);
+        }
+      });
+      return playingHouses;
+    }
+
+    async function executeQuidditchDecision(matchId) {
+      const idx = state.quidditchMatches.findIndex(m => m && m.id === matchId);
+      if (idx < 0 || !state.currentUser) return;
+
+      const match = state.quidditchMatches[idx];
+      if (match.status === "Finalizado") return;
+
+      const allowedHouses = getUserPlayingHousesInMatch(match);
+      if (!allowedHouses.length) {
+        alert("Solo los usuarios inscritos en los equipos que están jugando pueden tomar decisiones.");
+        return;
+      }
+
+      const houseSel = document.getElementById(`q-dec-house-${matchId}`);
+      const playSel = document.getElementById(`q-dec-play-${matchId}`);
+      const chosenHouse = houseSel ? houseSel.value : allowedHouses[0];
+      const decisionId = playSel ? playSel.value : QUIDDITCH_DECISIONS[0].id;
+      const decision = QUIDDITCH_DECISIONS.find(d => d.id === decisionId) || QUIDDITCH_DECISIONS[0];
+
+      const hData = getHouseData(chosenHouse);
+      const myMember = hData.members.find(m => m.username.toLowerCase() === state.currentUser.username.toLowerCase())
+        || hData.members[0]
+        || { characterName: state.currentUser.username, position: "Jugador", portrait: state.currentUser.avatar || DEFAULT_AVATAR };
+
+      const success = Math.random() > decision.risk;
+      const nextMinute = (Number(match.minute) || 5) + Math.floor(Math.random() * 6 + 4);
+      let homeScore = Number(match.homeScore) || 0;
+      let awayScore = Number(match.awayScore) || 0;
+      let status = match.status || "En vivo";
+
+      let badgeColor = decision.badgeColor;
+      let badgeText = decision.badgeText;
+      let description = "";
+
+      if (decision.type === "foul") {
+        badgeColor = "#eab308";
+        badgeText = "Falta de Quidditch";
+        description = `${myMember.characterName} (${chosenHouse}) ${decision.desc}`;
+      } else if (success) {
+        if (decision.pts > 0) {
+          if (chosenHouse === match.homeHouse) homeScore += decision.pts;
+          else awayScore += decision.pts;
+        }
+        if (decision.type === "snitch_catch") {
+          status = "Finalizado";
+        }
+        description = `${myMember.characterName} (${chosenHouse}) ${decision.desc} Marcador parcial: ${match.homeHouse} ${homeScore} - ${awayScore} ${match.awayHouse}.`;
+      } else {
+        badgeColor = "#64748b";
+        badgeText = "Jugada frustrada";
+        description = `${myMember.characterName} intenta "${decision.label}" para ${chosenHouse}, pero la defensa rival corta la acción a tiempo.`;
+      }
+
+      const newEvent = {
+        id: "qev-" + Date.now(),
+        minute: `${nextMinute}'`,
+        houseName: chosenHouse,
+        houseLogo: hData.logo,
+        playerName: myMember.characterName,
+        playerPosition: myMember.position,
+        playerPortrait: myMember.portrait || DEFAULT_AVATAR,
+        badgeColor,
+        badgeText,
+        description
+      };
+
+      const prevEvents = Array.isArray(match.events)
+        ? match.events
+        : (match.events && typeof match.events === "object" ? Object.values(match.events) : []);
+
+      const updatedMatch = {
+        ...match,
+        homeScore,
+        awayScore,
+        minute: nextMinute,
+        status,
+        events: [newEvent, ...prevEvents]
+      };
+
+      state.quidditchMatches[idx] = updatedMatch;
+      if (typeof window.rtdbSaveQuidditchMatch === "function") {
+        await withTimeout(window.rtdbSaveQuidditchMatch(updatedMatch), 1000);
+      }
+
+      renderQuidditchSection();
+    }
+
+    async function finishQuidditchMatch(matchId) {
+      const idx = state.quidditchMatches.findIndex(m => m && m.id === matchId);
+      if (idx < 0) return;
+      const updatedMatch = { ...state.quidditchMatches[idx], status: "Finalizado" };
+      state.quidditchMatches[idx] = updatedMatch;
+      if (typeof window.rtdbSaveQuidditchMatch === "function") {
+        await withTimeout(window.rtdbSaveQuidditchMatch(updatedMatch), 1000);
+      }
+      renderQuidditchSection();
+    }
+
+    function renderQuidditchSection() {
+      const housesGrid = document.getElementById("quidditch-houses-grid");
+      const matchesList = document.getElementById("quidditch-matches-list");
+      if (!housesGrid || !matchesList || !state.currentUser) return;
+
+      const houseNames = ["Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw"];
+      housesGrid.innerHTML = houseNames.map(hName => {
+        const h = getHouseData(hName);
+        const isMember = h.members.some(m => m.username.toLowerCase() === state.currentUser.username.toLowerCase());
+
+        return `
+          <div class="house-card" style="border-top:5px solid ${h.color};">
+            <div>
+              <div class="house-header">
+                <img class="house-logo" src="${h.logo}" alt="${escapeHtml(h.name)}" />
+                <div>
+                  <strong style="font-size:1.15rem;">${escapeHtml(h.name)}</strong>
+                  <div>
+                    <span class="pill" style="background:${h.enrolled ? h.color : "var(--parchment-dark)"}; color:${h.enrolled ? "#fff" : "var(--ink)"};">
+                      ${h.enrolled ? "Equipo inscrito" : "Pendiente"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <strong style="font-size:0.86rem;">Plantel (${h.members.length}):</strong>
+                ${h.members.length
+                  ? h.members.map(m => `
+                      <div class="roster-line">
+                        <span><strong>${escapeHtml(m.characterName)}</strong></span>
+                        <span style="color:var(--ink-soft);">${escapeHtml(m.position)}</span>
+                      </div>
+                    `).join("")
+                  : `<p style="font-size:0.86rem; color:var(--ink-soft);">Sin jugadores inscritos aún.</p>`
+                }
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+              ${isMember ? `
+                <label class="btn-small" style="justify-content:center;">
+                  Cambiar logo de ${escapeHtml(h.name)}
+                  <input type="file" class="house-logo-input" data-house="${escapeHtml(h.name)}" accept="image/*" style="display:none;" />
+                </label>
+              ` : ""}
+              <button type="button" class="btn-small toggle-enroll-btn" data-house="${escapeHtml(h.name)}" style="justify-content:center;">
+                ${h.enrolled ? "Quitar inscripción" : "Inscribir casa al torneo"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      housesGrid.querySelectorAll(".house-logo-input").forEach(inp => {
+        inp.addEventListener("change", () => uploadHouseLogo(inp.dataset.house, inp));
+      });
+      housesGrid.querySelectorAll(".toggle-enroll-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleHouseEnrollment(btn.dataset.house));
+      });
+
+      if (!state.quidditchMatches.length) {
+        matchesList.innerHTML = `
+          <div class="article-card">
+            <h3 style="font-family:'Cinzel', serif;">Sin partidos programados todavía</h3>
+            <p style="color:var(--ink-soft);">Crea el primer cruce arriba para abrir el marcador estilo Google Deportes y tomar decisiones en vivo.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groupedDecisions = {};
+      QUIDDITCH_DECISIONS.forEach(d => {
+        if (!groupedDecisions[d.cat]) groupedDecisions[d.cat] = [];
+        groupedDecisions[d.cat].push(d);
+      });
+
+      const decisionSelectHTML = Object.entries(groupedDecisions)
+        .map(([cat, items]) => `
+          <optgroup label="${escapeHtml(cat)}">
+            ${items.map(d => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.label)}</option>`).join("")}
+          </optgroup>
+        `)
+        .join("");
+
+      matchesList.innerHTML = state.quidditchMatches.map(m => {
+        const home = getHouseData(m.homeHouse);
+        const away = getHouseData(m.awayHouse);
+        const events = Array.isArray(m.events)
+          ? m.events
+          : (m.events && typeof m.events === "object" ? Object.values(m.events) : []);
+        const playingHouses = getUserPlayingHousesInMatch(m);
+        const isLive = m.status !== "Finalizado";
+
+        return `
+          <div class="gscore-match-card">
+            <div class="gscore-top-title">${escapeHtml(m.homeHouse)} vs ${escapeHtml(m.awayHouse)}</div>
+
+            <div class="gscore-pill-board">
+              <div class="gscore-team">
+                <img src="${home.logo}" alt="${escapeHtml(home.name)}" />
+                <span>${escapeHtml(home.name)}</span>
+              </div>
+              <div class="gscore-digits">${Number(m.homeScore) || 0} &nbsp;-&nbsp; ${Number(m.awayScore) || 0}</div>
+              <div class="gscore-team">
+                <span>${escapeHtml(away.name)}</span>
+                <img src="${away.logo}" alt="${escapeHtml(away.name)}" />
+              </div>
+            </div>
+
+            <div class="gscore-status-line">
+              ${escapeHtml(m.matchDate)} · <strong>${isLive ? `En juego (${m.minute || 5}')` : "Finalizado"}</strong>
+            </div>
+
+            ${isLive ? (
+              playingHouses.length
+                ? `
+                  <div class="decision-console">
+                    <strong style="display:block; margin-bottom:8px;">Consola de decisiones en cancha (Jugadores de ${escapeHtml(playingHouses.join(" / "))})</strong>
+                    <div class="two-col-form">
+                      <div class="form-group">
+                        <label for="q-dec-house-${escapeHtml(m.id)}">Casa que ejecuta la jugada</label>
+                        <select id="q-dec-house-${escapeHtml(m.id)}">
+                          ${playingHouses.map(h => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("")}
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="q-dec-play-${escapeHtml(m.id)}">Elegir decisión táctica (50 jugadas disponibles)</label>
+                        <select id="q-dec-play-${escapeHtml(m.id)}">${decisionSelectHTML}</select>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <button type="button" class="btn-primary q-exec-decision-btn" data-match-id="${escapeHtml(m.id)}" style="flex:1;">Ejecutar decisión</button>
+                      <button type="button" class="btn-small q-finish-match-btn" data-match-id="${escapeHtml(m.id)}">Finalizar partido</button>
+                    </div>
+                  </div>
+                `
+                : `
+                  <div class="spectator-notice">
+                    Estás viendo el marcador como público. Solo los jugadores inscritos en <strong>${escapeHtml(m.homeHouse)}</strong> o <strong>${escapeHtml(m.awayHouse)}</strong> pueden ejecutar decisiones en este encuentro.
+                  </div>
+                `
+            ) : ""}
+
+            <div>
+              <strong style="font-size:0.85rem; color:#475569; display:block; margin-bottom:8px;">
+                Momentos importantes (${events.length})
+              </strong>
+              ${events.length
+                ? events.map(ev => `
+                    <div class="gscore-event-card">
+                      <div class="gscore-event-head">
+                        <div class="gscore-event-badge">
+                          <span class="gscore-event-dot" style="background:${ev.badgeColor || "#eab308"};"></span>
+                          <span>${escapeHtml(ev.badgeText || "Momento clave")}</span>
+                        </div>
+                        <span class="gscore-minute-pill">${escapeHtml(ev.minute || "10'")}</span>
+                      </div>
+
+                      <div class="gscore-player-row">
+                        <div class="gscore-player-left">
+                          <img src="${ev.playerPortrait || DEFAULT_AVATAR}" alt="${escapeHtml(ev.playerName)}" />
+                          <div>
+                            <div class="gscore-player-name">${escapeHtml(ev.playerName)}</div>
+                            <div class="gscore-player-sub">${escapeHtml(ev.houseName)} · ${escapeHtml(ev.playerPosition || "Jugador")}</div>
+                          </div>
+                        </div>
+                        <img src="${ev.houseLogo || home.logo}" alt="${escapeHtml(ev.houseName)}" style="width:28px; height:28px; border-radius:50%; object-fit:cover;" />
+                      </div>
+
+                      <div class="gscore-event-desc">${escapeHtml(ev.description)}</div>
+                    </div>
+                  `).join("")
+                : `<p style="font-size:0.9rem; color:#64748b;">Aún no se registran momentos importantes en este partido.</p>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      matchesList.querySelectorAll(".q-exec-decision-btn").forEach(btn => {
+        btn.addEventListener("click", () => executeQuidditchDecision(btn.dataset.matchId));
+      });
+      matchesList.querySelectorAll(".q-finish-match-btn").forEach(btn => {
+        btn.addEventListener("click", () => finishQuidditchMatch(btn.dataset.matchId));
+      });
+    }
+
+    /* ================= DIRECTORIO DE USUARIOS (OC, CANON Y CARGOS SEPARADOS) ================= */
+    function renderUsersDirectory() {
+      const dirEl = document.getElementById("users-directory-list");
+      const activeUsers = getActiveUsers();
+      dirEl.innerHTML = activeUsers.length
+        ? activeUsers.map(u => {
+            const comments = getUserComments(u.username);
+            const { ocs, canons, cargos } = getUserCharacters(u.username);
+
+            return `
+              <div class="discord-profile-card">
+                <div>
+                  <div class="discord-profile-top">
+                    <img src="${u.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(u.username)}" />
+                    <div>
+                      <strong>${escapeHtml((u.titlePrefix ? u.titlePrefix + " " : "") + u.username)}</strong>
+                      <p style="font-size:0.84rem; color:var(--ink-soft);">Ingreso: ${escapeHtml(u.entryDate || formatEntryDate())} · Edad: ${escapeHtml(u.age || "xx")}</p>
+                      <p style="font-size:0.9rem; color:var(--ink-soft);">${escapeHtml(u.bio)}</p>
+                    </div>
+                  </div>
+
+                  <div class="char-group-box">
+                    <div class="char-group-title">OC (${ocs.length})</div>
+                    ${ocs.length
+                      ? `<div class="dossier-pills">${ocs.map(x => `<span class="pill pill-role" style="background:${x.color};">${escapeHtml(x.name)}</span>`).join("")}</div>`
+                      : `<span style="color:var(--ink-soft); font-size:0.84rem;">Sin OC registrados</span>`
+                    }
+                  </div>
+
+                  <div class="char-group-box">
+                    <div class="char-group-title">Personajes Canon (${canons.length})</div>
+                    ${canons.length
+                      ? `<div class="dossier-pills">${canons.map(x => `<span class="pill pill-role" style="background:${x.color};">${escapeHtml(x.name)}</span>`).join("")}</div>`
+                      : `<span style="color:var(--ink-soft); font-size:0.84rem;">Sin Canon registrados</span>`
+                    }
+                  </div>
+
+                  ${cargos.length ? `
+                    <div class="char-group-box">
+                      <div class="char-group-title">Cargos</div>
+                      <div class="dossier-pills">
+                        ${cargos.map(c => `<span class="pill pill-role" style="background:${c.color};">${escapeHtml(c.ocupacion)} · ${escapeHtml(c.name)}</span>`).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  <div class="char-group-box" style="font-size:0.85rem; color:var(--ink-soft);">
+                    Comentarios en El profeta: <strong>${comments.length}</strong>
+                  </div>
+                </div>
+
+                <button type="button" class="btn-small user-profile-btn" data-username="${encodeURIComponent(u.username)}">Ver y revisar perfil</button>
+              </div>
+            `;
+          }).join("")
+        : `<p>No hay usuarios activos en este momento.</p>`;
+
+      dirEl.querySelectorAll(".user-profile-btn").forEach(btn => {
+        btn.addEventListener("click", () => openUserProfileModal(btn.dataset.username));
+      });
+    }
+
+    function openUserProfileModal(encodedUsername) {
+      const username = decodeURIComponent(encodedUsername);
+      const u = state.users.find(item => item.username === username);
+      if (!u) return;
+
+      const comments = getUserComments(u.username);
+      const { ocs, canons, cargos } = getUserCharacters(u.username);
+
+      document.getElementById("modal-content").innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          <img src="${u.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(u.username)}" style="width:68px; height:68px; border-radius:50%; object-fit:cover; border:2px solid var(--ink);" />
+          <div>
+            <h2 class="article-title" style="margin-bottom:4px;">${escapeHtml((u.titlePrefix ? u.titlePrefix + " " : "") + u.username)}</h2>
+            <p style="font-size:0.92rem; color:var(--ink-soft);">Ingreso: ${escapeHtml(u.entryDate || formatEntryDate())} · Edad: ${escapeHtml(u.age || "xx")} · Nacimiento: ${escapeHtml(u.birthdate || "xx/xx/xxxx")}</p>
+          </div>
+        </div>
+        <p style="margin-bottom:12px;"><strong>Presentación:</strong> ${escapeHtml(u.bio || "Sin descripción.")}</p>
+
+        <div class="char-group-box">
+          <div class="char-group-title">Personajes OC (${ocs.length})</div>
+          ${ocs.length
+            ? ocs.map(x => `<p style="margin:4px 0;"><span class="pill pill-role" style="background:${x.color};">${escapeHtml(x.name)}</span> ${x.ocupacion ? `— ${escapeHtml(x.ocupacion)}` : ""}</p>`).join("")
+            : `<p style="color:var(--ink-soft);">Ningún OC registrado.</p>`
+          }
+        </div>
+
+        <div class="char-group-box">
+          <div class="char-group-title">Personajes Canon (${canons.length})</div>
+          ${canons.length
+            ? canons.map(x => `<p style="margin:4px 0;"><span class="pill pill-role" style="background:${x.color};">${escapeHtml(x.name)}</span> ${x.ocupacion ? `— ${escapeHtml(x.ocupacion)}` : ""}</p>`).join("")
+            : `<p style="color:var(--ink-soft);">Ningún Canon registrado.</p>`
+          }
+        </div>
+
+        ${cargos.length ? `
+          <div class="char-group-box">
+            <div class="char-group-title">Cargos registrados</div>
+            ${cargos.map(c => `<p style="margin:4px 0;"><span class="pill pill-role" style="background:${c.color};">${escapeHtml(c.ocupacion)}</span> — ${escapeHtml(c.name)}</p>`).join("")}
+          </div>
+        ` : ""}
+
+        <hr style="margin:12px 0;" />
+        <h3 style="font-family:'Cinzel', serif; font-size:1.05rem; margin-bottom:8px;">Comentarios realizados (${comments.length})</h3>
+        ${comments.length
+          ? comments.map(c => `
+              <div style="padding:8px; margin-bottom:8px; background:var(--parchment-card); border:1px solid var(--border-ink);">
+                <p>“${escapeHtml(c.text)}”</p>
+                <small style="color:var(--ink-soft);">En: ${escapeHtml(c.postTitle)}</small>
+              </div>
+            `).join("")
+          : `<p style="color:var(--ink-soft);">Este usuario aún no ha publicado comentarios.</p>`
+        }
+      `;
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function openDossierModal(postId) {
+      const rawPost = state.posts.find(p => p && p.id === postId);
+      const post = rawPost ? normalizePost(rawPost, postId) : null;
+      if (!post || !post.dossier) return;
+      const d = post.dossier;
+      const posColor = getRoleColor(d.ocupacion, d.nombre);
+      const fullText = buildFullSheetText(d);
+      const ownedByMe = isPostOwnedByCurrentUser(post);
+      const alreadyAdded = isCharacterAlreadyInCurrentUser(d);
+
+      document.getElementById("modal-content").innerHTML = `
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; margin-bottom:14px;">
+          <img src="${d.imagen || post.portrait || DEFAULT_PORTRAIT}" alt="${escapeHtml(d.nombre)}" style="width:150px; height:auto; max-height:240px; object-fit:contain; background:var(--parchment-dark); border:2px solid ${posColor};" />
+          <div style="flex:1; min-width:200px;">
+            <h2 class="article-title" style="margin-bottom:6px;">${escapeHtml(d.nombre)}</h2>
+            <div style="margin-bottom:8px;">
+              <span class="pill">${d.kind === "canon" ? "Canon" : "OC"}</span>
+              <span class="pill pill-role" style="background:${posColor};">${escapeHtml(d.ocupacion)}</span>
+              <span class="pill">${escapeHtml(d.edad)} años</span>
+              <span class="pill">Bando: ${escapeHtml(d.bandoPublico)}</span>
+            </div>
+            <p style="margin-bottom:10px;"><strong>Usuario vinculado:</strong> ${escapeHtml(d.ownerUsername || post.authorUsername)}</p>
+            <div class="card-actions-row">
+              ${!alreadyAdded
+                ? `<button type="button" class="btn-small" id="modal-add-sheet-btn">Agregar a mi ficha</button>`
+                : `<span class="pill">En tu ficha</span>`
+              }
+              ${ownedByMe
+                ? `<button type="button" class="btn-small" id="modal-edit-dossier-btn">Editar expediente</button>`
+                : ""
+              }
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Cinzel', serif; font-size:1.05rem; margin-bottom:6px;">Ficha completa del expediente</h3>
+        <div class="full-sheet-box">${escapeHtml(fullText)}</div>
+      `;
+
+      const addBtn = document.getElementById("modal-add-sheet-btn");
+      if (addBtn) addBtn.addEventListener("click", () => addExistingDossierToMySheet(postId));
+
+      const editBtn = document.getElementById("modal-edit-dossier-btn");
+      if (editBtn) editBtn.addEventListener("click", () => openEditDossierModal(postId));
+
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("dossier-modal").classList.remove("open");
+    }
+
+    function renderAll() {
+      if (!state.currentUser) return;
+      refreshPersonaSelectors();
+      renderHighlights();
+      renderFeed();
+      renderArchive();
+      renderGramFeed();
+      renderGossipFeed();
+      renderQuidditchSection();
+      renderUsersDirectory();
+    }
+
+    window.switchAuthTab = switchAuthTab;
+    window.handleLogin = handleLogin;
+    window.handleRegister = handleRegister;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-login-btn").addEventListener("click", () => switchAuthTab("login"));
+      document.getElementById("tab-register-btn").addEventListener("click", () => switchAuthTab("register"));
+      document.getElementById("login-form").addEventListener("submit", handleLogin);
+      document.getElementById("register-form").addEventListener("submit", handleRegister);
+      document.getElementById("enter-newspaper-btn").addEventListener("click", enterNewspaper);
+      document.getElementById("replay-scroll-btn").addEventListener("click", replayScrollAnimation);
+      document.getElementById("edit-profile-btn").addEventListener("click", openEditProfileModal);
+      document.getElementById("view-letter-btn").addEventListener("click", showUnrollingLetter);
+      document.getElementById("logout-btn").addEventListener("click", logoutUser);
+      document.getElementById("n-is-journalist").addEventListener("change", toggleJournalistFields);
+      document.getElementById("news-form").addEventListener("submit", handlePublishNews);
+      document.getElementById("extract-sheet-btn").addEventListener("click", extractPastedSheet);
+      document.getElementById("dossier-form").addEventListener("submit", handlePublishDossier);
+      document.getElementById("search-dossier").addEventListener("input", renderArchive);
+      document.getElementById("filter-arch-all").addEventListener("click", () => setArchiveFilter("all"));
+      document.getElementById("filter-arch-mine").addEventListener("click", () => setArchiveFilter("mine"));
+      document.getElementById("filter-arch-oc").addEventListener("click", () => setArchiveFilter("oc"));
+      document.getElementById("filter-arch-canon").addEventListener("click", () => setArchiveFilter("canon"));
+      document.getElementById("gram-form").addEventListener("submit", handlePublishGram);
+      document.getElementById("gossip-form").addEventListener("submit", handlePublishGossip);
+      document.getElementById("quidditch-join-form").addEventListener("submit", handleJoinQuidditchHouse);
+      document.getElementById("quidditch-match-form").addEventListener("submit", handleCreateQuidditchMatch);
+      document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+      document.getElementById("dossier-modal").addEventListener("click", (ev) => {
+        if (ev.target === ev.currentTarget) closeModal();
+      });
+
+      bindImagePreview("reg-avatar-file", "reg-avatar-preview");
+      bindImagePreview("n-main-file", "n-main-preview");
+      bindImagePreview("n-image-file", "n-image-preview");
+      bindImagePreview("f-imagen-file", "f-imagen-preview");
+      bindImagePreview("gram-photo-file", "gram-photo-preview");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => showTab(btn.dataset.tab));
+      });
+
+      if (state.currentUser) {
+        syncUserIntoState(state.currentUser);
+        enterNewspaper();
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      onValue
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAp8D87FACSLjahXhXo8Xc1c6xyvyXImyg",
+      authDomain: "harry-potter-27a07.firebaseapp.com",
+      databaseURL: "https://harry-potter-27a07-default-rtdb.firebaseio.com",
+      projectId: "harry-potter-27a07",
+      storageBucket: "harry-potter-27a07.firebasestorage.app",
+      messagingSenderId: "189518207800",
+      appId: "1:189518207800:web:dab5c7fcd0e2be0abc7fcd"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const safeKey = (str) => String(str || "").trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
+
+    window.rtdbFetchUser = async (username) => {
+      const snap = await get(ref(db, `users/${safeKey(username)}`));
+      return snap.exists() ? snap.val() : null;
+    };
+
+    window.rtdbSaveUser = async (userObj) => {
+      await set(ref(db, `users/${safeKey(userObj.username)}`), userObj);
+    };
+
+    window.rtdbSavePost = async (postObj) => {
+      await set(ref(db, `posts/${safeKey(postObj.id)}`), postObj);
+    };
+
+    window.rtdbUpdatePost = async (postId, patch) => {
+      await update(ref(db, `posts/${safeKey(postId)}`), patch);
+    };
+
+    window.rtdbSaveGram = async (gramObj) => {
+      await set(ref(db, `gram/${safeKey(gramObj.id)}`), gramObj);
+    };
+
+    window.rtdbUpdateGram = async (gramId, patch) => {
+      await update(ref(db, `gram/${safeKey(gramId)}`), patch);
+    };
+
+    window.rtdbSaveGossip = async (gossipObj) => {
+      await set(ref(db, `gossip/${safeKey(gossipObj.id)}`), gossipObj);
+    };
+
+    window.rtdbUpdateGossip = async (gossipId, patch) => {
+      await update(ref(db, `gossip/${safeKey(gossipId)}`), patch);
+    };
+
+    window.rtdbSaveQuidditchTeam = async (houseName, teamObj) => {
+      await set(ref(db, `quidditch_teams/${safeKey(houseName)}`), teamObj);
+    };
+
+    window.rtdbSaveQuidditchMatch = async (matchObj) => {
+      await set(ref(db, `quidditch_matches/${safeKey(matchObj.id)}`), matchObj);
+    };
+
+    onValue(ref(db, "users"), (snap) => {
+      const val = snap.val() || {};
+      state.users = Object.values(val).filter(Boolean).map(u => mergeUserRecords(null, u));
+      if (state.currentUser) {
+        syncUserIntoState(state.currentUser);
+        const freshMe = state.users.find(
+          u => u.username && u.username.toLowerCase() === state.currentUser.username.toLowerCase()
+        );
+        if (freshMe) {
+          state.currentUser = mergeUserRecords(state.currentUser, freshMe);
+          saveLocalSession();
+          renderHeaderUser();
+        }
+        refreshPersonaSelectors();
+        renderUsersDirectory();
+      }
+    }, () => {});
+
+    onValue(ref(db, "posts"), (snap) => {
+      const val = snap.val() || {};
+      const remotePosts = Object.entries(val)
+        .filter(([, item]) => item && typeof item === "object")
+        .map(([key, item]) => normalizePost({ id: item.id || key, ...item }, key))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      state.posts = remotePosts;
+
+      if (state.currentUser) {
+        refreshPersonaSelectors();
+        renderHighlights();
+        renderFeed();
+        renderArchive();
+        renderUsersDirectory();
+        renderHeaderUser();
+      }
+    }, () => {});
+
+    onValue(ref(db, "gram"), (snap) => {
+      const val = snap.val() || {};
+      state.gramPosts = Object.values(val)
+        .filter(item => item && typeof item === "object")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) renderGramFeed();
+    }, () => {});
+
+    onValue(ref(db, "gossip"), (snap) => {
+      const val = snap.val() || {};
+      state.gossipPosts = Object.values(val)
+        .filter(item => item && typeof item === "object")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) renderGossipFeed();
+    }, () => {});
+
+    onValue(ref(db, "quidditch_teams"), (snap) => {
+      const val = snap.val() || {};
+      const mapped = {};
+      Object.values(val).forEach(team => {
+        if (team && team.name) mapped[team.name] = team;
+      });
+      state.quidditchTeams = mapped;
+      if (state.currentUser) renderQuidditchSection();
+    }, () => {});
+
+    onValue(ref(db, "quidditch_matches"), (snap) => {
+      const val = snap.val() || {};
+      state.quidditchMatches = Object.values(val)
+        .filter(m => m && typeof m === "object")
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) renderQuidditchSection();
+    }, () => {});
+  </script>
+</body>
+</html>
