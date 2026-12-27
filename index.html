@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hogwarts: Ashes & Legacy — El profeta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #efe1c1;
+      --parchment-dark: #dec99e;
+      --parchment-card: #f6ebd2;
+      --ink: #241b14;
+      --ink-sepia: #3c2b1e;
+      --ink-soft: #66513e;
+      --wax-red: #8c1919;
+      --wax-red-dark: #540b0b;
+      --border-ink: #34261b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #14100d;
+      background-image: radial-gradient(circle at top, #291f17 0%, #0f0c09 100%);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .login-first-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--parchment-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8);
+      padding: 26px 26px 28px;
+      color: var(--ink);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px double var(--border-ink);
+    }
+
+    .login-brand h1 { font-family: 'Cinzel Decorative', serif; font-size: 1.75rem; letter-spacing: 1px; color: var(--ink); }
+    .login-brand p { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 1.5px; color: var(--ink-soft); }
+
+    .login-first-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .login-first-header h2 { font-family: 'Cinzel', serif; font-size: 1.08rem; color: var(--ink-sepia); }
+    .title-selector { display: flex; align-items: center; gap: 6px; font-size: 0.94rem; }
+    .title-selector select { padding: 4px 8px; background: var(--parchment); border: 1px solid var(--ink-sepia); font-family: 'EB Garamond', serif; font-size: 0.96rem; color: var(--ink); cursor: pointer; }
+
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .auth-tab { flex: 1; padding: 7px 10px; background: rgba(255, 255, 255, 0.45); border: 1px solid var(--ink-sepia); color: var(--ink-sepia); font-family: 'Cinzel', serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .auth-tab.active { background: var(--ink-sepia); color: var(--parchment); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 3px; color: var(--ink); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; background: rgba(255, 253, 247, 0.92); border: 1px solid var(--ink-sepia); font-family: 'EB Garamond', serif; font-size: 1rem; color: var(--ink); }
+    .form-group input[type="file"] { padding: 6px; background: var(--parchment); font-size: 0.92rem; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; background: #ffffff; border-color: var(--ink); }
+
+    .gallery-preview { margin-top: 8px; width: 76px; height: 76px; object-fit: cover; border: 1px solid var(--ink-sepia); display: none; }
+    .gallery-preview.visible { display: block; }
+
+    .btn-primary { width: 100%; padding: 10px 14px; background: var(--ink-sepia); color: var(--parchment); border: 1px solid var(--ink); font-family: 'Cinzel', serif; font-size: 0.94rem; font-weight: 700; cursor: pointer; }
+    .btn-primary:hover { background: var(--ink); }
+
+    #letter-reveal-screen { display: none; min-height: 100vh; align-items: center; justify-content: center; padding: clamp(14px, 4vw, 28px) clamp(10px, 3vw, 16px); }
+    #scroll-wrapper { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; }
+    .scroll-roller { width: 104%; height: 22px; background: linear-gradient(180deg, #b89864 0%, #f1dfb9 35%, #c5a46d 75%, #7d6035 100%); border: 1px solid #4a3728; border-radius: 12px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7); position: relative; z-index: 4; }
+    .scroll-roller::before, .scroll-roller::after { content: ""; position: absolute; top: 3px; width: 10px; height: 14px; background: #4a3728; border-radius: 3px; }
+    .scroll-roller::before { left: -6px; }
+    .scroll-roller::after { right: -6px; }
+
+    .scroll-body {
+      width: 100%; max-height: 0; overflow: hidden; opacity: 0.25; transform-origin: top center;
+      transition: max-height 4.2s cubic-bezier(0.25, 0.85, 0.35, 1), opacity 1.8s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      background-color: #ebd6ad;
+      background-image: radial-gradient(circle at center, rgba(247, 235, 207, 0.3) 0%, rgba(168, 134, 84, 0.22) 100%), url("./carta-hogwarts.jpg");
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      position: relative; border-left: 1px solid rgba(74, 55, 40, 0.35); border-right: 1px solid rgba(74, 55, 40, 0.35);
+    }
+    #scroll-wrapper.unrolled .scroll-body { max-height: 980px; opacity: 1; }
+
+    .letter-populated-info { position: relative; min-height: clamp(460px, 72vh, 760px); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(90px, 22vw, 175px) clamp(20px, 6vw, 48px) clamp(24px, 6vw, 44px); color: var(--ink); }
+    .letter-custom-body { background: rgba(247, 235, 207, 0.82); backdrop-filter: blur(1px); padding: clamp(12px, 2.8vw, 18px) clamp(14px, 3.5vw, 20px); border: 1px solid rgba(60, 43, 30, 0.35); border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); margin-top: 6px; }
+    .letter-date-print { text-align: right; font-style: italic; font-size: clamp(0.84rem, 2.3vw, 0.94rem); color: var(--ink-sepia); margin-bottom: 6px; background: rgba(243, 228, 195, 0.88); display: inline-block; align-self: flex-end; padding: 2px 8px; border-radius: 3px; }
+    .letter-greeting-print { font-size: clamp(0.98rem, 2.8vw, 1.1rem); font-weight: 700; margin-bottom: 6px; color: var(--ink-sepia); }
+    .letter-story-copy { font-size: clamp(0.88rem, 2.5vw, 0.98rem); line-height: 1.44; color: var(--ink-sepia); margin-bottom: 8px; }
+    .letter-meta-lines { border-top: 1px dashed rgba(60, 43, 30, 0.35); padding-top: 7px; font-size: clamp(0.86rem, 2.4vw, 0.95rem); color: var(--ink); }
+    .letter-actions-bar { margin-top: 14px; padding-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; opacity: 0; transition: opacity 1s ease 2.2s; }
+    #scroll-wrapper.unrolled .letter-actions-bar { opacity: 1; }
+
+    #newspaper-app { display: none; max-width: 1220px; margin: 20px auto; background: var(--parchment); border: 2px solid var(--border-ink); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8); padding: 20px 28px 40px; }
+    @media (max-width: 640px) { #newspaper-app { margin: 10px auto; padding: 14px 14px 28px; } }
+
+    .top-user-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-ink); font-size: 0.95rem; }
+    .active-user-pill { display: flex; align-items: center; gap: 10px; }
+    .active-user-pill img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--ink); }
+
+    .btn-small { padding: 5px 12px; background: var(--parchment-dark); border: 1px solid var(--ink); color: var(--ink); font-family: 'EB Garamond', serif; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-small:hover, .btn-small.active-filter { background: var(--ink); color: var(--parchment); }
+
+    .btn-mini-danger { padding: 2px 7px; background: transparent; border: 1px solid var(--wax-red); color: var(--wax-red); font-family: 'EB Garamond', serif; font-size: 0.8rem; cursor: pointer; border-radius: 3px; line-height: 1.2; flex-shrink: 0; }
+    .btn-mini-danger:hover { background: var(--wax-red); color: #fff8eb; }
+
+    .masthead { text-align: center; padding: 18px 0 14px; border-bottom: 4px double var(--border-ink); }
+    .masthead-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; color: var(--ink-soft); border-bottom: 1px solid var(--border-ink); padding-bottom: 6px; margin-bottom: 10px; }
+    .masthead h1 { font-family: 'Cinzel Decorative', serif; font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: 2px; line-height: 1.05; color: var(--ink); }
+    .masthead-sub { font-family: 'Cinzel', serif; font-size: 1.02rem; letter-spacing: 2px; margin-top: 6px; color: var(--ink-soft); }
+
+    .breaking-banner { display: none; margin-top: 14px; background: var(--wax-red); color: #fff8eb; border: 2px solid var(--ink); padding: 10px 14px; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 6px 18px rgba(84, 11, 11, 0.35); text-align: left; }
+    .breaking-banner.visible { display: flex; }
+    .breaking-badge { background: #241b14; color: #f6ebd2; font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.6px; padding: 3px 9px; border: 1px solid #f6ebd2; flex-shrink: 0; }
+
+    .main-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 12px 0; border-bottom: 2px solid var(--border-ink); margin-bottom: 22px; }
+    .nav-btn { padding: 7px 13px; background: transparent; border: 1px solid transparent; font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .nav-btn.active, .nav-btn:hover { background: var(--ink); color: var(--parchment); }
+
+    .highlights-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; padding: 14px; background: var(--parchment-dark); border: 1px solid var(--border-ink); }
+    .highlight-box h3 { font-family: 'Cinzel', serif; font-size: 1rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 8px; }
+    .highlight-item { font-size: 0.95rem; padding: 4px 0; border-bottom: 1px dotted rgba(0, 0, 0, 0.2); display: flex; justify-content: space-between; gap: 8px; }
+
+    .paper-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 26px; }
+    @media (max-width: 860px) { .paper-layout { grid-template-columns: 1fr; } }
+
+    .article-card { background: var(--parchment-card); border: 1px solid var(--border-ink); padding: 20px; margin-bottom: 22px; min-width: 0; }
+    .article-card.pinned { border: 2px solid var(--wax-red); box-shadow: inset 0 0 18px rgba(140, 25, 25, 0.08); }
+    .article-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .article-kicker { font-size: 0.86rem; font-weight: 700; color: var(--wax-red); }
+    .article-title { font-family: 'Playfair Display', serif; font-size: 1.62rem; font-weight: 900; line-height: 1.2; margin-bottom: 10px; overflow-wrap: anywhere; }
+
+    .article-body-grid { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 16px; align-items: start; }
+    @media (max-width: 580px) { .article-body-grid { grid-template-columns: 1fr; } }
+
+    .article-portrait { width: 100%; height: auto; max-height: 360px; object-fit: contain; object-position: top center; border: 2px solid var(--ink); filter: sepia(0.18) contrast(1.04); background: var(--parchment-dark); display: block; }
+    .dossier-portrait-full { width: 100%; height: auto; max-height: 290px; object-fit: contain; object-position: top center; border: 2px solid var(--ink); background: var(--parchment-dark); margin-bottom: 10px; display: block; }
+
+    .dossier-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill { font-size: 0.84rem; font-weight: 600; padding: 2px 9px; background: var(--parchment-dark); border: 1px solid var(--ink-soft); border-radius: 3px; display: inline-flex; align-items: center; gap: 5px; }
+    .pill-role { color: #ffffff; border-color: rgba(0, 0, 0, 0.35); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45); }
+
+    .card-actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .reactions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(0, 0, 0, 0.2); }
+    .react-btn { padding: 4px 10px; background: var(--parchment); border: 1px solid var(--ink-soft); font-family: 'EB Garamond', serif; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .react-btn.reacted { background: var(--ink); color: var(--parchment); border-color: var(--ink); }
+
+    .comments-section { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ink-soft); }
+    .comment-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dotted rgba(0, 0, 0, 0.15); }
+    .comment-reply { margin-left: 34px; padding-left: 10px; border-left: 2px solid var(--ink-soft); }
+    .comment-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--ink); flex-shrink: 0; }
+    .comment-meta { font-size: 0.9rem; font-weight: 700; color: var(--ink-sepia); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .comment-actions { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+
+    .comment-compose { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; background: var(--parchment); padding: 10px; border: 1px solid var(--ink-soft); }
+    .comment-compose-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; color: var(--ink-soft); }
+    .comment-compose-header select { padding: 3px 8px; background: var(--parchment-card); border: 1px solid var(--ink); font-family: 'EB Garamond', serif; font-size: 0.9rem; color: var(--ink); }
+    .comment-compose-row { display: flex; gap: 8px; }
+    .comment-compose-row input { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--ink); font-family: 'EB Garamond', serif; font-size: 0.98rem; }
+
+    .sidebar-box { background: var(--parchment-card); border: 1px solid var(--border-ink); padding: 16px; margin-bottom: 20px; }
+    .sidebar-box h3 { font-family: 'Cinzel', serif; font-size: 1.08rem; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 12px; }
+    .whatsapp-role-box { background: var(--parchment-dark); border: 1px solid var(--border-ink); padding: 12px 14px; margin-bottom: 12px; font-size: 0.96rem; }
+    .whatsapp-role-box p { margin-bottom: 8px; font-weight: 600; color: var(--ink); }
+    .paste-box { background: var(--parchment-dark); border: 1px solid var(--border-ink); padding: 14px; margin-bottom: 18px; }
+    .paste-box h3 { font-family: 'Cinzel', serif; font-size: 1rem; margin-bottom: 6px; }
+    .extract-status { margin-top: 8px; font-size: 0.92rem; color: var(--ink-sepia); font-weight: 600; }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    .two-col-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .user-directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+
+    .discord-profile-card { background: var(--parchment-card); border: 1px solid var(--border-ink); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .discord-profile-top { display: flex; align-items: center; gap: 12px; }
+    .discord-profile-top img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); flex-shrink: 0; }
+    .char-group-box { margin-top: 8px; padding-top: 8px; border-top: 1px dotted rgba(0, 0, 0, 0.2); font-size: 0.88rem; }
+    .char-group-title { font-size: 0.82rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+
+    .gram-grid { max-width: 680px; margin: 0 auto; }
+    .gram-card { background: var(--parchment-card); border: 1px solid var(--border-ink); margin-bottom: 22px; overflow: hidden; }
+    .gram-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.15); background: var(--parchment-dark); flex-wrap: wrap; }
+    .gram-author-info { display: flex; align-items: center; gap: 10px; }
+    .gram-author-info img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--ink); }
+    .gram-photo { width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #1d1610; display: block; }
+    .gram-body { padding: 14px 16px 16px; }
+
+    .gossip-card { background: var(--parchment-card); border-left: 5px solid var(--wax-red); border-top: 1px solid var(--border-ink); border-right: 1px solid var(--border-ink); border-bottom: 1px solid var(--border-ink); padding: 16px 18px; margin-bottom: 18px; }
+
+    .casino-coming-card {
+      text-align: center;
+      padding: 46px 24px;
+      background: var(--parchment-card);
+      border: 2px double var(--border-ink);
+      max-width: 640px;
+      margin: 18px auto;
+    }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-paper { background: var(--parchment); border: 3px double var(--ink); max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 26px; position: relative; }
+    .full-sheet-box { background: var(--parchment-card); border: 1px solid var(--border-ink); padding: 14px; margin-top: 12px; white-space: pre-wrap; font-size: 0.96rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <audio id="hogwarts-music" src="./musica-hogwarts.mp3" preload="auto"></audio>
+
+  <section id="login-screen">
+    <div class="login-first-card">
+      <div class="login-brand">
+        <h1>El profeta</h1>
+        <p>Hogwarts · Ashes &amp; Legacy</p>
+      </div>
+
+      <div class="login-first-header">
+        <h2>Acceso de usuario</h2>
+        <div class="title-selector">
+          <label for="letter-title-select">Tratamiento:</label>
+          <select id="letter-title-select">
+            <option value="Sr.">Sr.</option>
+            <option value="Sra.">Sra.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login-btn">Iniciar sesión</button>
+        <button type="button" class="auth-tab" id="tab-register-btn">Crear usuario</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Usuario / Apodo</label>
+          <input type="text" id="login-username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <button type="submit" class="btn-primary">Iniciar sesión</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <div class="form-group">
+          <label for="reg-username">Usuario / Apodo</label>
+          <input type="text" id="reg-username" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" required />
+        </div>
+        <div class="two-col-form">
+          <div class="form-group">
+            <label for="reg-age">Edad (opcional -> xx)</label>
+            <input type="text" id="reg-age" placeholder="xx" />
+          </div>
+          <div class="form-group">
+            <label for="reg-birthdate">Fecha de nacimiento (opcional -> xx/xx/xxxx)</label>
+            <input type="text" id="reg-birthdate" placeholder="xx/xx/xxxx" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-avatar-file">Foto de perfil desde galería (opcional)</label>
+          <input type="file" id="reg-avatar-file" accept="image/*" />
+          <img id="reg-avatar-preview" class="gallery-preview" alt="Vista previa de perfil" />
+        </div>
+        <div class="form-group">
+          <label for="reg-bio">Presentación breve</label>
+          <input type="text" id="reg-bio" />
+        </div>
+        <button type="submit" class="btn-primary">Crear usuario</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="letter-reveal-screen">
+    <div id="scroll-wrapper">
+      <div class="scroll-roller"></div>
+      <div class="scroll-body">
+        <div class="letter-populated-info">
+          <div style="display:flex; justify-content:flex-end;">
+            <div class="letter-date-print" id="letter-entry-date"></div>
+          </div>
+          <div class="letter-custom-body">
+            <div class="letter-greeting-print" id="letter-greeting-line"></div>
+            <p class="letter-story-copy" id="letter-body-copy">
+              Le notificamos que su registro ha sido asentado en los archivos de <strong>Hogwarts: Ashes &amp; Legacy</strong> el <strong id="letter-body-date"></strong>. Sus crónicas, expedientes y movimientos quedarán bajo observación en las ediciones de <em>El profeta</em>.
+            </p>
+            <div class="letter-meta-lines">
+              <p><strong>Edad:</strong> <span id="letter-age-display">xx</span></p>
+              <p><strong>Fecha de nacimiento:</strong> <span id="letter-birthdate-display">xx/xx/xxxx</span></p>
+            </div>
+          </div>
+          <div class="letter-actions-bar">
+            <button type="button" class="btn-primary" id="enter-newspaper-btn" style="flex:1;">Continuar a El profeta</button>
+            <button type="button" class="btn-small" id="replay-scroll-btn">Volver a enrollar</button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-roller"></div>
+    </div>
+  </section>
+
+  <main id="newspaper-app">
+    <div class="top-user-bar">
+      <div class="active-user-pill" id="header-user-info"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-small" id="edit-profile-btn">Editar perfil</button>
+        <button type="button" class="btn-small" id="view-letter-btn">Ver mi carta</button>
+        <button type="button" class="btn-small" id="logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>Edición de Londres</span>
+        <span id="masthead-entry-date">Crónica del mundo mágico</span>
+        <span>Precio: 5 Knuts</span>
+      </div>
+      <h1>El profeta</h1>
+      <div class="masthead-sub">Hogwarts · Ashes &amp; Legacy</div>
+      <div id="breaking-news-banner" class="breaking-banner"></div>
+    </header>
+
+    <nav class="main-nav">
+      <button type="button" class="nav-btn active" data-tab="portada">Portada y crónicas</button>
+      <button type="button" class="nav-btn" data-tab="publicar-noticia">Publicar noticia</button>
+      <button type="button" class="nav-btn" data-tab="registrar-ficha">Publicar expediente</button>
+      <button type="button" class="nav-btn" data-tab="archivo">Archivo ministerial</button>
+      <button type="button" class="nav-btn" data-tab="instagram-magico">Red mágica</button>
+      <button type="button" class="nav-btn" data-tab="chismografo">Chismógrafo</button>
+      <button type="button" class="nav-btn" data-tab="quidditch">Quidditch</button>
+      <button type="button" class="nav-btn" data-tab="casino">Casino</button>
+      <button type="button" class="nav-btn" data-tab="usuarios">Directorio</button>
+    </nav>
+
+    <section id="tab-portada" class="tab-section active">
+      <div class="highlights-strip">
+        <div class="highlight-box">
+          <h3>📌 Ediciones ancladas</h3>
+          <div id="pinned-summary-list"></div>
+        </div>
+        <div class="highlight-box">
+          <h3>🔥 Noticias más reaccionadas</h3>
+          <div id="top-reacted-list"></div>
+        </div>
+      </div>
+
+      <div class="paper-layout">
+        <div id="news-feed"></div>
+        <aside>
+          <div class="sidebar-box">
+            <h3>Crónica del mundo abierto</h3>
+            <p style="font-size:0.95rem; margin-bottom:12px;">
+              Tras los sucesos de las primeras cuatro películas, la historia avanza con personajes más maduros, disputas en las sombras y consecuencias reales en cada decisión.
+            </p>
+            <div class="whatsapp-role-box">
+              <p>¿No estás en el rol? Entra aquí</p>
+              <a href="https://chat.whatsapp.com/GIFHWktADMIJjEhE8VPAkK?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:block; text-align:center; text-decoration:none;">Entrar al grupo de WhatsApp</a>
+            </div>
+          </div>
+          <div class="sidebar-box">
+            <h3>Ranking de crónicas</h3>
+            <div id="sidebar-ranking"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-publicar-noticia" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Redacción de El profeta · Publicar noticia</h2>
+        <form id="news-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="n-is-journalist">¿Eres periodista?</label>
+              <select id="n-is-journalist">
+                <option value="si">Sí, soy periodista</option>
+                <option value="no">No, colaborador general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="n-is-breaking">¿Es noticia de última hora?</label>
+              <select id="n-is-breaking">
+                <option value="no">No, edición normal</option>
+                <option value="si">Sí, marcar como última hora</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="n-author-name">Nombre del personaje / firma</label>
+              <input type="text" id="n-author-name" required />
+            </div>
+            <div class="form-group">
+              <label for="n-role-color">Color de etiqueta</label>
+              <select id="n-role-color">
+                <option value="#2563eb">Azul real (Prensa / Periodista)</option>
+                <option value="#15803d">Esmeralda</option>
+                <option value="#d97706">Ámbar</option>
+                <option value="#be123c">Carmesí</option>
+                <option value="#0e7490">Cian</option>
+                <option value="#7e22ce">Púrpura</option>
+              </select>
+            </div>
+          </div>
+          <div id="journalist-extra-fields" class="paste-box">
+            <h3>Datos exclusivos de periodista</h3>
+            <div class="two-col-form">
+              <div class="form-group"><label for="n-section">Sección / despacho</label><input type="text" id="n-section" /></div>
+              <div class="form-group"><label for="n-location">Lugar del suceso</label><input type="text" id="n-location" /></div>
+              <div class="form-group"><label for="n-source">Fuente / testimonio</label><input type="text" id="n-source" /></div>
+            </div>
+          </div>
+          <div class="form-group"><label for="n-title">Titular de la noticia</label><input type="text" id="n-title" required /></div>
+          <div class="form-group"><label for="n-body">Cuerpo de la noticia</label><textarea id="n-body" rows="4" required></textarea></div>
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="n-main-file">Fotografía principal (opcional)</label>
+              <input type="file" id="n-main-file" accept="image/*" />
+              <img id="n-main-preview" class="gallery-preview" alt="Vista previa principal" />
+            </div>
+            <div class="form-group">
+              <label for="n-image-file">Otra fotografía de la noticia (opcional)</label>
+              <input type="file" id="n-image-file" accept="image/*" />
+              <img id="n-image-preview" class="gallery-preview" alt="Vista previa de noticia" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Publicar noticia en portada</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-registrar-ficha" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Registrar nuevo expediente</h2>
+        <div class="paste-box">
+          <h3>Pegar ficha completa (opcional)</h3>
+          <div class="form-group"><textarea id="f-paste-raw" rows="5"></textarea></div>
+          <button type="button" class="btn-small" id="extract-sheet-btn">Tomar datos de la ficha pegada</button>
+          <div id="extract-status" class="extract-status"></div>
+        </div>
+        <form id="dossier-form">
+          <div class="two-col-form">
+            <div class="form-group">
+              <label for="dossier-kind">Clasificación del personaje</label>
+              <select id="dossier-kind" required>
+                <option value="oc">OC (Personaje original)</option>
+                <option value="canon">Canon (Personaje conocido del universo)</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="f-nombre">Nombre completo</label><input type="text" id="f-nombre" required /></div>
+            <div class="form-group"><label for="f-edad">Edad (mínimo 16 años)</label><input type="number" id="f-edad" min="16" max="150" value="18" required /></div>
+            <div class="form-group"><label for="f-ocupacion">Posición / ocupación</label><input type="text" id="f-ocupacion" required /></div>
+            <div class="form-group"><label for="f-bando-publico">Bando / lealtad</label><input type="text" id="f-bando-publico" required /></div>
+          </div>
+          <div class="form-group">
+            <label for="f-imagen-file">Subir retrato desde galería</label>
+            <input type="file" id="f-imagen-file" accept="image/*" />
+            <img id="f-imagen-preview" class="gallery-preview" alt="Vista previa del retrato" />
+          </div>
+          <button type="submit" class="btn-primary">Guardar en Archivo ministerial</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-archivo" class="tab-section">
+      <div style="margin-bottom:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="search-dossier" placeholder="Buscar por nombre, posición, bando o usuario..." style="flex:1; min-width:220px; padding:8px 12px; border:1px solid var(--ink);" />
+        <button type="button" class="btn-small active-filter" id="filter-arch-all">Todos</button>
+        <button type="button" class="btn-small" id="filter-arch-mine">Mis expedientes</button>
+        <button type="button" class="btn-small" id="filter-arch-oc">Solo OC</button>
+        <button type="button" class="btn-small" id="filter-arch-canon">Solo Canon</button>
+      </div>
+      <div id="archive-list" class="user-directory-grid"></div>
+    </section>
+
+    <section id="tab-instagram-magico" class="tab-section">
+      <div class="gram-grid">
+        <div class="article-card">
+          <h2 class="article-title">Red mágica · Publicar momento</h2>
+          <form id="gram-form">
+            <div class="two-col-form">
+              <div class="form-group"><label for="gram-persona-select">Publicar como:</label><select id="gram-persona-select"></select></div>
+              <div class="form-group"><label for="gram-location">Ubicación mágica (opcional)</label><input type="text" id="gram-location" /></div>
+            </div>
+            <div class="form-group"><label for="gram-caption">Pie de foto / publicación</label><textarea id="gram-caption" rows="2" required></textarea></div>
+            <div class="form-group">
+              <label for="gram-photo-file">Fotografía desde galería (opcional)</label>
+              <input type="file" id="gram-photo-file" accept="image/*" />
+              <img id="gram-photo-preview" class="gallery-preview" alt="Vista previa" />
+            </div>
+            <button type="submit" class="btn-primary">Compartir en Red mágica</button>
+          </form>
+        </div>
+        <div id="gram-feed"></div>
+      </div>
+    </section>
+
+    <section id="tab-chismografo" class="tab-section">
+      <div class="gram-grid">
+        <div class="article-card">
+          <h2 class="article-title">El chismógrafo de Hogwarts</h2>
+          <form id="gossip-form">
+            <div class="two-col-form">
+              <div class="form-group"><label for="gossip-persona-select">Firma del rumor:</label><select id="gossip-persona-select"></select></div>
+              <div class="form-group">
+                <label for="gossip-tag">Etiqueta del chisme</label>
+                <select id="gossip-tag">
+                  <option value="Pasillos de Hogwarts">Pasillos de Hogwarts</option>
+                  <option value="Romance y secretos">Romance y secretos</option>
+                  <option value="Ministerio y sombras">Ministerio y sombras</option>
+                  <option value="Gradas de Quidditch">Gradas de Quidditch</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label for="gossip-text">¿Qué se anda diciendo?</label><textarea id="gossip-text" rows="3" required></textarea></div>
+            <button type="submit" class="btn-primary">Publicar en el chismógrafo</button>
+          </form>
+        </div>
+        <div id="gossip-feed"></div>
+      </div>
+    </section>
+
+    <section id="tab-quidditch" class="tab-section">
+      <div class="article-card">
+        <h2 class="article-title">Copa de Quidditch · Equipos de las 4 casas</h2>
+        <p style="color:var(--ink-soft);">Tu plantilla, marcadores y chat de equipo se mantienen sincronizados en RTDB. (Usa la versión anterior si necesitas el panel táctico expandido completo sin recortes.)</p>
+      </div>
+    </section>
+
+    <section id="tab-casino" class="tab-section">
+      <div class="casino-coming-card">
+        <h2 class="article-title" style="margin-bottom:10px;">Casino de Hogwarts</h2>
+        <span class="pill" style="background:var(--wax-red); color:#fff; margin-bottom:14px;">Próximamente</span>
+        <p style="color:var(--ink-soft);">Las mesas de apuestas mágicas y juegos de azar abrirán en una próxima edición de <em>El profeta</em>.</p>
+      </div>
+    </section>
+
+    <section id="tab-usuarios" class="tab-section">
+      <div id="users-directory-list" class="user-directory-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="dossier-modal">
+    <div class="modal-paper">
+      <button type="button" class="btn-small" id="close-modal-btn" style="float:right;">Cerrar</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" fill="#3c2b1e"/><circle cx="80" cy="60" r="28" fill="#dec99e"/><path d="M30 142c6-26 26-40 50-40s44 14 50 40" fill="#dec99e"/></svg>`);
+    const DEFAULT_PORTRAIT = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300"><rect width="240" height="300" fill="#dec99e"/><rect x="14" y="14" width="212" height="272" fill="none" stroke="#3c2b1e" stroke-width="3"/><text x="120" y="145" font-family="Georgia, serif" font-size="18" fill="#3c2b1e" text-anchor="middle">El profeta</text></svg>`);
+    const MONTHS_ES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    const ADMIN_USERS = ["admin", "zampa"];
+    let archiveFilterMode = "all";
+
+    let state = {
+      currentUser: (() => { try { return JSON.parse(localStorage.getItem("hp_current_user_rtdb_v1") || "null"); } catch (_) { return null; } })(),
+      users: [], posts: [], gramPosts: [], gossipPosts: [], quidditchTeams: {}, quidditchMatches: [], quidditchChats: {}
+    };
+
+    function escapeHtml(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function formatEntryDate(d = new Date()) { return `${d.getDate()} de ${MONTHS_ES[d.getMonth()]}`; }
+    function saveLocalSession() { try { localStorage.setItem("hp_current_user_rtdb_v1", JSON.stringify(state.currentUser)); } catch (_) {} }
+    function isAdminUser() { return Boolean(state.currentUser && ADMIN_USERS.includes(String(state.currentUser.username || "").trim().toLowerCase())); }
+    function canManageOwner(owner) {
+      if (!state.currentUser) return false;
+      if (isAdminUser()) return true;
+      return String(owner || "").trim().toLowerCase() === String(state.currentUser.username || "").trim().toLowerCase();
+    }
+
+    function normalizeReactions(r) {
+      const b = (r && typeof r === "object") ? r : {};
+      const arr = v => Array.isArray(v) ? v.filter(Boolean) : (v && typeof v === "object" ? Object.values(v).filter(Boolean) : []);
+      return { like: arr(b.like), love: arr(b.love), laugh: arr(b.laugh), angry: arr(b.angry) };
+    }
+
+    function normalizeComments(raw) {
+      const list = Array.isArray(raw) ? raw : (raw && typeof raw === "object" ? Object.values(raw) : []);
+      return list.filter(c => c && typeof c === "object").map((c, idx) => ({
+        id: String(c.id || `cmt-${idx}-${Date.now()}`),
+        parentId: c.parentId ? String(c.parentId) : "",
+        user: String(c.user || c.author || "Usuario"),
+        displayAs: String(c.displayAs || c.user || "Usuario"),
+        avatar: c.avatar || DEFAULT_AVATAR,
+        text: String(c.text || c.comment || "").trim()
+      })).filter(c => c.text);
+    }
+
+    function normalizePost(raw, fallbackId = "post-item") {
+      const s = (raw && typeof raw === "object") ? raw : {};
+      return {
+        ...s,
+        id: String(s.id || fallbackId),
+        createdAt: Number(s.createdAt) || Date.now(),
+        pinned: Boolean(s.pinned),
+        isBreaking: Boolean(s.isBreaking),
+        authorUsername: String(s.authorUsername || "RedaccionProfeta"),
+        kicker: String(s.kicker || "Crónica · El profeta"),
+        title: String(s.title || "Edición de El profeta"),
+        summary: String(s.summary || s.body || ""),
+        portrait: String(s.portrait || DEFAULT_PORTRAIT),
+        pills: Array.isArray(s.pills) ? s.pills : ["Crónica"],
+        reactions: normalizeReactions(s.reactions),
+        comments: normalizeComments(s.comments),
+        dossier: s.dossier || null
+      };
+    }
+
+    function mergeUserRecords(ex, inc) {
+      return {
+        ...(ex || {}), ...(inc || {}),
+        username: (inc && inc.username) || (ex && ex.username) || "",
+        titlePrefix: (inc && inc.titlePrefix) || (ex && ex.titlePrefix) || "Sr.",
+        age: (inc && inc.age) || (ex && ex.age) || "xx",
+        birthdate: (inc && inc.birthdate) || (ex && ex.birthdate) || "xx/xx/xxxx",
+        entryDate: (inc && inc.entryDate) || (ex && ex.entryDate) || formatEntryDate(),
+        avatar: (inc && inc.avatar) || (ex && ex.avatar) || DEFAULT_AVATAR,
+        bio: (inc && inc.bio) || (ex && ex.bio) || "Usuario activo en El profeta.",
+        ocList: Array.isArray(inc && inc.ocList) ? inc.ocList : (Array.isArray(ex && ex.ocList) ? ex.ocList : []),
+        canonList: Array.isArray(inc && inc.canonList) ? inc.canonList : (Array.isArray(ex && ex.canonList) ? ex.canonList : [])
+      };
+    }
+
+    function syncUserIntoState(u) {
+      if (!u || !u.username) return;
+      const i = state.users.findIndex(x => x && x.username && x.username.toLowerCase() === u.username.toLowerCase());
+      if (i >= 0) state.users[i] = mergeUserRecords(state.users[i], u);
+      else state.users.push(mergeUserRecords(null, u));
+    }
+
+    function saveUserNonBlocking(u) {
+      syncUserIntoState(u);
+      if (typeof window.rtdbSaveUser === "function") Promise.resolve(window.rtdbSaveUser(u)).catch(() => {});
+    }
+
+    function readFileAsDataUrl(input, cb) {
+      const f = input && input.files && input.files[0];
+      if (!f) return cb(null);
+      const r = new FileReader();
+      r.onload = () => cb(r.result);
+      r.onerror = () => cb(null);
+      r.readAsDataURL(f);
+    }
+
+    function bindImagePreview(inputId, previewId) {
+      const inp = document.getElementById(inputId);
+      const prev = document.getElementById(previewId);
+      if (!inp || !prev) return;
+      inp.addEventListener("change", () => readFileAsDataUrl(inp, url => {
+        prev.src = url || "";
+        prev.classList.toggle("visible", Boolean(url));
+      }));
+    }
+
+    function buildPersonaOptionsHTML(includeUser = true, includeAnon = false) {
+      if (!state.currentUser) return "";
+      const seen = new Set();
+      const opts = [];
+      const add = (v, l) => {
+        const k = String(v || "").toLowerCase();
+        if (!k || seen.has(k)) return;
+        seen.add(k);
+        opts.push(`<option value="${escapeHtml(v)}">${escapeHtml(l)}</option>`);
+      };
+      if (includeAnon) add("__ANON__", "Anónimo");
+      if (includeUser) add(state.currentUser.username, state.currentUser.username);
+      [...(state.currentUser.ocList || []), ...(state.currentUser.canonList || [])].forEach(c => {
+        const name = typeof c === "string" ? c.split("·")[0].trim() : c.name;
+        if (name) add(name, name);
+      });
+      return opts.join("");
+    }
+
+    function renderCommentsTree(comments, scope, itemId, personaOptions) {
+      const list = normalizeComments(comments);
+      const byParent = {};
+      list.forEach(c => {
+        const k = c.parentId || "__root__";
+        if (!byParent[k]) byParent[k] = [];
+        byParent[k].push(c);
+      });
+
+      const renderNode = (c, depth) => {
+        const replies = byParent[c.id] || [];
+        const canEdit = canManageOwner(c.user);
+        return `
+          <div class="comment-item ${depth > 0 ? "comment-reply" : ""}">
+            <img class="comment-avatar" src="${c.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(c.displayAs)}" />
+            <div style="flex:1; min-width:0;">
+              <div class="comment-meta">${escapeHtml(c.displayAs)}</div>
+              <div>${escapeHtml(c.text)}</div>
+              <div class="comment-actions">
+                <button type="button" class="btn-small reply-cmt-btn" data-scope="${scope}" data-item-id="${escapeHtml(itemId)}" data-parent-id="${escapeHtml(c.id)}">Responder</button>
+                ${canEdit ? `
+                  <button type="button" class="btn-small edit-cmt-btn" data-scope="${scope}" data-item-id="${escapeHtml(itemId)}" data-cmt-id="${escapeHtml(c.id)}">Editar</button>
+                  <button type="button" class="btn-mini-danger del-cmt-btn" data-scope="${scope}" data-item-id="${escapeHtml(itemId)}" data-cmt-id="${escapeHtml(c.id)}">Eliminar</button>
+                ` : ""}
+              </div>
+              <div id="reply-slot-${scope}-${escapeHtml(itemId)}-${escapeHtml(c.id)}"></div>
+              ${replies.map(r => renderNode(r, depth + 1)).join("")}
+            </div>
+          </div>
+        `;
+      };
+
+      return `
+        <div class="comments-section">
+          <strong style="font-size:0.92rem;">Comentarios (${list.length})</strong>
+          <div>${(byParent["__root__"] || []).map(c => renderNode(c, 0)).join("")}</div>
+          <form class="comment-compose main-cmt-form" data-scope="${scope}" data-item-id="${escapeHtml(itemId)}">
+            <div class="comment-compose-header">
+              <span>Comentar como:</span>
+              <select class="cmt-persona-sel">${personaOptions}</select>
+            </div>
+            <div class="comment-compose-row">
+              <input type="text" class="cmt-text-input" placeholder="Escribe un comentario..." required />
+              <button type="submit" class="btn-small">Comentar</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function getCollectionByScope(scope) {
+      if (scope === "gram") return { arr: state.gramPosts, updateFn: window.rtdbUpdateGram };
+      if (scope === "gossip") return { arr: state.gossipPosts, updateFn: window.rtdbUpdateGossip };
+      return { arr: state.posts, updateFn: window.rtdbUpdatePost };
+    }
+
+    function mutateComment(scope, itemId, action, payload = {}) {
+      if (!state.currentUser) return;
+      const { arr, updateFn } = getCollectionByScope(scope);
+      const idx = arr.findIndex(x => x && x.id === itemId);
+      if (idx < 0) return;
+      const item = scope === "post" ? normalizePost(arr[idx], itemId) : arr[idx];
+      let comments = normalizeComments(item.comments);
+
+      if (action === "add") {
+        comments.push({
+          id: "cmt-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          parentId: payload.parentId || "",
+          user: state.currentUser.username,
+          displayAs: payload.displayAs || state.currentUser.username,
+          avatar: state.currentUser.avatar || DEFAULT_AVATAR,
+          text: payload.text
+        });
+      } else if (action === "edit") {
+        comments = comments.map(c => (c.id === payload.cmtId && canManageOwner(c.user)) ? { ...c, text: payload.text } : c);
+      } else if (action === "delete") {
+        const toRemove = new Set([payload.cmtId]);
+        let added = true;
+        while (added) {
+          added = false;
+          comments.forEach(c => {
+            if (c.parentId && toRemove.has(c.parentId) && !toRemove.has(c.id)) {
+              toRemove.add(c.id);
+              added = true;
+            }
+          });
+        }
+        comments = comments.filter(c => !(toRemove.has(c.id) && canManageOwner(c.user)));
+      }
+
+      item.comments = comments;
+      arr[idx] = item;
+      renderAll();
+      if (typeof updateFn === "function") Promise.resolve(updateFn(itemId, { comments })).catch(() => {});
+    }
+
+    function bindCommentEvents(container, includeAnon = false) {
+      const personaOptions = buildPersonaOptionsHTML(true, includeAnon);
+
+      container.querySelectorAll(".main-cmt-form").forEach(form => {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const input = form.querySelector(".cmt-text-input");
+          const sel = form.querySelector(".cmt-persona-sel");
+          const text = (input.value || "").trim();
+          if (!text) return;
+          const rawVal = sel ? sel.value : state.currentUser.username;
+          mutateComment(form.dataset.scope, form.dataset.itemId, "add", {
+            displayAs: rawVal === "__ANON__" ? "Anónimo" : rawVal,
+            text
+          });
+          input.value = "";
+        });
+      });
+
+      container.querySelectorAll(".reply-cmt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const { scope, itemId, parentId } = btn.dataset;
+          const slot = document.getElementById(`reply-slot-${scope}-${itemId}-${parentId}`);
+          if (!slot) return;
+          slot.innerHTML = `
+            <form class="comment-compose" style="margin-top:6px;">
+              <div class="comment-compose-header">
+                <span>Responder como:</span>
+                <select class="reply-persona">${personaOptions}</select>
+              </div>
+              <div class="comment-compose-row">
+                <input type="text" class="reply-text" placeholder="Escribe tu respuesta..." required />
+                <button type="submit" class="btn-small">Enviar</button>
+              </div>
+            </form>
+          `;
+          slot.querySelector("form").addEventListener("submit", e => {
+            e.preventDefault();
+            const text = (slot.querySelector(".reply-text").value || "").trim();
+            if (!text) return;
+            const rawVal = slot.querySelector(".reply-persona").value;
+            mutateComment(scope, itemId, "add", {
+              parentId,
+              displayAs: rawVal === "__ANON__" ? "Anónimo" : rawVal,
+              text
+            });
+          });
+        });
+      });
+
+      container.querySelectorAll(".edit-cmt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const { scope, itemId, cmtId } = btn.dataset;
+          const { arr } = getCollectionByScope(scope);
+          const item = arr.find(x => x && x.id === itemId);
+          const target = item && normalizeComments(item.comments).find(c => c.id === cmtId);
+          if (!target) return;
+          const next = prompt("Editar comentario:", target.text);
+          if (next && next.trim()) mutateComment(scope, itemId, "edit", { cmtId, text: next.trim() });
+        });
+      });
+
+      container.querySelectorAll(".del-cmt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!confirm("¿Eliminar este comentario y sus respuestas?")) return;
+          mutateComment(btn.dataset.scope, btn.dataset.itemId, "delete", { cmtId: btn.dataset.cmtId });
+        });
+      });
+    }
+
+    function openEditItemModal(scope, id) {
+      const { arr, updateFn } = getCollectionByScope(scope);
+      const idx = arr.findIndex(x => x && x.id === id);
+      if (idx < 0) return;
+      const item = arr[idx];
+
+      if (scope === "post") {
+        document.getElementById("modal-content").innerHTML = `
+          <h2 class="article-title">Editar noticia</h2>
+          <form id="modal-edit-form">
+            <div class="form-group"><label>Titular</label><input type="text" id="me-title" value="${escapeHtml(item.title)}" required /></div>
+            <div class="form-group"><label>Cuerpo</label><textarea id="me-summary" rows="5" required>${escapeHtml(item.summary)}</textarea></div>
+            <div class="form-group"><label>Cambiar foto (opcional)</label><input type="file" id="me-photo" accept="image/*" /></div>
+            <button type="submit" class="btn-primary">Guardar cambios</button>
+          </form>
+        `;
+        document.getElementById("modal-edit-form").addEventListener("submit", e => {
+          e.preventDefault();
+          readFileAsDataUrl(document.getElementById("me-photo"), photo => {
+            const patch = {
+              title: document.getElementById("me-title").value.trim(),
+              summary: document.getElementById("me-summary").value.trim(),
+              portrait: photo || item.portrait
+            };
+            arr[idx] = { ...item, ...patch };
+            document.getElementById("dossier-modal").classList.remove("open");
+            renderAll();
+            if (typeof updateFn === "function") Promise.resolve(updateFn(id, patch)).catch(() => {});
+          });
+        });
+      } else if (scope === "gram") {
+        document.getElementById("modal-content").innerHTML = `
+          <h2 class="article-title">Editar publicación en Red mágica</h2>
+          <form id="modal-edit-form">
+            <div class="form-group"><label>Ubicación</label><input type="text" id="me-loc" value="${escapeHtml(item.location || "")}" /></div>
+            <div class="form-group"><label>Pie de foto</label><textarea id="me-cap" rows="3" required>${escapeHtml(item.caption || "")}</textarea></div>
+            <div class="form-group"><label>Cambiar foto (opcional)</label><input type="file" id="me-photo" accept="image/*" /></div>
+            <button type="submit" class="btn-primary">Guardar cambios</button>
+          </form>
+        `;
+        document.getElementById("modal-edit-form").addEventListener("submit", e => {
+          e.preventDefault();
+          readFileAsDataUrl(document.getElementById("me-photo"), photo => {
+            const patch = {
+              location: document.getElementById("me-loc").value.trim(),
+              caption: document.getElementById("me-cap").value.trim(),
+              photo: photo || item.photo || ""
+            };
+            arr[idx] = { ...item, ...patch };
+            document.getElementById("dossier-modal").classList.remove("open");
+            renderGramFeed();
+            if (typeof updateFn === "function") Promise.resolve(updateFn(id, patch)).catch(() => {});
+          });
+        });
+      } else if (scope === "gossip") {
+        document.getElementById("modal-content").innerHTML = `
+          <h2 class="article-title">Editar rumor</h2>
+          <form id="modal-edit-form">
+            <div class="form-group"><label>Texto</label><textarea id="me-text" rows="4" required>${escapeHtml(item.text || "")}</textarea></div>
+            <button type="submit" class="btn-primary">Guardar cambios</button>
+          </form>
+        `;
+        document.getElementById("modal-edit-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const patch = { text: document.getElementById("me-text").value.trim() };
+          arr[idx] = { ...item, ...patch };
+          document.getElementById("dossier-modal").classList.remove("open");
+          renderGossipFeed();
+          if (typeof updateFn === "function") Promise.resolve(updateFn(id, patch)).catch(() => {});
+        });
+      }
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function deleteItem(scope, id) {
+      if (!confirm("¿Eliminar esta publicación?")) return;
+      if (scope === "post") {
+        state.posts = state.posts.filter(p => p.id !== id);
+        if (typeof window.rtdbDeletePost === "function") Promise.resolve(window.rtdbDeletePost(id)).catch(() => {});
+      } else if (scope === "gram") {
+        state.gramPosts = state.gramPosts.filter(g => g.id !== id);
+        if (typeof window.rtdbDeleteGram === "function") Promise.resolve(window.rtdbDeleteGram(id)).catch(() => {});
+      } else if (scope === "gossip") {
+        state.gossipPosts = state.gossipPosts.filter(g => g.id !== id);
+        if (typeof window.rtdbDeleteGossip === "function") Promise.resolve(window.rtdbDeleteGossip(id)).catch(() => {});
+      }
+      renderAll();
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("news-feed");
+      const u = state.currentUser;
+      if (!feed || !u) return;
+      const posts = state.posts.map((p, i) => normalizePost(p, `post-${i}`)).filter(p => !p.dossier)
+        .sort((a, b) => (b.isBreaking - a.isBreaking) || (b.pinned - a.pinned) || (b.createdAt - a.createdAt));
+
+      if (!posts.length) {
+        feed.innerHTML = `<article class="article-card"><h2 class="article-title">Aún no hay noticias en la portada</h2></article>`;
+        return;
+      }
+
+      const personaOptions = buildPersonaOptionsHTML(true, false);
+      feed.innerHTML = posts.map(post => {
+        const r = normalizeReactions(post.reactions);
+        const canEdit = canManageOwner(post.authorUsername);
+        return `
+          <article class="article-card ${post.pinned ? "pinned" : ""}">
+            <div class="article-header">
+              <div class="article-kicker">${post.isBreaking ? `<span class="breaking-badge">Última hora</span> ` : ""}${escapeHtml(post.kicker)}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${canEdit ? `
+                  <button type="button" class="btn-small edit-item-btn" data-scope="post" data-id="${escapeHtml(post.id)}">Editar</button>
+                  <button type="button" class="btn-mini-danger del-item-btn" data-scope="post" data-id="${escapeHtml(post.id)}">Eliminar</button>
+                ` : ""}
+              </div>
+            </div>
+            <h2 class="article-title">${escapeHtml(post.title)}</h2>
+            <div class="article-body-grid">
+              <img class="article-portrait" src="${post.portrait}" alt="${escapeHtml(post.title)}" />
+              <div>
+                <div class="dossier-pills">${post.pills.map(t => `<span class="pill">${escapeHtml(t)}</span>`).join("")}</div>
+                <p>${escapeHtml(post.summary)}</p>
+              </div>
+            </div>
+            <div class="reactions-bar">
+              <button type="button" class="react-btn ${r.like.includes(u.username) ? "reacted" : ""}">👍 (${r.like.length})</button>
+              <button type="button" class="react-btn ${r.love.includes(u.username) ? "reacted" : ""}">❤️ (${r.love.length})</button>
+              <button type="button" class="react-btn ${r.laugh.includes(u.username) ? "reacted" : ""}">😂 (${r.laugh.length})</button>
+              <button type="button" class="react-btn ${r.angry.includes(u.username) ? "reacted" : ""}">😡 (${r.angry.length})</button>
+            </div>
+            ${renderCommentsTree(post.comments, "post", post.id, personaOptions)}
+          </article>
+        `;
+      }).join("");
+
+      feed.querySelectorAll(".edit-item-btn").forEach(b => b.addEventListener("click", () => openEditItemModal(b.dataset.scope, b.dataset.id)));
+      feed.querySelectorAll(".del-item-btn").forEach(b => b.addEventListener("click", () => deleteItem(b.dataset.scope, b.dataset.id)));
+      bindCommentEvents(feed, false);
+    }
+
+    function renderGramFeed() {
+      const container = document.getElementById("gram-feed");
+      if (!container || !state.currentUser) return;
+      const ordered = [...state.gramPosts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!ordered.length) {
+        container.innerHTML = `<div class="article-card"><p style="color:var(--ink-soft);">Aún no hay publicaciones en la Red mágica.</p></div>`;
+        return;
+      }
+      const personaOptions = buildPersonaOptionsHTML(true, false);
+      container.innerHTML = ordered.map(g => {
+        const canEdit = canManageOwner(g.ownerUsername);
+        return `
+          <article class="gram-card">
+            <div class="gram-header">
+              <div class="gram-author-info">
+                <img src="${g.personaAvatar || DEFAULT_AVATAR}" alt="${escapeHtml(g.personaName)}" />
+                <div><strong>${escapeHtml(g.personaName)}</strong><div style="font-size:0.82rem; color:var(--ink-soft);">${escapeHtml(g.location || "Hogwarts")}</div></div>
+              </div>
+              ${canEdit ? `
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn-small edit-item-btn" data-scope="gram" data-id="${escapeHtml(g.id)}">Editar</button>
+                  <button type="button" class="btn-mini-danger del-item-btn" data-scope="gram" data-id="${escapeHtml(g.id)}">Eliminar</button>
+                </div>
+              ` : ""}
+            </div>
+            ${g.photo ? `<img class="gram-photo" src="${g.photo}" alt="${escapeHtml(g.personaName)}" />` : ""}
+            <div class="gram-body">
+              <p><strong>${escapeHtml(g.personaName)}:</strong> ${escapeHtml(g.caption)}</p>
+              ${renderCommentsTree(g.comments, "gram", g.id, personaOptions)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".edit-item-btn").forEach(b => b.addEventListener("click", () => openEditItemModal(b.dataset.scope, b.dataset.id)));
+      container.querySelectorAll(".del-item-btn").forEach(b => b.addEventListener("click", () => deleteItem(b.dataset.scope, b.dataset.id)));
+      bindCommentEvents(container, false);
+    }
+
+    function renderGossipFeed() {
+      const container = document.getElementById("gossip-feed");
+      if (!container || !state.currentUser) return;
+      const ordered = [...state.gossipPosts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!ordered.length) {
+        container.innerHTML = `<div class="article-card"><p style="color:var(--ink-soft);">Aún no hay rumores en el chismógrafo.</p></div>`;
+        return;
+      }
+      const personaOptions = buildPersonaOptionsHTML(true, true);
+      container.innerHTML = ordered.map(g => {
+        const canEdit = canManageOwner(g.ownerUsername);
+        return `
+          <div class="gossip-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+              <span class="pill" style="background:var(--wax-red); color:#fff;">${escapeHtml(g.tag || "Rumor")}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span style="font-size:0.86rem; color:var(--ink-soft);">Firma: <strong>${escapeHtml(g.authorLabel || "Anónimo")}</strong></span>
+                ${canEdit ? `
+                  <button type="button" class="btn-small edit-item-btn" data-scope="gossip" data-id="${escapeHtml(g.id)}">Editar</button>
+                  <button type="button" class="btn-mini-danger del-item-btn" data-scope="gossip" data-id="${escapeHtml(g.id)}">Eliminar</button>
+                ` : ""}
+              </div>
+            </div>
+            <p style="font-size:1.05rem;">“${escapeHtml(g.text)}”</p>
+            ${renderCommentsTree(g.comments, "gossip", g.id, personaOptions)}
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".edit-item-btn").forEach(b => b.addEventListener("click", () => openEditItemModal(b.dataset.scope, b.dataset.id)));
+      container.querySelectorAll(".del-item-btn").forEach(b => b.addEventListener("click", () => deleteItem(b.dataset.scope, b.dataset.id)));
+      bindCommentEvents(container, true);
+    }
+
+    function renderUsersDirectory() {
+      const dir = document.getElementById("users-directory-list");
+      if (!dir) return;
+      dir.innerHTML = state.users.filter(u => u && u.active !== false).map(u => `
+        <div class="discord-profile-card">
+          <div class="discord-profile-top">
+            <img src="${u.avatar || DEFAULT_AVATAR}" alt="${escapeHtml(u.username)}" />
+            <div><strong>${escapeHtml(u.username)}</strong><p style="font-size:0.9rem; color:var(--ink-soft);">${escapeHtml(u.bio || "")}</p></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      if (!state.currentUser) return;
+      document.getElementById("gram-persona-select").innerHTML = buildPersonaOptionsHTML(true, false);
+      document.getElementById("gossip-persona-select").innerHTML = buildPersonaOptionsHTML(true, true);
+      renderFeed();
+      renderGramFeed();
+      renderGossipFeed();
+      renderUsersDirectory();
+    }
+
+    function showTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      const el = document.getElementById("tab-" + tabId);
+      if (el) el.classList.add("active");
+      renderAll();
+    }
+
+    function showUnrollingLetter() {
+      const u = state.currentUser;
+      if (!u) return;
+      const entryDate = u.entryDate || formatEntryDate();
+      document.getElementById("letter-entry-date").textContent = entryDate;
+      document.getElementById("letter-body-date").textContent = entryDate;
+      document.getElementById("letter-greeting-line").textContent = `Dear ${u.titlePrefix || "Sr."} ${u.username},`;
+      document.getElementById("letter-age-display").textContent = u.age || "xx";
+      document.getElementById("letter-birthdate-display").textContent = u.birthdate || "xx/xx/xxxx";
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "flex";
+      const audio = document.getElementById("hogwarts-music");
+      if (audio) { audio.currentTime = 0; audio.volume = 0.65; audio.play().catch(() => {}); }
+      const w = document.getElementById("scroll-wrapper");
+      w.classList.remove("unrolled");
+      setTimeout(() => w.classList.add("unrolled"), 120);
+    }
+
+    function enterNewspaper() {
+      const audio = document.getElementById("hogwarts-music");
+      if (audio) { audio.pause(); audio.currentTime = 0; }
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("letter-reveal-screen").style.display = "none";
+      document.getElementById("newspaper-app").style.display = "block";
+      document.getElementById("header-user-info").innerHTML = `<img src="${state.currentUser.avatar || DEFAULT_AVATAR}" /><strong>${escapeHtml(state.currentUser.username)}</strong>`;
+      renderAll();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("tab-login-btn").addEventListener("click", () => {
+        document.getElementById("tab-login-btn").classList.add("active");
+        document.getElementById("tab-register-btn").classList.remove("active");
+        document.getElementById("login-form").style.display = "block";
+        document.getElementById("register-form").style.display = "none";
+      });
+      document.getElementById("tab-register-btn").addEventListener("click", () => {
+        document.getElementById("tab-register-btn").classList.add("active");
+        document.getElementById("tab-login-btn").classList.remove("active");
+        document.getElementById("register-form").style.display = "block";
+        document.getElementById("login-form").style.display = "none";
+      });
+
+      document.getElementById("login-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const username = document.getElementById("login-username").value.trim();
+        const password = document.getElementById("login-password").value;
+        const found = state.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (found && found.password && found.password !== password) return alert("Contraseña incorrecta.");
+        state.currentUser = mergeUserRecords(found, { username, password, titlePrefix: document.getElementById("letter-title-select").value, active: true });
+        saveLocalSession();
+        saveUserNonBlocking(state.currentUser);
+        showUnrollingLetter();
+      });
+
+      document.getElementById("register-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const username = document.getElementById("reg-username").value.trim();
+        readFileAsDataUrl(document.getElementById("reg-avatar-file"), avatar => {
+          state.currentUser = {
+            username,
+            password: document.getElementById("reg-password").value,
+            titlePrefix: document.getElementById("letter-title-select").value,
+            age: document.getElementById("reg-age").value.trim() || "xx",
+            birthdate: document.getElementById("reg-birthdate").value.trim() || "xx/xx/xxxx",
+            entryDate: formatEntryDate(),
+            avatar: avatar || DEFAULT_AVATAR,
+            bio: document.getElementById("reg-bio").value.trim() || "Usuario activo en El profeta.",
+            ocList: [], canonList: [], active: true
+          };
+          saveLocalSession();
+          saveUserNonBlocking(state.currentUser);
+          showUnrollingLetter();
+        });
+      });
+
+      document.getElementById("enter-newspaper-btn").addEventListener("click", enterNewspaper);
+      document.getElementById("replay-scroll-btn").addEventListener("click", showUnrollingLetter);
+      document.getElementById("view-letter-btn").addEventListener("click", showUnrollingLetter);
+      document.getElementById("logout-btn").addEventListener("click", () => {
+        state.currentUser = null;
+        saveLocalSession();
+        location.reload();
+      });
+
+      document.getElementById("news-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const isBreaking = document.getElementById("n-is-breaking").value === "si";
+        const authorName = document.getElementById("n-author-name").value.trim();
+        readFileAsDataUrl(document.getElementById("n-main-file"), photo => {
+          const post = normalizePost({
+            id: "noticia-" + Date.now(),
+            createdAt: Date.now(),
+            pinned: isBreaking,
+            isBreaking,
+            authorUsername: state.currentUser.username,
+            kicker: isBreaking ? "Última hora" : "Crónica",
+            title: document.getElementById("n-title").value.trim(),
+            summary: document.getElementById("n-body").value.trim(),
+            portrait: photo || DEFAULT_PORTRAIT,
+            pills: [authorName]
+          });
+          state.posts.unshift(post);
+          if (typeof window.rtdbSavePost === "function") Promise.resolve(window.rtdbSavePost(post)).catch(() => {});
+          document.getElementById("news-form").reset();
+          showTab("portada");
+        });
+      });
+
+      document.getElementById("gram-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const persona = document.getElementById("gram-persona-select").value || state.currentUser.username;
+        readFileAsDataUrl(document.getElementById("gram-photo-file"), photo => {
+          const g = {
+            id: "gram-" + Date.now(),
+            createdAt: Date.now(),
+            ownerUsername: state.currentUser.username,
+            personaName: persona,
+            personaAvatar: state.currentUser.avatar || DEFAULT_AVATAR,
+            location: document.getElementById("gram-location").value.trim() || "Hogwarts",
+            caption: document.getElementById("gram-caption").value.trim(),
+            photo: photo || "",
+            comments: []
+          };
+          state.gramPosts.unshift(g);
+          if (typeof window.rtdbSaveGram === "function") Promise.resolve(window.rtdbSaveGram(g)).catch(() => {});
+          document.getElementById("gram-form").reset();
+          renderGramFeed();
+        });
+      });
+
+      document.getElementById("gossip-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const rawPersona = document.getElementById("gossip-persona-select").value;
+        const g = {
+          id: "gossip-" + Date.now(),
+          createdAt: Date.now(),
+          ownerUsername: state.currentUser.username,
+          authorLabel: rawPersona === "__ANON__" ? "Anónimo" : rawPersona,
+          tag: document.getElementById("gossip-tag").value,
+          text: document.getElementById("gossip-text").value.trim(),
+          comments: []
+        };
+        state.gossipPosts.unshift(g);
+        if (typeof window.rtdbSaveGossip === "function") Promise.resolve(window.rtdbSaveGossip(g)).catch(() => {});
+        document.getElementById("gossip-form").reset();
+        renderGossipFeed();
+      });
+
+      document.getElementById("close-modal-btn").addEventListener("click", () => document.getElementById("dossier-modal").classList.remove("open"));
+      bindImagePreview("reg-avatar-file", "reg-avatar-preview");
+      bindImagePreview("n-main-file", "n-main-preview");
+      bindImagePreview("n-image-file", "n-image-preview");
+      bindImagePreview("gram-photo-file", "gram-photo-preview");
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => showTab(btn.dataset.tab)));
+
+      if (state.currentUser) {
+        syncUserIntoState(state.currentUser);
+        enterNewspaper();
+      }
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyAp8D87FACSLjahXhXo8Xc1c6xyvyXImyg",
+      authDomain: "harry-potter-27a07.firebaseapp.com",
+      databaseURL: "https://harry-potter-27a07-default-rtdb.firebaseio.com",
+      projectId: "harry-potter-27a07",
+      storageBucket: "harry-potter-27a07.firebasestorage.app",
+      messagingSenderId: "189518207800",
+      appId: "1:189518207800:web:dab5c7fcd0e2be0abc7fcd"
+    });
+    const db = getDatabase(app);
+    const safeKey = s => String(s || "").trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
+
+    window.rtdbSaveUser = u => set(ref(db, `users/${safeKey(u.username)}`), u);
+    window.rtdbSavePost = p => set(ref(db, `posts/${safeKey(p.id)}`), p);
+    window.rtdbUpdatePost = (id, patch) => update(ref(db, `posts/${safeKey(id)}`), patch);
+    window.rtdbDeletePost = id => set(ref(db, `posts/${safeKey(id)}`), null);
+    window.rtdbSaveGram = g => set(ref(db, `gram/${safeKey(g.id)}`), g);
+    window.rtdbUpdateGram = (id, patch) => update(ref(db, `gram/${safeKey(id)}`), patch);
+    window.rtdbDeleteGram = id => set(ref(db, `gram/${safeKey(id)}`), null);
+    window.rtdbSaveGossip = g => set(ref(db, `gossip/${safeKey(g.id)}`), g);
+    window.rtdbUpdateGossip = (id, patch) => update(ref(db, `gossip/${safeKey(id)}`), patch);
+    window.rtdbDeleteGossip = id => set(ref(db, `gossip/${safeKey(id)}`), null);
+
+    onValue(ref(db, "users"), snap => {
+      state.users = Object.values(snap.val() || {}).filter(Boolean).map(u => mergeUserRecords(null, u));
+      if (state.currentUser) renderUsersDirectory();
+    }, () => {});
+    onValue(ref(db, "posts"), snap => {
+      state.posts = Object.entries(snap.val() || {}).map(([k, v]) => normalizePost({ id: v.id || k, ...v }, k)).sort((a, b) => b.createdAt - a.createdAt);
+      if (state.currentUser) renderFeed();
+    }, () => {});
+    onValue(ref(db, "gram"), snap => {
+      state.gramPosts = Object.values(snap.val() || {}).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) renderGramFeed();
+    }, () => {});
+    onValue(ref(db, "gossip"), snap => {
+      state.gossipPosts = Object.values(snap.val() || {}).filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (state.currentUser) renderGossipFeed();
+    }, () => {});
+  </script>
+</body>
+</html>
